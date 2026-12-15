@@ -11,7 +11,7 @@ from rich.table import Table
 from rich.text import Text
 
 from . import __version__
-from .filters import Config
+from .filters import DEFAULT_KEYWORDS, Config
 from .models import br_date
 from .report import STATUS_LABEL, save_all
 from .runner import RunResult, run
@@ -36,6 +36,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--cidade", default="Ponta Grossa", help="Cidade (padrão: Ponta Grossa)")
     p.add_argument("--uf", default="PR", help="UF (padrão: PR)")
     p.add_argument("--fontes", default="", help="Fontes separadas por vírgula (padrão: todas). Veja --listar-fontes")
+    p.add_argument(
+        "--palavras",
+        default=",".join(DEFAULT_KEYWORDS),
+        help="Palavras-chave separadas por vírgula (padrão: as seis buscas de aprendiz/primeiro emprego)",
+    )
     p.add_argument("--sem-home-office", action="store_true", help="Não incluir vagas remotas/home office")
     p.add_argument("--proximas", action="store_true", help="Incluir cidades num raio de ~100 km de Ponta Grossa")
     p.add_argument("--incluir-restritas", action="store_true", help="Mostrar também vagas que pedem 16/17/18+ anos")
@@ -125,12 +130,17 @@ def main(argv: list[str] | None = None) -> int:
             console.print(f"[red]Fonte desconhecida:[/red] {s}. Use --listar-fontes")
             return 2
 
+    keywords = [k.strip() for k in args.palavras.split(",") if k.strip()]
+    if not keywords:
+        keywords = list(DEFAULT_KEYWORDS)
+
     cfg = Config(
         city=args.cidade,
         uf=args.uf.upper(),
         include_remote=not args.sem_home_office,
         nearby=args.proximas,
         sources=sources,
+        keywords=keywords,
         include_blocked_age=args.incluir_restritas,
         max_items=args.max,
         timeout=args.timeout,
@@ -143,6 +153,7 @@ def main(argv: list[str] | None = None) -> int:
         f"Cidade: [bold]{cfg.city}/{cfg.uf}[/bold] · home office: "
         f"{'sim' if cfg.include_remote else 'não'} · próximas: {'sim' if cfg.nearby else 'não'} · "
         f"fontes: {', '.join(sources) if sources else 'todas'}\n"
+        f"Palavras: [dim]{', '.join(keywords)}[/dim]\n"
     )
 
     run_result = run(cfg, on_source=on_source)

@@ -1,6 +1,6 @@
 import unittest
 
-from vagas15.filters import Config, is_apprentice, location_ok, parse_age_min
+from vagas15.filters import DEFAULT_KEYWORDS, Config, eligible, is_apprentice, location_ok, parse_age_min
 from vagas15.models import Job
 
 
@@ -33,6 +33,25 @@ class ApprenticeTest(unittest.TestCase):
         self.assertTrue(is_apprentice("Menor Aprendiz"))
         self.assertFalse(is_apprentice("Aprendizado de máquina"))
         self.assertFalse(is_apprentice("Estágio em Engenharia"))
+
+    def test_primeiro_emprego_alone_is_not_apprentice(self):
+        cfg = Config(city="Ponta Grossa", uf="PR")
+        job = Job(source="teste", title="Primeiro Emprego", city="Ponta Grossa", state="PR")
+        self.assertFalse(eligible(job, cfg))
+
+    def test_default_keywords(self):
+        self.assertEqual(
+            DEFAULT_KEYWORDS,
+            [
+                "Jovem Aprendiz",
+                "Aprendiz Administrativo",
+                "Aprendiz de Comércio",
+                "Aprendiz Industrial",
+                "Adolescente Aprendiz",
+                "Primeiro Emprego",
+            ],
+        )
+        self.assertEqual(Config().keywords, DEFAULT_KEYWORDS)
 
 
 class LocationTest(unittest.TestCase):

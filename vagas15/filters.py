@@ -24,6 +24,15 @@ NEARBY_CITIES = [
     "Curiúva",
 ]
 
+DEFAULT_KEYWORDS = [
+    "Jovem Aprendiz",
+    "Aprendiz Administrativo",
+    "Aprendiz de Comércio",
+    "Aprendiz Industrial",
+    "Adolescente Aprendiz",
+    "Primeiro Emprego",
+]
+
 
 @dataclass
 class Config:
@@ -32,6 +41,7 @@ class Config:
     include_remote: bool = True
     nearby: bool = False
     sources: list[str] = field(default_factory=list)  # vazio = todas
+    keywords: list[str] = field(default_factory=lambda: list(DEFAULT_KEYWORDS))
     include_blocked_age: bool = False
     max_items: int = 300
     timeout: int = 40

@@ -37,8 +37,9 @@ class GupySource(Source):
         jobs: list[Job] = []
         raw_total = 0
         seen = set()
+        terms = list(dict.fromkeys(cfg.keywords or self.TERMS))
 
-        for term in self.TERMS:
+        for term in terms:
             for remote in ([False, True] if cfg.include_remote else [False]):
                 params = {
                     "jobName": term,

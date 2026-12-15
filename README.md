@@ -36,22 +36,51 @@ e o token precisa da permissão `workflow` (veja a seção de deploy no fim do R
 | Grupo | Fonte | Como | Situação |
 |---|---|---|---|
 | Entidades de Aprendizagem | **CIEE/PR** | API da vitrine de vagas (`tipoVaga=APRENDIZ`) | ✅ coleta (hoje: 0 em PG/PR) |
+| Entidades de Aprendizagem | **ESPRO** | Vitrine pública (ATS HunterHero) | ✅ coleta |
+| Entidades de Aprendizagem | **IEL / Emprega Indústria** | API pública (jovem aprendiz, PR, cidade filtrada) | ✅ coleta (hoje: 0 em PG) |
+| Entidades de Aprendizagem | **Nube** | Busca pública (retorna muito; filtro local) | ✅ coleta |
+| Entidades de Aprendizagem | **ISBET** | API pública do Paraná | ✅ coleta |
+| Entidades de Aprendizagem | **Renapsi** | Portal Pandapé (anúncios recentes) | ✅ coleta |
+| Entidades de Aprendizagem | **GERAR** | Página filtrada Aprendiz + Ponta Grossa | ✅ coleta |
+| Entidades de Aprendizagem | **Companhia de Estágios** | Vitrine de Jovem Aprendiz | ✅ coleta |
 | Entidades de Aprendizagem | **Senac PR** | Página “Quero ser Aprendiz” | 🔗 acesso direto (não publica vitrine) |
-| Entidades de Aprendizagem | **ESPRO** | Banco de talentos (HunterHero) | 🔗 acesso direto (sem lista pública) |
+| Entidades de Aprendizagem | **SENAI** | Programa Jovem Aprendiz | 🔗 acesso direto (não publica vitrine única) |
+| Entidades de Aprendizagem | **Instituto Tibagi** | Site do programa | 🔗 acesso direto (Curitiba/região) |
+| Entidades de Aprendizagem | **Fundação Mudes** | Plataforma própria (RJ) | 🔗 acesso direto |
+| Entidades de Aprendizagem | **Instituto João Bittar** | Página do programa (Uberlândia) | 🔗 acesso direto |
+| Entidades de Aprendizagem | **Agência do Trabalhador PR** | Serviço estadual de vagas | 🔗 acesso direto (exige navegador) |
+| Entidades de Aprendizagem | **SINE** | Portal Gov.br | 🔗 acesso direto (via Emprega Brasil/app) |
 | Entidades de Aprendizagem | **Emprega Brasil** | Portal do governo / SINE | 🔗 acesso direto (TLS bloqueado para automação) |
 | Sites de Emprego | **Gupy** | API do portal (Ponta Grossa + remotas) | ✅ coleta |
 | Sites de Emprego | **Indeed** | Cloudflare | 🔗 acesso direto (bloqueia robô) |
-| Sites de Emprego | **LinkedIn** | Authwall | 🔗 acesso direto (exige login) |
 | Sites de Emprego | **InfoJobs** | HTML da página de PG + filtro home office | ✅ coleta |
-| Sites de Emprego | **Vagas.com** | Busca nacional de aprendiz, filtrada por região | ✅ coleta |
+| Sites de Emprego | **Vagas.com** | Buscas nacionais por palavra-chave, filtradas por região | ✅ coleta |
+| Sites de Emprego | **LinkedIn** | Authwall | 🔗 acesso direto (exige login) |
+| Sites de Emprego | **Catho** | Busca de Jovem Aprendiz em Ponta Grossa | ✅ coleta |
+| Sites de Emprego | **Trabalha Brasil** | Vagas de PG (2 páginas) | ✅ coleta |
+| Sites de Emprego | **Empregare** | Busca por palavra-chave (1ª página) | ✅ coleta |
+| Sites de Emprego | **BNE** | Vagas de PG (primeiras páginas) | ✅ coleta |
+| Sites de Emprego | **Jooble** | 403 para automação | 🔗 acesso direto |
+| Sites de Emprego | **Glassdoor** | Bloqueio anti-robô | 🔗 acesso direto |
 | Portais de Empresas | **Grupo Muffato** | API interna do portal Recrut.ai | ✅ coleta |
+| Portais de Empresas | **Condor / Grupo Zonta** | API pública do Portal de Talentos Senior | ✅ coleta |
 | Portais de Empresas | **Lojas MM** | JSON Inertia embutido em `/vagas` | ✅ coleta |
 | Portais de Empresas | **Daju** | ATS Abler via Playwright + Chrome | ✅ coleta |
+| Portais de Empresas | **Panvel / varejo PG** | Gupy (Panvel) + atalho de varejo | ✅ coleta via Gupy |
 
 As fontes marcadas como **acesso direto** não puderam ser raspadas (login, Cloudflare
 ou ausência de vitrine pública). O relatório entrega o link já com os filtros prontos
 para você abrir no navegador. A Daju usa o Chrome instalado na máquina; sem navegador
 (ou com `--sem-navegador`) ela também vira acesso direto.
+
+### Palavras-chave das buscas
+
+Por padrão, as buscas usam: **Jovem Aprendiz, Aprendiz Administrativo, Aprendiz de
+Comércio, Aprendiz Industrial, Adolescente Aprendiz e Primeiro Emprego** (troque com
+`--palavras`). “Primeiro Emprego” é buscado, mas **não** libera vaga sozinho: o filtro
+continua exigindo a palavra *aprendiz* no anúncio — aos 15 anos, só o Jovem Aprendiz é
+permitido. Vagas que pedem 16/17/18+ anos continuam removidas (visíveis com
+`--incluir-restritas`).
 
 ## Instalação
 
@@ -89,6 +118,9 @@ Outros exemplos:
 # só algumas fontes
 python main.py --fontes gupy,ciee,infojobs,vagas,daju
 
+# outras palavras-chave de busca (separadas por vírgula)
+python main.py --palavras "Jovem Aprendiz,Aprendiz Administrativo,Primeiro Emprego"
+
 # sem vagas remotas
 python main.py --sem-home-office
 
@@ -124,7 +156,6 @@ O relatório traz:
   só pode ser acessado pelo navegador;
 - lista recolhível das vagas removidas pelo filtro de idade (16/17/18+);
 - atalhos de cadastro no CIEE, Senac, ESPRO e Emprega Brasil.
-
 ## Site local + atualização automática
 
 O projeto inclui um site que serve o relatório mais recente e um agendador do
@@ -253,14 +284,26 @@ vagas15/
 │  ├─ http.py              # sessão requests com retry e encoding
 │  ├─ report.py            # HTML, CSV e JSON (gravação atômica)
 │  └─ sources/
-│     ├─ gupy.py           # API do portal Gupy
+│     ├─ gupy.py           # API do portal Gupy (inclui Panvel)
 │     ├─ ciee.py           # API da vitrine do CIEE
+│     ├─ espro.py          # vitrine pública do ESPRO (HunterHero)
+│     ├─ iel.py            # API do IEL / Emprega Indústria
+│     ├─ nube.py           # busca pública do Nube
+│     ├─ isbet.py          # API pública do ISBET (PR)
+│     ├─ gerar.py          # página filtrada do GERAR
+│     ├─ companhia.py      # vitrine da Companhia de Estágios
+│     ├─ renapsi.py        # portal Pandapé da Renapsi
 │     ├─ infojobs.py       # HTML da página de Ponta Grossa + home office
-│     ├─ vagascom.py       # busca nacional do Vagas.com
+│     ├─ vagascom.py       # buscas nacionais do Vagas.com
+│     ├─ catho.py          # busca de Jovem Aprendiz do Catho (PG)
+│     ├─ trabalhabrasil.py # vagas de PG do Trabalha Brasil
+│     ├─ empregare.py      # busca do Empregare
+│     ├─ bne.py            # vagas de PG do BNE
 │     ├─ muffato.py        # API do Recrut.ai
+│     ├─ condor.py         # API pública do Portal Senior do Condor
 │     ├─ lojasmm.py        # JSON Inertia das Lojas MM
 │     ├─ daju.py           # ATS Abler via Playwright
-│     └─ manual.py         # Senac, ESPRO, Emprega Brasil, Indeed, LinkedIn
+│     └─ manual.py         # Senac, SENAI, Tibagi, Mudes, Bittar, SINE, Indeed, LinkedIn, Jooble, Glassdoor, Panvel
 ├─ tests/
 │  └─ test_filters.py      # testes de idade, local e palavras-chave
 ├─ logs/                   # atualizacao.log e servidor.log (fora do git)
@@ -280,10 +323,17 @@ vagas15/
 - **Daju:** a API do Abler exige um token anti-robô (`x-proxy-guard-token`) gerado por
   JavaScript. O Playwright carrega a página, captura o token e busca a lista. Se o
   Chrome não estiver disponível, a fonte vira acesso direto.
-- **Indeed/LinkedIn:** bloqueiam automação (Cloudflare/authwall); não há coleta
-  confiável sem login/API oficial. Os links abrem a busca filtrada.
-- **Senac/ESPRO/Emprega Brasil:** são canais de cadastro/encaminhamento, não vitrines
-  de vagas por cidade. Os links levam ao cadastro correto.
+- **Indeed/LinkedIn/Jooble/Glassdoor:** bloqueiam automação (Cloudflare/authwall/403);
+  não há coleta confiável sem login/API oficial. Os links abrem a busca filtrada.
+- **Senac/SENAI/Tibagi/Mudes/Bittar/SINE/Agência PR/Emprega Brasil:** são canais de
+  cadastro/encaminhamento, não vitrines públicas por cidade. Os links levam ao cadastro
+  ou ao serviço correto.
+- **Nube:** a busca pública devolve milhares de resultados de uma vez; o filtro de
+  aprendiz/cidade/idade é feito localmente. **IEL:** a API limita `per_page` a 50.
+  **Empregare:** só a primeira página da busca é lida (a paginação responde 404).
+  **Condor:** a API do Senior casa por tokens (ex.: “Aprendiz de Comércio” volta muita
+  coisa); o filtro de aprendiz no título é local. **Renapsi:** só os anúncios mais
+  recentes do portal são lidos; use o link para buscar por cidade.
 - Home office para 15 anos é raro e muitas empresas exigem residência em outro estado;
   confira no anúncio se há restrição de localidade.
 - Use com responsabilidade: os dados são públicos, mas respeite os termos de uso de

@@ -14,6 +14,12 @@ URLS = [f"{BASE}/vagas-de-jovem-aprendiz", f"{BASE}/vagas-de-aprendiz"]
 LOC_RE = re.compile(r"([A-Za-zÀ-ÿ][A-Za-zÀ-ÿ.\s]*?)\s*[/-]\s*([A-Z]{2})\b")
 
 
+def _slug(text: str) -> str:
+    from ..models import norm
+
+    return re.sub(r"[^a-z0-9]+", "-", norm(text)).strip("-")
+
+
 class VagasComSource(Source):
     name = "vagas"
     label = "Vagas.com"
@@ -25,8 +31,11 @@ class VagasComSource(Source):
         jobs: list[Job] = []
         raw = 0
         errors = []
+        urls = list(dict.fromkeys(
+            URLS + [f"{BASE}/vagas-de-{_slug(term)}" for term in (cfg.keywords or [])]
+        ))
 
-        for url in URLS:
+        for url in urls:
             try:
                 html = get(session, url, timeout=cfg.timeout)
             except Exception as exc:  # noqa: BLE001
