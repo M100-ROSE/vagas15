@@ -292,7 +292,8 @@ code {{ background:var(--panel2); padding:2px 6px; border-radius:6px; color:var(
   <div class="stats">
     <div class="stat"><b>{len(jobs)}</b><span>vagas encontradas</span></div>
     <div class="stat"><b>{remote_count}</b><span>home office</span></div>
-    <div class="stat"><b>{ok_sources}</b><span>fontes coletadas</span></div>
+    <div class="stat"><b>{len(run.results)}</b><span>fontes consultadas</span></div>
+    <div class="stat"><b>{ok_sources}</b><span>com vagas agora</span></div>
     <div class="stat"><b>{len(run.excluded_age)}</b><span>removidas por idade</span></div>
   </div>
 </header>
