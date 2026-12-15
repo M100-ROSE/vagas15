@@ -157,14 +157,14 @@ def _waiting_page() -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vagas 15 — preparando o site</title>
 <style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#070b12;color:#e8eef7;
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#141518;color:#e8e6e1;
 font-family:"Segoe UI",system-ui,sans-serif;padding:24px}
-.box{max-width:560px;background:#0e1522;border:1px solid rgba(120,170,220,.18);border-radius:20px;padding:34px}
-h1{margin:0 0 10px;font-size:30px}em{color:#ff7a1a;font-style:normal}
-p{color:#93a3ba;line-height:1.6}
-code{background:#111b2b;padding:2px 6px;border-radius:6px;color:#38d0ff}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ffc84a;
-box-shadow:0 0 10px rgba(255,200,74,.8);margin-right:8px;animation:p 1.2s infinite}
+.box{max-width:560px;background:#1b1c20;border:1px solid rgba(200,195,185,.18);border-radius:20px;padding:34px}
+h1{margin:0 0 10px;font-size:30px}em{color:#b77955;font-style:normal}
+p{color:#a3a5ab;line-height:1.6}
+code{background:#212228;padding:2px 6px;border-radius:6px;color:#7e93ad}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#c2a15c;
+box-shadow:0 0 10px rgba(194,161,92,.8);margin-right:8px;animation:p 1.2s infinite}
 @keyframes p{50%{opacity:.25}}
 </style></head><body><div class="box">
 <h1>Vagas <em>15</em></h1>
@@ -192,19 +192,19 @@ tick();
 INJECT = """
 <style>
 #livebar{position:sticky;top:0;z-index:999;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
-padding:10px 18px;background:rgba(7,11,18,.94);border-bottom:1px solid rgba(120,170,220,.18);
-color:#93a3ba;font:13px "Segoe UI",system-ui,sans-serif;backdrop-filter:blur(10px)}
-#livebar .pulse{width:8px;height:8px;border-radius:50%;background:#5ee6a8;
-box-shadow:0 0 10px rgba(94,230,168,.8);flex:0 0 auto}
-#livebar.updating .pulse{background:#ffc84a;box-shadow:0 0 10px rgba(255,200,74,.9);
+padding:10px 18px;background:rgba(20,21,24,.94);border-bottom:1px solid rgba(200,195,185,.18);
+color:#a3a5ab;font:13px "Segoe UI",system-ui,sans-serif;backdrop-filter:blur(10px)}
+#livebar .pulse{width:8px;height:8px;border-radius:50%;background:#8aa88f;
+box-shadow:0 0 10px rgba(138,168,143,.8);flex:0 0 auto}
+#livebar.updating .pulse{background:#c2a15c;box-shadow:0 0 10px rgba(194,161,92,.9);
 animation:lp 1.1s infinite}
 @keyframes lp{50%{opacity:.3}}
-#livebar b{color:#e8eef7}
+#livebar b{color:#e8e6e1}
 #livebar .sp{flex:1}
-#livebar a{color:#38d0ff;text-decoration:none;font-size:12px}
-#livebar button{cursor:pointer;background:rgba(56,208,255,.10);border:1px solid rgba(56,208,255,.35);
-color:#38d0ff;border-radius:999px;padding:6px 12px;font-size:12px}
-#livebar button:hover{background:rgba(56,208,255,.18)}
+#livebar a{color:#7e93ad;text-decoration:none;font-size:12px}
+#livebar button{cursor:pointer;background:rgba(126,147,173,.10);border:1px solid rgba(126,147,173,.35);
+color:#7e93ad;border-radius:999px;padding:6px 12px;font-size:12px}
+#livebar button:hover{background:rgba(126,147,173,.18)}
 #livebar button:disabled{opacity:.55;cursor:wait}
 @media(max-width:560px){#livebar{font-size:12px;padding:8px 12px;gap:8px}}
 </style>
@@ -254,7 +254,7 @@ color:#38d0ff;border-radius:999px;padding:6px 12px;font-size:12px}
         btn.disabled = false;
         btn.textContent = 'Atualizar agora';
       }
-      if (s.erro) parts.push('<span style="color:#ff8a94">erro: ' + esc(s.erro) + '</span>');
+      if (s.erro) parts.push('<span style="color:#cf9a9a">erro: ' + esc(s.erro) + '</span>');
       txt.innerHTML = parts.join(' · ');
       schedule(s.atualizando ? 3000 : 60000);
     } catch (e) {

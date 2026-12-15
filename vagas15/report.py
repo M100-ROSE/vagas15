@@ -181,16 +181,16 @@ def render_html(run: RunResult) -> str:
 <title>Vagas 15 · Ponta Grossa e home office</title>
 <style>
 :root {{
-  --bg:#070b12; --panel:#0e1522; --panel2:#111b2b; --line:rgba(120,170,220,.16);
-  --ink:#e8eef7; --muted:#93a3ba; --orange:#ff7a1a; --cyan:#38d0ff;
-  --green:#5ee6a8; --amber:#ffc84a; --red:#ff5d6c; --radius:18px;
+  --bg:#141518; --panel:#1b1c20; --panel2:#212228; --line:rgba(200,195,185,.16);
+  --ink:#e8e6e1; --muted:#a3a5ab; --orange:#b77955; --cyan:#7e93ad;
+  --green:#8aa88f; --amber:#c2a15c; --red:#bd7373; --radius:18px;
 }}
 * {{ box-sizing:border-box; }}
 html,body {{ margin:0; }}
 body {{
   color:var(--ink); background:
-    radial-gradient(1100px 650px at 15% -10%, rgba(56,208,255,.10), transparent 60%),
-    radial-gradient(1000px 650px at 90% 0%, rgba(255,122,26,.10), transparent 55%),
+    radial-gradient(1100px 650px at 15% -10%, rgba(126,147,173,.05), transparent 60%),
+    radial-gradient(1000px 650px at 90% 0%, rgba(183,121,85,.05), transparent 55%),
     var(--bg);
   font-family:"Segoe UI", system-ui, -apple-system, sans-serif; line-height:1.5;
 }}
@@ -198,7 +198,7 @@ a {{ color:var(--cyan); }}
 .hero {{ max-width:1180px; margin:0 auto; padding:56px 24px 20px; }}
 .badge {{
   display:inline-block; font-size:12px; letter-spacing:.14em; text-transform:uppercase;
-  color:var(--amber); border:1px solid rgba(255,200,74,.35); background:rgba(255,200,74,.08);
+  color:var(--amber); border:1px solid rgba(194,161,92,.35); background:rgba(194,161,92,.08);
   padding:6px 12px; border-radius:999px;
 }}
 h1 {{ font-size:clamp(30px,4vw,52px); line-height:1.05; margin:22px 0 12px; letter-spacing:-.02em; }}
@@ -210,8 +210,8 @@ h1 em {{ color:var(--orange); font-style:normal; }}
 .stat span {{ font-size:12px; color:var(--muted); }}
 main {{ max-width:1180px; margin:0 auto; padding:6px 24px 70px; }}
 .notice {{
-  border:1px solid rgba(255,200,74,.28); background:rgba(255,200,74,.07);
-  padding:16px 18px; border-radius:var(--radius); color:#f4e7c4; font-size:14px; margin:26px 0 20px;
+  border:1px solid rgba(194,161,92,.28); background:rgba(194,161,92,.07);
+  padding:16px 18px; border-radius:var(--radius); color:#e6ddc6; font-size:14px; margin:26px 0 20px;
 }}
 .notice strong {{ color:var(--amber); }}
 .toolbar {{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:24px 0 18px; }}
@@ -219,14 +219,14 @@ input[type=search] {{
   flex:1 1 260px; min-width:220px; background:var(--panel); border:1px solid var(--line);
   color:var(--ink); border-radius:12px; padding:12px 14px; font-size:15px; outline:none;
 }}
-input[type=search]:focus {{ border-color:rgba(56,208,255,.55); }}
+input[type=search]:focus {{ border-color:rgba(126,147,173,.55); }}
 .chip, .toggle {{
   background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:999px;
   padding:9px 14px; font-size:13px; cursor:pointer;
 }}
-.chip:hover, .toggle:hover {{ border-color:rgba(56,208,255,.45); }}
-.chip.active, .toggle.active {{ background:rgba(56,208,255,.14); border-color:var(--cyan); color:var(--cyan); }}
-.toggle.active {{ background:rgba(255,122,26,.14); border-color:var(--orange); color:var(--orange); }}
+.chip:hover, .toggle:hover {{ border-color:rgba(126,147,173,.45); }}
+.chip.active, .toggle.active {{ background:rgba(126,147,173,.14); border-color:var(--cyan); color:var(--cyan); }}
+.toggle.active {{ background:rgba(183,121,85,.14); border-color:var(--orange); color:var(--orange); }}
 .grid {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:16px; }}
 .job {{
   background:linear-gradient(180deg, var(--panel2), var(--panel));
@@ -240,24 +240,24 @@ input[type=search]:focus {{ border-color:rgba(56,208,255,.55); }}
 .company {{ margin:0; color:var(--muted); font-size:14px; }}
 .tags {{ display:flex; flex-wrap:wrap; gap:6px; margin:4px 0; }}
 .tag {{ font-size:11px; padding:3px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted); }}
-.tag.ok {{ color:var(--green); border-color:rgba(94,230,168,.35); }}
-.tag.new {{ color:#08111c; background:linear-gradient(90deg, var(--cyan), var(--green)); border-color:transparent; font-weight:700; }}
-.tag.warn {{ color:var(--amber); border-color:rgba(255,200,74,.35); }}
-.tag.bad {{ color:var(--red); border-color:rgba(255,93,108,.35); }}
-.tag.remote {{ color:var(--orange); border-color:rgba(255,122,26,.4); }}
-.tag.pool {{ color:var(--cyan); border-color:rgba(56,208,255,.35); }}
+.tag.ok {{ color:var(--green); border-color:rgba(138,168,143,.35); }}
+.tag.new {{ color:#141518; background:linear-gradient(90deg, var(--cyan), var(--green)); border-color:transparent; font-weight:700; }}
+.tag.warn {{ color:var(--amber); border-color:rgba(194,161,92,.35); }}
+.tag.bad {{ color:var(--red); border-color:rgba(189,115,115,.35); }}
+.tag.remote {{ color:var(--orange); border-color:rgba(183,121,85,.4); }}
+.tag.pool {{ color:var(--cyan); border-color:rgba(126,147,173,.35); }}
 .tag.sal {{ color:var(--green); }}
 .tag.note {{ color:var(--muted); font-style:italic; }}
 .desc {{ color:var(--muted); font-size:13px; margin:4px 0 0; }}
 .actions {{ margin-top:auto; padding-top:10px; }}
 .btn {{
   display:inline-block; text-decoration:none; font-weight:600; font-size:14px;
-  color:#08111c; background:linear-gradient(90deg, var(--cyan), var(--green));
+  color:#141518; background:linear-gradient(90deg, var(--cyan), var(--green));
   padding:10px 14px; border-radius:12px;
 }}
 .empty {{ border:1px dashed var(--line); border-radius:var(--radius); padding:30px; text-align:center; color:var(--muted); }}
-.excluded {{ margin:30px 0; border:1px solid rgba(255,93,108,.25); border-radius:16px; padding:14px 16px; background:rgba(255,93,108,.05); }}
-.excluded summary {{ cursor:pointer; color:#ffb8bf; }}
+.excluded {{ margin:30px 0; border:1px solid rgba(189,115,115,.25); border-radius:16px; padding:14px 16px; background:rgba(189,115,115,.05); }}
+.excluded summary {{ cursor:pointer; color:#d69a9a; }}
 .excluded ul {{ margin:12px 0 0; padding-left:20px; color:var(--muted); font-size:14px; }}
 .sources {{ margin-top:44px; }}
 .sources > h2, .howto h2 {{ font-size:26px; margin:0 0 16px; }}
@@ -266,7 +266,7 @@ input[type=search]:focus {{ border-color:rgba(56,208,255,.55); }}
 .source {{ border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin-bottom:10px; background:var(--panel); }}
 .source-main {{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }}
 .source .dot {{ width:9px; height:9px; border-radius:50%; background:var(--muted); }}
-.source.st-ok .dot {{ background:var(--green); box-shadow:0 0 8px rgba(94,230,168,.7); }}
+.source.st-ok .dot {{ background:var(--green); box-shadow:0 0 8px rgba(138,168,143,.7); }}
 .source.st-empty .dot {{ background:var(--muted); }}
 .source.st-manual .dot {{ background:var(--cyan); }}
 .source.st-warn .dot {{ background:var(--amber); }}
