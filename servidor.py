@@ -160,23 +160,23 @@ def _waiting_page() -> str:
 <style>
 body{margin:0;min-height:100vh;display:grid;place-items:center;color:#eef3fb;
 font-family:"Segoe UI",system-ui,-apple-system,sans-serif;padding:24px;
-background:radial-gradient(1000px 600px at 15% -10%,rgba(36,86,230,.45),transparent 60%),
-radial-gradient(900px 600px at 90% 0%,rgba(255,107,87,.22),transparent 55%),#101f57}
-.box{max-width:560px;width:100%;background:linear-gradient(180deg,#1d3d9d,#16286b);
-border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:38px 36px;
-box-shadow:0 24px 60px rgba(4,8,32,.55)}
+background:radial-gradient(1000px 600px at 15% -10%,rgba(56,208,255,.16),transparent 60%),
+radial-gradient(900px 600px at 90% 0%,rgba(255,122,26,.14),transparent 55%),#070b14}
+.box{max-width:560px;width:100%;background:linear-gradient(180deg,#12203a,#0d1526);
+border:1px solid rgba(148,184,255,.18);border-radius:22px;padding:38px 36px;
+box-shadow:0 24px 60px rgba(2,6,16,.55)}
 .brand{display:flex;align-items:center;gap:13px;margin-bottom:22px}
 .mark{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;transform:rotate(-3deg);
-background:linear-gradient(92deg,#ff6b57,#ff8f5e);color:#fff;font-weight:900;font-size:20px;
-box-shadow:0 8px 22px rgba(255,107,87,.42)}
-h1{margin:0;font-size:27px;letter-spacing:-.02em}em{color:#ffb59d;font-style:normal}
-small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:#a5b8ee;margin-top:2px}
-.status-line{display:flex;align-items:center;gap:12px;color:#dbe6ff;font-size:15px;margin:0 0 14px}
+background:linear-gradient(92deg,#ff7a1a,#ffc84a);color:#1a0e02;font-weight:900;font-size:20px;
+box-shadow:0 8px 22px rgba(255,122,26,.38)}
+h1{margin:0;font-size:27px;letter-spacing:-.02em}em{color:#ff7a1a;font-style:normal}
+small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:#6d8099;margin-top:2px}
+.status-line{display:flex;align-items:center;gap:12px;color:#c6d4e8;font-size:15px;margin:0 0 14px}
 .spinner{width:20px;height:20px;flex:0 0 auto;border-radius:50%;
-border:3px solid rgba(255,255,255,.25);border-top-color:#ff8f5e;animation:spin .8s linear infinite}
+border:3px solid rgba(56,208,255,.25);border-top-color:#38d0ff;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-p.hint{color:#a5b8ee;line-height:1.65;margin:0;font-size:14px}
-code{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:2px 7px;border-radius:7px;color:#ffb59d}
+p.hint{color:#9aacc4;line-height:1.65;margin:0;font-size:14px}
+code{background:#162741;border:1px solid rgba(148,184,255,.2);padding:2px 7px;border-radius:7px;color:#38d0ff}
 </style></head><body><div class="box">
 <div class="brand"><span class="mark">15</span>
 <div><h1>Vagas <em>15</em></h1><small>Jovem Aprendiz · PG + home office</small></div></div>
@@ -204,12 +204,12 @@ tick();
 INJECT = """
 <style>
 #livebar{position:sticky;top:0;z-index:999;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
-padding:10px 18px;background:rgba(18,32,86,.94);border-bottom:1px solid rgba(140,165,255,.22);
-color:#a5b8ee;font:500 13px "Inter","Segoe UI",system-ui,sans-serif;backdrop-filter:blur(14px);
-box-shadow:0 8px 24px rgba(10,18,60,.35)}
-#livebar::before{content:"15";font-weight:900;font-size:11px;color:#fff;flex:0 0 auto;
+padding:10px 18px;background:rgba(7,11,20,.92);border-bottom:1px solid rgba(148,184,255,.20);
+color:#9aacc4;font:500 13px "Inter","Segoe UI",system-ui,sans-serif;backdrop-filter:blur(14px);
+box-shadow:0 8px 24px rgba(2,6,16,.35)}
+#livebar::before{content:"15";font-weight:900;font-size:11px;color:#1a0e02;flex:0 0 auto;
 width:26px;height:26px;border-radius:8px;display:grid;place-items:center;transform:rotate(-3deg);
-background:linear-gradient(92deg,#ff6b57,#ff8f5e)}
+background:linear-gradient(92deg,#ff7a1a,#ffc84a)}
 #livebar .pulse{width:8px;height:8px;border-radius:50%;background:#3fe0a0;
 box-shadow:0 0 10px rgba(63,224,160,.85);flex:0 0 auto;animation:lp 2.4s infinite}
 #livebar.updating .pulse{background:#ffc84a;box-shadow:0 0 10px rgba(255,200,74,.9);
@@ -217,12 +217,12 @@ animation:lp 1.1s infinite}
 @keyframes lp{50%{opacity:.3}}
 #livebar b{color:#eef3fb}
 #livebar .sp{flex:1}
-#livebar a{color:#ffb59d;text-decoration:none;font-size:12.5px;font-weight:600;
-border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 12px}
-#livebar a:hover{border-color:#ff6b57}
-#livebar button{cursor:pointer;background:linear-gradient(92deg,#ff6b57,#ff8f5e);
-border:0;color:#fff;font-weight:750;border-radius:999px;padding:8px 16px;font-size:12.5px;
-box-shadow:0 6px 16px rgba(255,107,87,.35);transition:.18s}
+#livebar a{color:#38d0ff;text-decoration:none;font-size:12.5px;font-weight:600;
+border:1px solid rgba(148,184,255,.25);border-radius:999px;padding:6px 12px}
+#livebar a:hover{border-color:#38d0ff}
+#livebar button{cursor:pointer;background:linear-gradient(92deg,#38d0ff,#3fe0a0);
+border:0;color:#06121f;font-weight:750;border-radius:999px;padding:8px 16px;font-size:12.5px;
+box-shadow:0 6px 16px rgba(56,208,255,.28);transition:.18s}
 #livebar button:hover{filter:brightness(1.1);transform:translateY(-1px)}
 #livebar button:disabled{opacity:.55;cursor:wait;transform:none}
 @media(max-width:560px){#livebar{font-size:12px;padding:8px 12px;gap:8px}}
