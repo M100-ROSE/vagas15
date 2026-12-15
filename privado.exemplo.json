@@ -1,0 +1,11 @@
+{
+  "_comentario": "Copie para privado.json (mesma pasta) e preencha. Esse arquivo fica SÓ no seu PC: está no .gitignore e nunca é enviado ao GitHub. Não precisa de CPF nem documentos aqui.",
+  "nome": "Seu Nome Completo",
+  "email": "voce@email.com",
+  "telefone": "42999999999",
+  "cidade": "Ponta Grossa",
+  "curriculo_pdf": "curriculo.pdf",
+  "_whatsapp": "Para receber o aviso de vaga nova no WhatsApp (serviço gratuito CallMeBot): 1) Adicione o número do CallMeBot (mostrado em callmebot.com) no WhatsApp e envie a mensagem 'I allow callmebot to send me messages'; 2) eles respondem com sua chave (apikey); 3) coloque abaixo seu telefone com DDD, só números (ex.: 5542999999999) e a chave.",
+  "whatsapp_telefone": "5542999999999",
+  "whatsapp_apikey": "SUA_CHAVE_CALLMEBOT"
+}

@@ -57,6 +57,8 @@ def _render_job(job: Job, run: RunResult) -> str:
             when += " (hoje)" if days == 0 else f" (há {days} dia{'s' if days != 1 else ''})"
 
     tags = []
+    if job.uid in getattr(run, "new_uids", set()):
+        tags.append('<span class="tag new">vaga nova</span>')
     if job.remote:
         tags.append('<span class="tag remote">home office</span>')
     if job.kind == "banco-talento":
@@ -239,6 +241,7 @@ input[type=search]:focus {{ border-color:rgba(56,208,255,.55); }}
 .tags {{ display:flex; flex-wrap:wrap; gap:6px; margin:4px 0; }}
 .tag {{ font-size:11px; padding:3px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted); }}
 .tag.ok {{ color:var(--green); border-color:rgba(94,230,168,.35); }}
+.tag.new {{ color:#08111c; background:linear-gradient(90deg, var(--cyan), var(--green)); border-color:transparent; font-weight:700; }}
 .tag.warn {{ color:var(--amber); border-color:rgba(255,200,74,.35); }}
 .tag.bad {{ color:var(--red); border-color:rgba(255,93,108,.35); }}
 .tag.remote {{ color:var(--orange); border-color:rgba(255,122,26,.4); }}
@@ -340,6 +343,9 @@ code {{ background:var(--panel2); padding:2px 6px; border-radius:6px; color:var(
         <li>Cadastre-se em <strong>todas</strong> as entidades: cada uma tem empresas parceiras diferentes.</li>
         <li>Procure a Agência do Trabalhador de Ponta Grossa com a Carteira de Trabalho Digital.</li>
         <li>Refaça a busca toda semana: as vagas de aprendiz abrem e fecham rápido.</li>
+        <li>Vagas com selo <strong>vaga nova</strong> apareceram na última atualização — aplique nelas primeiro.</li>
+        <li>No seu PC: <code>python candidatar.py --indice N</code> abre a vaga no Chrome com o
+        formulário preenchido (nome, contatos e currículo) para você conferir e enviar.</li>
       </ul>
     </div>
     <div class="box">

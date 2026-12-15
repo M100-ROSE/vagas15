@@ -310,6 +310,47 @@ vagas15/
 └─ saida/                  # gerado na execução (fora do git)
 ```
 
+## Candidatura assistida + aviso de vaga nova no WhatsApp
+
+Toda atualização compara as vagas com a geração anterior: o que não estava lá ganha o
+selo **vaga nova** no relatório e pode te avisar no WhatsApp.
+
+### 1) Configure seu arquivo privado (só no seu PC)
+
+```powershell
+Copy-Item privado.exemplo.json privado.json
+notepad privado.json   # nome, e-mail, telefone, cidade e caminho do currículo PDF
+```
+
+O `privado.json`, o currículo e o perfil do navegador ficam no **`.gitignore`** —
+nunca vão para o GitHub público. Não precisa colocar CPF/documentos.
+
+### 2) Aviso no WhatsApp (gratuito, via CallMeBot)
+
+1. No WhatsApp, adicione o número do CallMeBot (mostrado em callmebot.com) e envie
+   `I allow callmebot to send me messages`;
+2. Eles respondem com a sua chave; coloque `whatsapp_telefone` (com DDD, só números,
+   ex.: `5542999999999`) e `whatsapp_apikey` no `privado.json`;
+3. Pronto: a cada atualização (01:00/12:00/18:00 ou busca manual), vaga nova = mensagem
+   no seu WhatsApp. Sem configurar, o aviso simplesmente não é enviado.
+
+### 3) Se candidatar com o formulário preenchido
+
+```powershell
+python candidatar.py --indice 3            # 3ª vaga da lista atual
+python candidatar.py --titulo "Panvel"     # por trecho do título/empresa
+python candidatar.py --link "https://..."  # endereço direto
+```
+
+Ele abre a vaga no Chrome (perfil próprio em `navegador_perfil/` — faça login na
+Gupy/Catho uma vez e fica salvo), tenta preencher nome/e-mail/telefone/cidade e anexa
+seu PDF. **Ele nunca clica em enviar**: você confere e envia pelo botão do site.
+Depois do login, aperte Enter na janela do script para ele preencher de novo.
+
+> Limite honesto: cada site tem seu fluxo (conta, testes, CAPTCHA). Por isso o envio é
+> assistido, com você revisando — automação total violaria os termos de vários sites e
+> poderia bloquear sua conta.
+
 ## Limitações e manutenção
 
 - Os sites mudam. Se uma fonte começar a devolver 0 ou erro, rode

@@ -8,3 +8,9 @@ logs/
 *.log
 saida/.atualizando.lock
 saida/*.tmp-*
+# Privacidade: dados pessoais e currículo nunca vão para o repositório público
+privado.json
+curriculo.pdf
+currículo.pdf
+curriculos/
+navegador_perfil/

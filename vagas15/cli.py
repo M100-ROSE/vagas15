@@ -158,8 +158,20 @@ def main(argv: list[str] | None = None) -> int:
 
     run_result = run(cfg, on_source=on_source)
 
+    from .update import detectar_novas
+
+    run_result.new_uids, novas = detectar_novas(args.saida, run_result.jobs)
+
     paths = save_all(run_result, args.saida)
     render_summary(run_result)
+
+    if novas:
+        from .notify import avisar_novas_vagas
+
+        console.print(
+            f"[green]{len(novas)} vaga(s) nova(s)[/green] desde a última atualização · "
+            f"{avisar_novas_vagas(novas)} · se candidatar: [bold]python candidatar.py --indice N[/bold]"
+        )
 
     console.print()
     console.print(f"[green]Relatório HTML:[/green] {os.path.abspath(paths['html'])}")

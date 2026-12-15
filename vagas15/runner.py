@@ -18,6 +18,7 @@ class RunResult:
     jobs: list[Job] = field(default_factory=list)
     excluded_age: list[Job] = field(default_factory=list)
     excluded_other: int = 0
+    new_uids: set[str] = field(default_factory=set)  # vagas que não estavam na geração anterior
 
 
 def run(
