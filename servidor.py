@@ -1,0 +1,389 @@
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+import re
+import socket
+import threading
+from datetime import datetime, timedelta
+from logging.handlers import RotatingFileHandler
+from pathlib import Path
+
+from flask import Flask, Response, jsonify, request, send_file
+
+from vagas15.filters import Config
+from vagas15.update import UpdateBusy, atualizar
+
+ROOT = Path(__file__).resolve().parent
+SAIDA = ROOT / "saida"
+DATA = SAIDA / "vagas.json"
+HTML = SAIDA / "vagas.html"
+CSV = SAIDA / "vagas.csv"
+LOG_DIR = ROOT / "logs"
+LOG_DIR.mkdir(parents=True, exist_ok=True)
+
+SCHEDULE = ((1, 0), (12, 0), (18, 0))
+
+logging.basicConfig(
+    handlers=[
+        RotatingFileHandler(
+            LOG_DIR / "servidor.log",
+            maxBytes=2_000_000,
+            backupCount=2,
+            encoding="utf-8",
+        )
+    ],
+    level=logging.INFO,
+    format="%(asctime)s %(levelname)s %(message)s",
+    force=True,
+)
+log = logging.getLogger("vagas15.site")
+
+app = Flask(__name__)
+app.json.ensure_ascii = False
+
+_state_lock = threading.Lock()
+_updating = False
+_last_error = ""
+
+
+def _read_data() -> dict:
+    try:
+        return json.loads(DATA.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError, OSError):
+        return {}
+
+
+def _next_run(now: datetime | None = None) -> str:
+    now = now or datetime.now()
+    candidates = []
+    for hour, minute in SCHEDULE:
+        target = now.replace(hour=hour, minute=minute, second=0, microsecond=0)
+        if target <= now:
+            target += timedelta(days=1)
+        candidates.append(target)
+    return min(candidates).strftime("%d/%m/%Y %H:%M")
+
+
+def _status_payload() -> dict:
+    data = _read_data()
+    jobs = data.get("vagas") or []
+    generated = data.get("gerado_em") or ""
+    generated_br = ""
+    if generated:
+        try:
+            generated_br = datetime.fromisoformat(generated).strftime("%d/%m/%Y %H:%M")
+        except ValueError:
+            generated_br = generated
+    return {
+        "existe": bool(jobs),
+        "total": int(data.get("total") or len(jobs)),
+        "home_office": sum(1 for job in jobs if job.get("remote")),
+        "gerado_em": generated,
+        "gerado_em_br": generated_br,
+        "proxima": _next_run(),
+        "atualizando": _updating,
+        "erro": _last_error,
+        "fontes": data.get("fontes") or [],
+        "horarios": ["01:00", "12:00", "18:00"],
+    }
+
+
+def _run_update() -> None:
+    global _updating, _last_error
+    try:
+        cfg = Config(
+            city="Ponta Grossa",
+            uf="PR",
+            include_remote=True,
+            nearby=False,
+            include_blocked_age=False,
+            max_items=300,
+            timeout=40,
+            browser=True,
+            output_dir=str(SAIDA),
+        )
+        result = atualizar(cfg, SAIDA)
+        _last_error = ""
+        log.info("Atualização concluída: %s vagas", len(result.jobs))
+    except UpdateBusy as exc:
+        log.info("Atualização ignorada: %s", exc)
+    except Exception as exc:  # noqa: BLE001
+        _last_error = str(exc)[:240]
+        log.exception("Falha na atualização")
+    finally:
+        with _state_lock:
+            _updating = False
+
+
+def _start_update() -> bool:
+    global _updating
+    with _state_lock:
+        if _updating:
+            return False
+        _updating = True
+    threading.Thread(target=_run_update, daemon=True, name="vagas15-update").start()
+    return True
+
+
+def _allowed_update() -> bool:
+    ip = request.remote_addr or ""
+    return bool(
+        ip in ("127.0.0.1", "::1")
+        or ip.startswith("192.168.")
+        or ip.startswith("10.")
+        or re.match(r"172\.(1[6-9]|2\d|3[01])\.", ip)
+    )
+
+
+def _bootstrap() -> None:
+    """Se o site subir sem dados (ou com dados velhos), busca uma vez."""
+    if not DATA.exists():
+        _start_update()
+        return
+    try:
+        data = json.loads(DATA.read_text(encoding="utf-8"))
+        generated = datetime.fromisoformat(data.get("gerado_em") or "")
+        if datetime.now() - generated > timedelta(hours=6):
+            _start_update()
+    except Exception:  # noqa: BLE001
+        _start_update()
+
+
+def _waiting_page() -> str:
+    return """<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vagas 15 — preparando o site</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#070b12;color:#e8eef7;
+font-family:"Segoe UI",system-ui,sans-serif;padding:24px}
+.box{max-width:560px;background:#0e1522;border:1px solid rgba(120,170,220,.18);border-radius:20px;padding:34px}
+h1{margin:0 0 10px;font-size:30px}em{color:#ff7a1a;font-style:normal}
+p{color:#93a3ba;line-height:1.6}
+code{background:#111b2b;padding:2px 6px;border-radius:6px;color:#38d0ff}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ffc84a;
+box-shadow:0 0 10px rgba(255,200,74,.8);margin-right:8px;animation:p 1.2s infinite}
+@keyframes p{50%{opacity:.25}}
+</style></head><body><div class="box">
+<h1>Vagas <em>15</em></h1>
+<p><span class="dot"></span><span id="st">Preparando a primeira atualização…</span></p>
+<p>O site carrega sozinho assim que a busca terminar. Se demorar, rode
+<code>atualizar_agora.bat</code> no computador.</p>
+</div>
+<script>
+async function tick(){
+  try{
+    const r=await fetch('/api/status',{cache:'no-store'});
+    const s=await r.json();
+    if(s.existe){location.reload();return;}
+    const el=document.getElementById('st');
+    if(s.atualizando) el.textContent='Buscando vagas agora…';
+    else if(s.erro) el.textContent='Erro: '+s.erro;
+    else el.textContent='Aguardando dados. Você pode rodar atualizar_agora.bat.';
+  }catch(e){}
+  setTimeout(tick,4000);
+}
+tick();
+</script></body></html>"""
+
+
+INJECT = """
+<style>
+#livebar{position:sticky;top:0;z-index:999;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+padding:10px 18px;background:rgba(7,11,18,.94);border-bottom:1px solid rgba(120,170,220,.18);
+color:#93a3ba;font:13px "Segoe UI",system-ui,sans-serif;backdrop-filter:blur(10px)}
+#livebar .pulse{width:8px;height:8px;border-radius:50%;background:#5ee6a8;
+box-shadow:0 0 10px rgba(94,230,168,.8);flex:0 0 auto}
+#livebar.updating .pulse{background:#ffc84a;box-shadow:0 0 10px rgba(255,200,74,.9);
+animation:lp 1.1s infinite}
+@keyframes lp{50%{opacity:.3}}
+#livebar b{color:#e8eef7}
+#livebar .sp{flex:1}
+#livebar a{color:#38d0ff;text-decoration:none;font-size:12px}
+#livebar button{cursor:pointer;background:rgba(56,208,255,.10);border:1px solid rgba(56,208,255,.35);
+color:#38d0ff;border-radius:999px;padding:6px 12px;font-size:12px}
+#livebar button:hover{background:rgba(56,208,255,.18)}
+#livebar button:disabled{opacity:.55;cursor:wait}
+@media(max-width:560px){#livebar{font-size:12px;padding:8px 12px;gap:8px}}
+</style>
+<div id="livebar">
+  <span class="pulse"></span>
+  <span id="livebar-text">Carregando status…</span>
+  <span class="sp"></span>
+  <a href="/vagas.csv">baixar CSV</a>
+  <button id="livebar-update" type="button">Atualizar agora</button>
+</div>
+<script>
+(function () {
+  var stamp = __STAMP__;
+  var bar = document.getElementById('livebar');
+  var txt = document.getElementById('livebar-text');
+  var btn = document.getElementById('livebar-update');
+  var timer = null;
+
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"]/g, function (c) {
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
+    });
+  }
+  function schedule(ms) { clearTimeout(timer); timer = setTimeout(poll, ms); }
+
+  async function poll() {
+    try {
+      var r = await fetch('/api/status', {cache: 'no-store'});
+      var s = await r.json();
+      if (s.gerado_em && s.gerado_em !== stamp) { location.reload(); return; }
+      var parts = [];
+      if (s.existe) {
+        parts.push('<b>' + s.total + '</b> vaga' + (s.total === 1 ? '' : 's'));
+        parts.push(s.home_office + ' home office');
+        parts.push('atualizado em <b>' + esc(s.gerado_em_br || '—') + '</b>');
+        parts.push('próxima: ' + esc(s.proxima));
+      } else {
+        parts.push('Sem dados ainda');
+      }
+      if (s.atualizando) {
+        bar.classList.add('updating');
+        parts.unshift('Atualizando agora…');
+        btn.disabled = true;
+        btn.textContent = 'Atualizando…';
+      } else {
+        bar.classList.remove('updating');
+        btn.disabled = false;
+        btn.textContent = 'Atualizar agora';
+      }
+      if (s.erro) parts.push('<span style="color:#ff8a94">erro: ' + esc(s.erro) + '</span>');
+      txt.innerHTML = parts.join(' · ');
+      schedule(s.atualizando ? 3000 : 60000);
+    } catch (e) {
+      txt.textContent = 'Status indisponível';
+      schedule(15000);
+    }
+  }
+
+  btn.addEventListener('click', async function () {
+    btn.disabled = true;
+    btn.textContent = 'Iniciando…';
+    try {
+      var r = await fetch('/atualizar', {method: 'POST'});
+      var j = await r.json();
+      if (!r.ok) {
+        alert(j.message || 'Não foi possível atualizar.');
+        btn.disabled = false;
+        btn.textContent = 'Atualizar agora';
+        return;
+      }
+      schedule(2000);
+    } catch (e) {
+      alert('Falha ao contatar o servidor.');
+      btn.disabled = false;
+      btn.textContent = 'Atualizar agora';
+    }
+  });
+  poll();
+})();
+</script>
+"""
+
+
+@app.after_request
+def _headers(resp):
+    if request.path == "/" or request.path.startswith("/api"):
+        resp.headers["Cache-Control"] = "no-store"
+    resp.headers["X-Content-Type-Options"] = "nosniff"
+    resp.headers["Referrer-Policy"] = "same-origin"
+    return resp
+
+
+@app.get("/")
+def index():
+    if not HTML.exists():
+        return Response(_waiting_page(), mimetype="text/html")
+    html = HTML.read_text(encoding="utf-8")
+    stamp = _read_data().get("gerado_em") or ""
+    script = INJECT.replace("__STAMP__", json.dumps(stamp))
+    if "</body>" in html:
+        html = html.replace("</body>", script + "\n</body>", 1)
+    else:
+        html += script
+    return Response(html, mimetype="text/html")
+
+
+@app.get("/api/status")
+def api_status():
+    return jsonify(_status_payload())
+
+
+@app.get("/api/vagas")
+def api_vagas():
+    data = _read_data()
+    if not data:
+        return jsonify({"erro": "Ainda não há dados. Aguarde a primeira atualização."}), 503
+    return jsonify(data)
+
+
+@app.post("/atualizar")
+def api_atualizar():
+    if not _allowed_update():
+        return jsonify({"ok": False, "message": "Atualização permitida apenas na rede local."}), 403
+    if not _start_update():
+        return jsonify({"ok": False, "message": "Já existe uma atualização em andamento."}), 409
+    return jsonify({"ok": True, "message": "Atualização iniciada."})
+
+
+@app.get("/vagas.csv")
+def baixar_csv():
+    if not CSV.exists():
+        return jsonify({"erro": "CSV ainda não gerado."}), 404
+    return send_file(CSV, as_attachment=True, download_name="vagas15.csv")
+
+
+@app.get("/vagas.json")
+def baixar_json():
+    if not DATA.exists():
+        return jsonify({"erro": "JSON ainda não gerado."}), 404
+    return send_file(DATA, as_attachment=True, download_name="vagas15.json")
+
+
+@app.get("/saude")
+def saude():
+    return jsonify({"ok": True, "atualizando": _updating})
+
+
+def _lan_ip() -> str:
+    try:
+        sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        sock.connect(("8.8.8.8", 80))
+        ip = sock.getsockname()[0]
+        sock.close()
+        return ip
+    except OSError:
+        return "127.0.0.1"
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Site local das vagas 15.")
+    parser.add_argument("--host", default="0.0.0.0", help="Endereço (padrão: 0.0.0.0)")
+    parser.add_argument("--port", type=int, default=8787, help="Porta (padrão: 8787)")
+    parser.add_argument("--sem-bootstrap", action="store_true", help="Não buscar ao iniciar")
+    args = parser.parse_args(argv)
+
+    if not args.sem_bootstrap:
+        threading.Thread(target=_bootstrap, daemon=True, name="vagas15-bootstrap").start()
+
+    ip = _lan_ip()
+    log.info("Site em http://127.0.0.1:%s e http://%s:%s", args.port, ip, args.port)
+    print(f"Vagas 15 no ar:")
+    print(f"  http://localhost:{args.port}")
+    if ip not in ("127.0.0.1", "0.0.0.0"):
+        print(f"  http://{ip}:{args.port}  (mesma rede Wi-Fi)")
+    print(f"Atualizações agendadas: 01:00, 12:00 e 18:00")
+    print("Pare com Ctrl+C.")
+    app.run(host=args.host, port=args.port, debug=False, use_reloader=False, threaded=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
