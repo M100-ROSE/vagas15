@@ -77,7 +77,8 @@ def _status_payload() -> dict:
         except ValueError:
             generated_br = generated
     return {
-        "existe": bool(jobs),
+        # dados existem mesmo com 0 vagas (ex.: busca de hoje sem resultados)
+        "existe": bool(data),
         "total": int(data.get("total") or len(jobs)),
         "home_office": sum(1 for job in jobs if job.get("remote")),
         "gerado_em": generated,
@@ -157,19 +158,30 @@ def _waiting_page() -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vagas 15 — preparando o site</title>
 <style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#070b12;color:#e8eef7;
-font-family:"Segoe UI",system-ui,sans-serif;padding:24px}
-.box{max-width:560px;background:#0e1522;border:1px solid rgba(120,170,220,.18);border-radius:20px;padding:34px}
-h1{margin:0 0 10px;font-size:30px}em{color:#ff7a1a;font-style:normal}
-p{color:#93a3ba;line-height:1.6}
-code{background:#111b2b;padding:2px 6px;border-radius:6px;color:#38d0ff}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ffc84a;
-box-shadow:0 0 10px rgba(255,200,74,.8);margin-right:8px;animation:p 1.2s infinite}
-@keyframes p{50%{opacity:.25}}
+body{margin:0;min-height:100vh;display:grid;place-items:center;color:#eef3fb;
+font-family:"Segoe UI",system-ui,-apple-system,sans-serif;padding:24px;
+background:radial-gradient(1000px 600px at 15% -10%,rgba(36,86,230,.45),transparent 60%),
+radial-gradient(900px 600px at 90% 0%,rgba(255,107,87,.22),transparent 55%),#101f57}
+.box{max-width:560px;width:100%;background:linear-gradient(180deg,#1d3d9d,#16286b);
+border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:38px 36px;
+box-shadow:0 24px 60px rgba(4,8,32,.55)}
+.brand{display:flex;align-items:center;gap:13px;margin-bottom:22px}
+.mark{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;transform:rotate(-3deg);
+background:linear-gradient(92deg,#ff6b57,#ff8f5e);color:#fff;font-weight:900;font-size:20px;
+box-shadow:0 8px 22px rgba(255,107,87,.42)}
+h1{margin:0;font-size:27px;letter-spacing:-.02em}em{color:#ffb59d;font-style:normal}
+small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:#a5b8ee;margin-top:2px}
+.status-line{display:flex;align-items:center;gap:12px;color:#dbe6ff;font-size:15px;margin:0 0 14px}
+.spinner{width:20px;height:20px;flex:0 0 auto;border-radius:50%;
+border:3px solid rgba(255,255,255,.25);border-top-color:#ff8f5e;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+p.hint{color:#a5b8ee;line-height:1.65;margin:0;font-size:14px}
+code{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:2px 7px;border-radius:7px;color:#ffb59d}
 </style></head><body><div class="box">
-<h1>Vagas <em>15</em></h1>
-<p><span class="dot"></span><span id="st">Preparando a primeira atualização…</span></p>
-<p>O site carrega sozinho assim que a busca terminar. Se demorar, rode
+<div class="brand"><span class="mark">15</span>
+<div><h1>Vagas <em>15</em></h1><small>Jovem Aprendiz · PG + home office</small></div></div>
+<p class="status-line"><span class="spinner" aria-hidden="true"></span><span id="st">Preparando a primeira atualização…</span></p>
+<p class="hint">O site carrega sozinho assim que a busca terminar. Se demorar, rode
 <code>atualizar_agora.bat</code> no computador.</p>
 </div>
 <script>
@@ -192,21 +204,29 @@ tick();
 INJECT = """
 <style>
 #livebar{position:sticky;top:0;z-index:999;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
-padding:10px 18px;background:rgba(7,11,18,.94);border-bottom:1px solid rgba(120,170,220,.18);
-color:#93a3ba;font:13px "Segoe UI",system-ui,sans-serif;backdrop-filter:blur(10px)}
-#livebar .pulse{width:8px;height:8px;border-radius:50%;background:#5ee6a8;
-box-shadow:0 0 10px rgba(94,230,168,.8);flex:0 0 auto}
+padding:10px 18px;background:rgba(18,32,86,.94);border-bottom:1px solid rgba(140,165,255,.22);
+color:#a5b8ee;font:500 13px "Inter","Segoe UI",system-ui,sans-serif;backdrop-filter:blur(14px);
+box-shadow:0 8px 24px rgba(10,18,60,.35)}
+#livebar::before{content:"15";font-weight:900;font-size:11px;color:#fff;flex:0 0 auto;
+width:26px;height:26px;border-radius:8px;display:grid;place-items:center;transform:rotate(-3deg);
+background:linear-gradient(92deg,#ff6b57,#ff8f5e)}
+#livebar .pulse{width:8px;height:8px;border-radius:50%;background:#3fe0a0;
+box-shadow:0 0 10px rgba(63,224,160,.85);flex:0 0 auto;animation:lp 2.4s infinite}
 #livebar.updating .pulse{background:#ffc84a;box-shadow:0 0 10px rgba(255,200,74,.9);
 animation:lp 1.1s infinite}
 @keyframes lp{50%{opacity:.3}}
-#livebar b{color:#e8eef7}
+#livebar b{color:#eef3fb}
 #livebar .sp{flex:1}
-#livebar a{color:#38d0ff;text-decoration:none;font-size:12px}
-#livebar button{cursor:pointer;background:rgba(56,208,255,.10);border:1px solid rgba(56,208,255,.35);
-color:#38d0ff;border-radius:999px;padding:6px 12px;font-size:12px}
-#livebar button:hover{background:rgba(56,208,255,.18)}
-#livebar button:disabled{opacity:.55;cursor:wait}
+#livebar a{color:#ffb59d;text-decoration:none;font-size:12.5px;font-weight:600;
+border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 12px}
+#livebar a:hover{border-color:#ff6b57}
+#livebar button{cursor:pointer;background:linear-gradient(92deg,#ff6b57,#ff8f5e);
+border:0;color:#fff;font-weight:750;border-radius:999px;padding:8px 16px;font-size:12.5px;
+box-shadow:0 6px 16px rgba(255,107,87,.35);transition:.18s}
+#livebar button:hover{filter:brightness(1.1);transform:translateY(-1px)}
+#livebar button:disabled{opacity:.55;cursor:wait;transform:none}
 @media(max-width:560px){#livebar{font-size:12px;padding:8px 12px;gap:8px}}
+@media(prefers-reduced-motion:reduce){#livebar .pulse{animation:none}}
 </style>
 <div id="livebar">
   <span class="pulse"></span>
@@ -304,7 +324,12 @@ def index():
     html = HTML.read_text(encoding="utf-8")
     stamp = _read_data().get("gerado_em") or ""
     script = INJECT.replace("__STAMP__", json.dumps(stamp))
-    if "</body>" in html:
+    body_at = html.lower().find("<body")
+    body_end = html.find(">", body_at) if body_at >= 0 else -1
+    if body_end >= 0:
+        # logo após <body>: a barra sticky fica fixa no topo desde o início
+        html = html[: body_end + 1] + "\n" + script + html[body_end + 1 :]
+    elif "</body>" in html:
         html = html.replace("</body>", script + "\n</body>", 1)
     else:
         html += script
