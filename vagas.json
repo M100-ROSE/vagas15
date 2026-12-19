@@ -1,0 +1,859 @@
+{
+  "gerado_em": "2026-12-19T12:00:10",
+  "cidade": "Ponta Grossa",
+  "uf": "PR",
+  "inclui_home_office": true,
+  "total": 24,
+  "removidas_por_idade": 2,
+  "excluidas_por_idade": [
+    {
+      "source": "gupy",
+      "title": "Aprendiz Administrativo | Escritórios e Obras OR",
+      "company": "OR",
+      "city": "",
+      "state": "",
+      "remote": true,
+      "url": "https://or.gupy.io/job/eyJqb2JJZCI6MTAwNTE3MDMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "description": "Se você está iniciando sua trajetória profissional e busca uma oportunidade para aprender, desenvolver habilidades e contribuir com uma grande empresa do setor de engenharia e construção, essa vaga é para você!Como Aprendiz Administrativo, você atuará apoiando rotinas e processos nas áreas administrativas da OR — tanto nos escritórios regionais quanto nas obras — tendo contato com diferentes frentes e aprendizados.Estamos reunindo candidatos(as) interessados(as) em futuras oportunidades de aprendizagem que serão abertas conforme a necessidade de cada regional. Ao se inscrever, seu perfil ficará registrado e poderá ser considerado nas próximas seleções.Responsabilidades e atribuiçõesApoiar nas rotinas administrativas da área;Organizar documentos, planilhas e arquivos;Apoiar em controles internos e lançamentos de informações nos sistemas;Apoiar no atendimento a integrantes e fornecedores;Contribuir para a organização e o bom funcionamento do ambiente de trabalho.Requisitos e qualificaçõesIdade entre 18 e 21 anos (critério do programa de aprendizagem);Cursando a partir do 9º ano do ensino fundamental ou ensino médio completo;Disponibilidade para atuar em escritórios ou obras (de acord",
+      "salary": "",
+      "published": "2025-10-07",
+      "kind": "aprendiz",
+      "age_min": 18,
+      "age_ok": false,
+      "school_note": "",
+      "notes": [
+        "Idade mínima 18 anos"
+      ],
+      "location": "Home office",
+      "published_br": "07/10/2025"
+    },
+    {
+      "source": "catho",
+      "title": "Jovem Aprendiz",
+      "company": "CONSULTORIA RH EVOLUIR",
+      "city": "Ponta Grossa",
+      "state": "PR",
+      "remote": false,
+      "url": "https://www.catho.com.br/vagas/jovem-aprendiz/39293017",
+      "description": "Há vagas em cidades próximas Publicada em 16/11 Recrutador ativo Jovem Aprendiz CONSULTORIA RH EVOLUIR 1 vaga - Ponta Grossa R$ 1.080 + 2 benefícios Enviando CV... Quero me candidatar",
+      "salary": "R$ 1.080",
+      "published": "2026-11-16",
+      "kind": "aprendiz",
+      "age_min": 80,
+      "age_ok": false,
+      "school_note": "",
+      "notes": [
+        "Idade mínima 80 anos"
+      ],
+      "location": "Ponta Grossa - PR",
+      "published_br": "16/11/2026"
+    }
+  ],
+  "vagas": [
+    {
+      "source": "gupy",
+      "title": "Jovem Aprendiz - Administrativo",
+      "company": "Votorantim Cimentos - Jovens Talentos",
+      "city": "Ponta Grossa",
+      "state": "Paraná",
+      "remote": false,
+      "url": "https://votorantimcimentostalentos.gupy.io/job/eyJqb2JJZCI6MTMwNTU4OTMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "description": "Todo mundo começa de algum lugar. Que tal começar numa empresa que constrói o Brasil há 90 anos?Na Votorantim Cimentos, os programas de Jovem Aprendiz e Estágio são a porta de entrada para uma carreira de verdade: aprender fazendo, com gente experiente do lado para ensinar, e uma multinacional brasileira inteira para explorar — 9 países e negócios que vão do cimento à economia circular.Aqui você não vai encontrar obra pronta — vai aprender a construir. Com protagonismo, desafio real e espaço para crescer no seu ritmo. Muita gente que hoje lidera nossas fábricas e áreas começou exatamente onde você está agora. A Engemix é a nossa unidade de concreto, presente desde 1968 nas obras que o Brasil conhece — do Aeroporto de Guarulhos ao Parque Olímpico. Com mais de 40 centrais pelo país, leva soluções desenvolvidas para as necessidades de cada obra. Trabalhar na Engemix é estar próximo da operação, dos clientes e de projetos que ganham forma em diferentes regiões — e poder passar por uma obra dizendo \"eu ajudei a construir\". Responsabilidades e atribuições Conferir, scanear e arquivar documentosControlar e analisar planilhas diversasAuxiliar no atendimento a clientes interno e externo se ",
+      "salary": "",
+      "published": "2026-12-18",
+      "kind": "aprendiz",
+      "age_min": null,
+      "age_ok": null,
+      "school_note": "",
+      "notes": [
+        "Confirmar idade no anúncio"
+      ],
+      "location": "Ponta Grossa - Paraná",
+      "published_br": "18/12/2026"
+    },
+    {
+      "source": "gupy",
+      "title": "Jovem Aprendiz / Alfa Ponta Grossa 1",
+      "company": "Alfa Rede de Ensino",
+      "city": "Ponta Grossa",
+      "state": "Paraná",
+      "remote": false,
+      "url": "https://alfarededeensino.gupy.io/job/eyJqb2JJZCI6MTMwNTUxNTAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "description": "O Alfa é uma rede de escolas com 50 anos de história, construída por pessoas que acreditam que a educação transforma vidas.Somos referência em resultados acadêmicos e, ao mesmo tempo, buscamos uma formação completa, que prepara nossos alunos para os desafios de um mundo em constante transformação.Por trás de cada conquista dos nossos alunos, existe um time de profissionais apaixonados pelo que fazem, que trabalham juntos, compartilham conhecimento e estão sempre em busca de evolução.No Alfa, valorizamos pessoas que têm propósito, iniciativa e vontade de fazer a diferença. Investimos em um ambiente de trabalho colaborativo, em desenvolvimento profissional e em uma cultura que equilibra a experiência de uma instituição consolidada com a inovação necessária para seguir avançando.Somos também a maior aprovadora em Medicina do Paraná e de Santa Catarina — um resultado que só é possível porque contamos com pessoas comprometidas, qualificadas e conectadas com o nosso propósito.Se você acredita no poder da educação e quer fazer parte de um time que prepara alunos para serem o que quiserem ser, o seu lugar pode ser no Alfa. Responsabilidades e atribuiçõesAuxiliar em atendimentos;Auxiliar no",
+      "salary": "",
+      "published": "2026-12-18",
+      "kind": "aprendiz",
+      "age_min": null,
+      "age_ok": null,
+      "school_note": "",
+      "notes": [
+        "Confirmar idade no anúncio"
+      ],
+      "location": "Ponta Grossa - Paraná",
+      "published_br": "18/12/2026"
+    },
+    {
+      "source": "gupy",
+      "title": "JOVEM APRENDIZ | ESCALA 5X2 - PONTA GROSSA",
+      "company": "Grupo Panvel",
+      "city": "Ponta Grossa",
+      "state": "Paraná",
+      "remote": false,
+      "url": "https://lojaspanvel.gupy.io/job/eyJqb2JJZCI6MTMwMTIyMTQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "description": "Em mais de 40 anos de história, a Panvel é reconhecida como sinônimo de bem-estar e beleza, onde os clientes não encontram apenas uma farmácia que comercializa medicamentos, mas também um espaço com amplo portfólio de higiene e beleza com diversas opções, ambientes planejados e atendimento de qualidade.Para os colaboradores, nosso compromisso é com o desenvolvimento pessoal e profissional, proporcionando uma trilha de carreira ampla, tanto no varejo, quanto nos demais negócios do Grupo Dimed.Responsabilidades e atribuiçõesPrestar atendimento diferenciado aos clientes atuando com empatia, divulgando a marca própria e os diferenciais da empresa; atuar no processo de recebimento, estocagem e controle de vencimentos de produtos na loja; auxiliar no processo de guarda e reposição dos produtos na loja conforme padrões estabelecidos; Manter a loja e produtos organizados de acordo com o padrão Panvel; prestar apoio em atividades administrativas da loja, quando necessário.Requisitos e qualificaçõesEstar estudando ou já ter concluído o Ensino Médio;14 a 24 anos (para pessoas com deficiência não há limite de idade);Disponibilidade para trabalhar de segunda à sexta-feira, nos turnos manhã ou t",
+      "salary": "",
+      "published": "2026-12-09",
+      "kind": "aprendiz",
+      "age_min": 14,
+      "age_ok": true,
+      "school_note": "",
+      "notes": [],
+      "location": "Ponta Grossa - Paraná",
+      "published_br": "09/12/2026"
+    },
+    {
+      "source": "catho",
+      "title": "Jovem Aprendiz",
+      "company": "Envases Brasil",
+      "city": "Ponta Grossa",
+      "state": "PR",
+      "remote": false,
+      "url": "https://www.catho.com.br/vagas/jovem-aprendiz/39015912",
+      "description": "Há vagas em cidades próximas Publicada em 27/10 Jovem Aprendiz Envases Brasil 1 vaga - Ponta Grossa A Combinar + 3 benefícios Enviando CV... Quero me candidatar",
+      "salary": "",
+      "published": "2026-10-27",
+      "kind": "aprendiz",
+      "age_min": null,
+      "age_ok": null,
+      "school_note": "",
+      "notes": [
+        "Confirmar idade no anúncio"
+      ],
+      "location": "Ponta Grossa - PR",
+      "published_br": "27/10/2026"
+    },
+    {
+      "source": "daju",
+      "title": "JOVEM APRENDIZ - PONTA GROSSA",
+      "company": "Daju",
+      "city": "Ponta Grossa",
+      "state": "Paraná",
+      "remote": false,
+      "url": "https://lojasdaju.abler.com.br/vagas/jovem-aprendiz-ponta-grossa-631914",
+      "description": "Oportunidade Jovem Aprendiz Essa oportunidade é para você que quer iniciar a sua carreira. Através do Programa Jovem Aprendiz a empresa visa oferecer oportunidade de desenvolvimento. Se você tem perfil proativo e engajado essa oportunidade é para você! Nossas atividades: Organização e reposição de produtos. . . . . Oportunidade Jovem Aprendiz Essa oportunidade é para você que quer iniciar a sua carreira. Através do Programa Jovem Aprendiz a empresa visa oferecer oportunidade de desenvolvimento. Se você tem perfil proativo e engajado essa oportunidade é para você! Nossas atividades: Organização e reposição de produtos. .",
+      "salary": "1025.05",
+      "published": "2026-07-01",
+      "kind": "aprendiz",
+      "age_min": null,
+      "age_ok": null,
+      "school_note": "",
+      "notes": [
+        "Confirmar idade no anúncio"
+      ],
+      "location": "Ponta Grossa - Paraná",
+      "published_br": "01/07/2026"
+    },
+    {
+      "source": "bne",
+      "title": "3 Vagas De Aprendiz Administrativo",
+      "company": "GRUPO ARENA",
+      "city": "Ponta Grossa",
+      "state": "PR",
+      "remote": false,
+      "url": "https://www.bne.com.br/vaga-de-emprego-na-area-administrativo-em-ponta-grossa-pr/jovem-aprendiz/6075822",
+      "description": "3 Vagas De Aprendiz Administrativo Jovem aprendiz GRUPO ARENA Presencial Ponta Grossa / PR Prestar apoio às rotinas administrativas da empresa; organizar, arquivar e controlar documentos; realizar lançamentos e atualizações de informações em sistemas; auxiliar na elabora ... ver mais Enviar currículo",
+      "salary": "",
+      "published": "",
+      "kind": "aprendiz",
+      "age_min": null,
+      "age_ok": null,
+      "school_note": "",
+      "notes": [
+        "Confirmar idade no anúncio"
+      ],
+      "location": "Ponta Grossa - PR",
+      "published_br": ""
+    },
+    {
+      "source": "bne",
+      "title": "4 Vagas De Aprendiz Administrativo",
+      "company": "GRUPO ARENA",
+      "city": "Ponta Grossa",
+      "state": "PR",
+      "remote": false,
+      "url": "https://www.bne.com.br/vaga-de-emprego-na-area-administrativo-em-ponta-grossa-pr/jovem-aprendiz/6142888",
+      "description": "4 Vagas De Aprendiz Administrativo Jovem aprendiz GRUPO ARENA Presencial Estrela, Ponta Grossa / PR Apoiar nas rotinas administrativas gerais; auxiliar na organização de documentos e arquivos; realizar inserção e atualização de informações no sistema; auxiliar na elaboração de pl ... ver mais Enviar currículo",
+      "salary": "",
+      "published": "",
+      "kind": "aprendiz",
+      "age_min": null,
+      "age_ok": null,
+      "school_note": "",
+      "notes": [
+        "Confirmar idade no anúncio",
+        "Também publicado em: BNE"
+      ],
+      "location": "Ponta Grossa - PR",
+      "published_br": ""
+    },
+    {
+      "source": "lojasmm",
+      "title": "Banco De Talentos - Jovem Aprendiz 2027/2028",
+      "company": "Lojas MM",
+      "city": "Ponta Grossa",
+      "state": "PR",
+      "remote": false,
+      "url": "https://trabalhe-conosco.lojasmm.com.br/vagas/banco-de-talentos-jovem-aprendiz-2027-2028-431",
+      "description": "BANCO DE TALENTOS - JOVEM APRENDIZ 2027/2028. Área: Financeiro. Unidade: CDAM. Ponta Grossa - PR.",
+      "salary": "",
+      "published": "",
+      "kind": "banco-talento",
+      "age_min": null,
+      "age_ok": null,
+      "school_note": "",
+      "notes": [
+        "Banco de talentos (cadastro para vagas futuras)",
+        "Confirmar idade no anúncio"
+      ],
+      "location": "Ponta Grossa - PR",
+      "published_br": ""
+    },
+    {
+      "source": "espro",
+      "title": "JOVEM APRENDIZ",
+      "company": "MERCADO LIVRE BRASIL LTDA",
+      "city": "PONTA GROSSA",
+      "state": "PR",
+      "remote": false,
+      "url": "https://app.hunterhero.io/ats/site/espro/jobs/25497",
+      "description": "119150-JOVEM APRENDIZ-MERCADO LIVRE BRASIL LTDA-PONTA GROSSA-PR Espro Local: ROD BR-376, 36000, COLONIA DONA LUIZA, PONTA GROSSA, PR, 84043450 Modelo de Trabalho: Presencial Remuneração: R$1.025,05 Mais detalhes",
+      "salary": "R$1.025,05",
+      "published": "",
+      "kind": "aprendiz",
+      "age_min": null,
+      "age_ok": null,
+      "school_note": "",
+      "notes": [
+        "Confirmar idade no anúncio"
+      ],
+      "location": "PONTA GROSSA - PR",
+      "published_br": ""
+    },
+    {
+      "source": "trabalhabrasil",
+      "title": "Vaga de Jovem Aprendiz",
+      "company": "Empresa Confidencial",
+      "city": "Ponta Grossa",
+      "state": "PR",
+      "remote": false,
+      "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-ponta-grossa-pr/jovem-aprendiz/5680378",
+      "description": "Vaga de Jovem Aprendiz Empresa Confidencial Ponta Grossa/PR Presencial Efetivo/CLT",
+      "salary": "",
+      "published": "",
+      "kind": "aprendiz",
+      "age_min": null,
+      "age_ok": null,
+      "school_note": "",
+      "notes": [
+        "Confirmar idade no anúncio",
+        "Também publicado em: Trabalha Brasil"
+      ],
+      "location": "Ponta Grossa - PR",
+      "published_br": ""
+    },
+    {
+      "source": "trabalhabrasil",
+      "title": "Vaga de Jovem Aprendiz",
+      "company": "Espro",
+      "city": "Ponta Grossa",
+      "state": "PR",
+      "remote": false,
+      "url": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-ponta-grossa-pr/jovem-aprendiz/12026560",
+      "description": "Vaga De Jovem Aprendiz Jovem aprendiz Espro Presencial Ponta Grossa / PR Ei, você aí? Temos oportunidade de jovem aprendiz para você! ? A vaga oferece: Salário / vale transporte / assistência odontológica e medica . O trabalho será 100% presencial. ... ver mais Enviar currículo",
+      "salary": "R$ 1.069,00",
+      "published": "",
+      "kind": "aprendiz",
+      "age_min": null,
+      "age_ok": null,
+      "school_note": "",
+      "notes": [
+        "Confirmar idade no anúncio",
+        "Também publicado em: BNE"
+      ],
+      "location": "Ponta Grossa - PR",
+      "published_br": ""
+    },
+    {
+      "source": "bne",
+      "title": "Vaga De Jovem Aprendiz Administrativo",
+      "company": "Confidencial",
+      "city": "Ponta Grossa",
+      "state": "PR",
+      "remote": false,
+      "url": "https://www.bne.com.br/vaga-de-emprego-na-area-administrativo-em-ponta-grossa-pr/jovem-aprendiz/5749656",
+      "description": "Vaga De Jovem Aprendiz Administrativo Jovem aprendiz Confidencial Presencial Cará-Cará, Ponta Grossa / PR -apoio a rotinas administrativas -auxiliar na organização de documentos e arquivos -inserção de informações no sistema da empresa -elaboração de planilhas e relatorios ... ver mais Enviar currículo",
+      "salary": "",
+      "published": "",
+      "kind": "aprendiz",
+      "age_min": null,
+      "age_ok": null,
+      "school_note": "",
+      "notes": [
+        "Confirmar idade no anúncio"
+      ],
+      "location": "Ponta Grossa - PR",
+      "published_br": ""
+    },
+    {
+      "source": "infojobs",
+      "title": "Jovem Aprendiz - Home Office Ou Presencial",
+      "company": "TMKT",
+      "city": "",
+      "state": "",
+      "remote": true,
+      "url": "https://www.infojobs.com.br/vaga-de-jovem-aprendiz-home-office-presencial-em-sao-paulo__12079016.aspx",
+      "description": "NOVA Jovem Aprendiz - Home Office Ou Presencial 14 dez 3,9 TMKT Poá - SP , 0 Km de você. R$ 1.621,00 Sem experiência Ensino Médio (2º Grau) Home office Responsabilidades Realizar atendimento com foco na fidelização e no relacionamento com clientes; Identificar as necessidades de cada cliente e apresen...",
+      "salary": "R$ 1.621,00",
+      "published": "2026-12-14",
+      "kind": "aprendiz",
+      "age_min": null,
+      "age_ok": null,
+      "school_note": "",
+      "notes": [
+        "Confirmar idade no anúncio"
+      ],
+      "location": "Home office",
+      "published_br": "14/12/2026"
+    },
+    {
+      "source": "vagas",
+      "title": "Instrutor(a) Digital de Aprendizagem - Manaus/AM",
+      "company": "CIEE",
+      "city": "",
+      "state": "",
+      "remote": true,
+      "url": "https://www.vagas.com.br/vagas/v2846675/instrutor-a-digital-de-aprendizagem-manaus-am",
+      "description": "ingressando-os ao mundo do trabalho.O Instrutor de Aprendizagem tem um papel fundamental no Programa Aprendiz CIEE, sendo responsável pela condução da capacitação, contribuindo diretamente na formação de jovens aprendizes Responsabilidades e atribuições: Enviar comunicados aos gestores e aprendizes , a respeito das atividades e sobre o programa em geral.Con...",
+      "salary": "",
+      "published": "2026-12-11",
+      "kind": "aprendiz",
+      "age_min": null,
+      "age_ok": null,
+      "school_note": "",
+      "notes": [
+        "Confirmar idade no anúncio",
+        "Também publicado em: Vagas.com"
+      ],
+      "location": "Home office",
+      "published_br": "11/12/2026"
+    },
+    {
+      "source": "infojobs",
+      "title": "Jovem Aprendiz Administrativo",
+      "company": "IMOBILIARIA H RUY MORENO LTDA",
+      "city": "",
+      "state": "",
+      "remote": true,
+      "url": "https://www.infojobs.com.br/vaga-de-jovem-aprendiz-administrativo-em-rio-janeiro__12303451.aspx",
+      "description": "NOVA Jovem Aprendiz Administrativo 11 dez IMOBILIARIA H RUY MORENO LTDA Rio de Janeiro - RJ , 0 Km de você. R$ 2.980,00 a R$ 3.450,00 Ensino Fundamental (1º grau) Home office Apoio em rotinas administrativas gerais Controle e organização de documentos Lançamentos e atualizações em planilhas Suporte ao setor administrativo c...",
+      "salary": "R$ 2.980,00 a R$ 3.450,00",
+      "published": "2026-12-11",
+      "kind": "aprendiz",
+      "age_min": null,
+      "age_ok": null,
+      "school_note": "",
+      "notes": [
+        "Confirmar idade no anúncio"
+      ],
+      "location": "Home office",
+      "published_br": "11/12/2026"
+    },
+    {
+      "source": "infojobs",
+      "title": "Jovem Aprendiz - Administrativo",
+      "company": "FOUNDEVER DO BRASIL CURITIBA SERVICOS E TECNOLOGIA",
+      "city": "",
+      "state": "",
+      "remote": true,
+      "url": "https://www.infojobs.com.br/vaga-de-jovem-aprendiz-administrativo-em-sao-paulo__12299862.aspx",
+      "description": "NOVA Jovem Aprendiz - Administrativo 10 dez 4,2 FOUNDEVER DO BRASIL CURITIBA SERVICOS E TECNOLOGIA São Paulo - SP , 0 Km de você. R$ 1.142,00 Só estágios Curso Técnico Home office A Foundever é certificada como Great Place to Work. Somos líderes globais em gestão de experiência do cliente, com mais de setenta e cinco mil colabor...",
+      "salary": "R$ 1.142,00",
+      "published": "2026-12-10",
+      "kind": "aprendiz",
+      "age_min": null,
+      "age_ok": null,
+      "school_note": "",
+      "notes": [
+        "Confirmar idade no anúncio"
+      ],
+      "location": "Home office",
+      "published_br": "10/12/2026"
+    },
+    {
+      "source": "gupy",
+      "title": "Jovem Aprendiz - Faturamento ",
+      "company": "Alper Carreiras",
+      "city": "",
+      "state": "",
+      "remote": true,
+      "url": "https://alpercarreiras.gupy.io/job/eyJqb2JJZCI6MTI5NTIyMTksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "description": "Sobre a Alper SegurosA Alper celebra 15 anos de história e se consolida como a quinta maior corretora de seguros do Brasil, um feito que reflete sua Alta Performance em Seguros. Somos especialistas em gestão de Seguros Corporativos, Benefícios, Automóvel, Transportes, Massificados, Agro, Resseguros, Specialty e Seguros Pessoais. Para a Alper, alta performance significa superar continuamente nossos resultados e entregas, sempre com foco naquilo que mais importa: as pessoas.Com uma proteção 360º abrangente, nossa estratégia e cultura caminham lado a lado. Isso se reflete desde um planejamento sólido até uma liderança engajada em promover um ambiente de trabalho cada vez mais inclusivo e diverso. Nossos números demonstram a nossa força: são mais de 1.200 colaboradores, 29 escritórios espalhados pelo país, com matriz em São Paulo, mais de R$6 bilhões em prêmios administrados e mais de 20 mil clientes em diversos segmentos.Na Alper Seguros, transformar negócios e desenvolver pessoas são diretrizes que se unem e guiam nossos cinco valores: Ser Apaixonado, Descomplicado, Especialista, Empático e Transparente. Eles nos conectam ao nosso propósito: “Entregar para o mercado as mais eficiente",
+      "salary": "",
+      "published": "2026-12-09",
+      "kind": "aprendiz",
+      "age_min": null,
+      "age_ok": null,
+      "school_note": "",
+      "notes": [
+        "Confirmar idade no anúncio"
+      ],
+      "location": "Home office",
+      "published_br": "09/12/2026"
+    },
+    {
+      "source": "gupy",
+      "title": "JOVEM APRENDIZ | TRACK&FIELD | Shopping da Gávea",
+      "company": "Track&Field",
+      "city": "",
+      "state": "",
+      "remote": true,
+      "url": "https://tfcarreiralojas.gupy.io/job/eyJqb2JJZCI6MTI5OTE0MjUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "description": "Missão da Área 🤩O Varejo é principal ponto de conexão entre clientes e nosso ecossistema de bem-estar, proporcionando a melhor experiência em loja.Sua missão 🥇Na área somos responsáveis por manter a organização dos produtos de loja. Ser uma pessoa organizada, trabalhando de forma colaborativa com o time de vendas para potencializar resultados e garantir um ótimo ambiente.Responsabilidades e atribuiçõesQuais serão suas responsabilidades? 🎯 Auxiliar na organização e manutenção da loja.Apoiar na reposição e organização de produtos.Realizar a etiquetagem.Auxiliar no controle e organização do estoque.Dar suporte às demandas administrativas da loja.Apoiar a equipe nas atividades operacionais do dia a dia.Manter o ambiente de trabalho limpo e organizado.Auxiliar no recebimento e armazenamento de mercadorias. Requisitos e qualificaçõesPerfil que buscamos 🔎 Ensino médio cursando ou completo.Boa comunicação e facilidade para trabalhar em equipe.Organização, responsabilidade e comprometimento.Proatividade e disposição para aprender.Atenção aos detalhes e agilidade.Interesse em desenvolver novas habilidades.Pontualidade e vontade de crescer profissionalmente.Ter iniciativa e disposição para co",
+      "salary": "",
+      "published": "2026-12-04",
+      "kind": "aprendiz",
+      "age_min": null,
+      "age_ok": null,
+      "school_note": "",
+      "notes": [
+        "Confirmar idade no anúncio"
+      ],
+      "location": "Home office",
+      "published_br": "04/12/2026"
+    },
+    {
+      "source": "vagas",
+      "title": "Jovem Aprendiz",
+      "company": "IBOPE",
+      "city": "",
+      "state": "",
+      "remote": true,
+      "url": "https://www.vagas.com.br/vagas/v2845582/jovem-aprendiz",
+      "description": "Descrição: Perfil da Vaga – Jovem Aprendiz | Suporte Administrativo em ComprasObjetivo da vagaAtuar no apoio às atividades administrativas da área de Compras, contribuindo para o processo de homologação O aprendiz auxiliará no controle de documentos, atualização de registros e elaboração de relatórios, detalhes.Responsabilidade e senso de conf...",
+      "salary": "",
+      "published": "2026-12-02",
+      "kind": "aprendiz",
+      "age_min": null,
+      "age_ok": null,
+      "school_note": "",
+      "notes": [
+        "Confirmar idade no anúncio",
+        "Também publicado em: Vagas.com"
+      ],
+      "location": "Home office",
+      "published_br": "02/12/2026"
+    },
+    {
+      "source": "gupy",
+      "title": "JOVEM APRENDIZ - ÁREA ADM/FINANCEIRO - SÃO PAULO/SP - RHA4757",
+      "company": "Spread Tecnologia",
+      "city": "",
+      "state": "",
+      "remote": true,
+      "url": "https://spread.gupy.io/job/eyJqb2JJZCI6MTI5NzIwOTgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "description": "Venha fazer parte de uma empresa que ama transformar com tecnologia e abraça a diversidade em todas as suas formas!Responsabilidades e atribuições Executar atividades administrativas e operacionais de apoio à área, sob supervisão de um profissional mais experiente.Apoiar a organização, atualização e controle de documentos, planilhas e informações.Adquirir conhecimentos práticos sobre ferramentas, sistemas e softwares utilizados na área de atuação.Participar de treinamentos e programas de desenvolvimento oferecidos pela empresa.Buscar informações e orientações necessárias para a execução das atividades.Apoiar projetos e demandas específicas da área, de acordo com suas habilidades e conhecimentos.Prestar suporte inicial a clientes internos e externos, conforme orientação e procedimentos estabelecidos.Contribuir com a organização e o bom funcionamento das rotinas da área. Requisitos e qualificaçõesImprescindível: Conhecimentos básicos em informática.Noções de Pacote Office (Word, Excel e PowerPoint).Conhecimentos básicos de e-mail e navegação na internet.Interesse em aprender e desenvolver conhecimentos na área de atuação.Boa comunicação, organização e disposição para trabalhar em equ",
+      "salary": "",
+      "published": "2026-12-02",
+      "kind": "aprendiz",
+      "age_min": null,
+      "age_ok": null,
+      "school_note": "",
+      "notes": [
+        "Confirmar idade no anúncio"
+      ],
+      "location": "Home office",
+      "published_br": "02/12/2026"
+    },
+    {
+      "source": "infojobs",
+      "title": "Jovem Aprendiz Administrativo",
+      "company": "JADLOG DPD",
+      "city": "",
+      "state": "",
+      "remote": true,
+      "url": "https://www.infojobs.com.br/vaga-de-jovem-aprendiz-administrativo-em-amazonas__12267215.aspx",
+      "description": "NOVA Jovem Aprendiz Administrativo 1 dez 4,3 JADLOG DPD Manaus - AM , 0 Km de você. R$ 1.100,00 a R$ 1.105,00 Ensino Médio (2º Grau) Home office Sobre a Jadlog A Jadlog é uma das maiores empresas de logística e transporte de cargas expressas do Brasil, conectando pessoas e negócios por meio de ...",
+      "salary": "R$ 1.100,00 a R$ 1.105,00",
+      "published": "2026-12-01",
+      "kind": "aprendiz",
+      "age_min": null,
+      "age_ok": null,
+      "school_note": "",
+      "notes": [
+        "Confirmar idade no anúncio"
+      ],
+      "location": "Home office",
+      "published_br": "01/12/2026"
+    },
+    {
+      "source": "gupy",
+      "title": "JOVEM APRENDIZ DP",
+      "company": "Quality Digital",
+      "city": "",
+      "state": "",
+      "remote": true,
+      "url": "https://qualitydigital.gupy.io/job/eyJqb2JJZCI6MTI5MTk5MTEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "description": "Nós somos a Quality Digital! Saiba mais sobre a gente:Uma frase que nos define - Somos especialistas em soluções de TI e apaixonados por inovação! 🚀Ao infinito e além - Somos #semfronteiras. Nosso time está espalhado pelo Brasil e pelo mundo 🌎Nossa cultura - Mesmo distantes, estamos juntos 🧡 Temos cerimônias para estarmos mais próximos, compartilhar conhecimento e ficar por dentro das novidades da nossa empresa!Somos diversos - Um dos nossos compromissos é fazer da companhia um ambiente cada vez mais diverso, inclusivo e respeitoso, valorizando e promovendo a pluralidade. Por isso, aqui temos espaço para todas as pessoas, independente de raça, gênero, idade, orientação sexual, crença religiosa ou deficiência. 🏳️‍🌈👩🏾‍🦽Nosso objetivo - Potencializar os negócios dos nossos clientes através de soluções inovadoras e sustentáveis. Topa vir com a gente nessa? 🎯Responsabilidades e atribuiçõesO que buscamos? Um profissional com boa capacidade analítica e organizado.Como será o seu dia a dia: Apoiará nos processos administrativos da área de departamento pessoal;Apoiará no controle e lançamento de atestados médicos e afastamentos junto ao INSS.Requisitos e qualificaçõesNão é necessário experi",
+      "salary": "",
+      "published": "2026-11-23",
+      "kind": "aprendiz",
+      "age_min": null,
+      "age_ok": null,
+      "school_note": "",
+      "notes": [
+        "Confirmar idade no anúncio"
+      ],
+      "location": "Home office",
+      "published_br": "23/11/2026"
+    },
+    {
+      "source": "gupy",
+      "title": "Banco de Talentos - Jovem Aprendiz ",
+      "company": "Grupo TecnoSpeed",
+      "city": "",
+      "state": "",
+      "remote": true,
+      "url": "https://grupotecnospeed.gupy.io/job/eyJqb2JJZCI6ODM5MTQ0OCwic291cmNlIjoiZ3VweV9wb3J0YWwifQ==?jobBoardSource=gupy_portal",
+      "description": "Quer iniciar sua carreira como Jovem Aprendiz aqui na TecnoSpeed? Então inscreva-se já em nosso Banco de Talentos!Você poderá atuar em diferentes operações do Grupo Tecnospeed de acordo com cada perfil, geralmente nossas vagas são para áreas Administrativas, onde poderá agregar conhecimento para seu desenvolvimento e carreira.Responsabilidades e atribuições🚀Você será responsável por:-Buscar ganhar experiência prática e teórica na área; -Atuar no apoio de diversas funções, executar tarefas de baixa complexidade sob supervisão; -Apoiar na prática das atividades no setor em que for alocado;-Aprenderá sobre atendimento a fornecedores e clientes, fornecendo e recebendo informações sobre produtos e serviços;-Atuará com o tratamento de documentos variados, controle de planilhas cumprindo todo o procedimento necessário referente aos mesmos e outras atividades relacionadas a área, com apoio da equipe e gestor;Requisitos e qualificações🤓Para que você conduza as atividades do dia-a-dia, será preciso:Possuir idade entre 14 a 22 anos;Estar cursando ou concluído ensino médio, ou curso superior em andamento;Residir em Maringá e Região;🤩O que seria diferencial:Gostar de atuar com atividades admini",
+      "salary": "",
+      "published": "2025-01-06",
+      "kind": "banco-talento",
+      "age_min": 14,
+      "age_ok": true,
+      "school_note": "",
+      "notes": [],
+      "location": "Home office",
+      "published_br": "06/01/2025"
+    },
+    {
+      "source": "bne",
+      "title": "Vaga De Jovem Aprendiz",
+      "company": "Ppep",
+      "city": "Cascavel",
+      "state": "PR",
+      "remote": true,
+      "url": "https://www.bne.com.br/vaga-de-emprego-na-area-administrativo-em-cascavel-pr/jovem-aprendiz/4861829",
+      "description": "Vaga De Jovem Aprendiz Home Office Jovem aprendiz Ppep Home Office Cascavel / PR Administrativo do escritório: Relatórios, documentos e etc ... ver mais Enviar currículo",
+      "salary": "",
+      "published": "",
+      "kind": "aprendiz",
+      "age_min": null,
+      "age_ok": null,
+      "school_note": "",
+      "notes": [
+        "Confirmar idade no anúncio"
+      ],
+      "location": "Cascavel - PR",
+      "published_br": ""
+    }
+  ],
+  "fontes": [
+    {
+      "grupo": "Entidades de Aprendizagem",
+      "nome": "ciee",
+      "rotulo": "CIEE/PR",
+      "status": "empty",
+      "detalhe": "779 vagas de aprendiz no Brasil; 0 no PR; 0 em Ponta Grossa (nenhuma publicada para a cidade agora)",
+      "link": "https://portal.ciee.org.br/quero-uma-vaga/",
+      "vagas": 0
+    },
+    {
+      "grupo": "Entidades de Aprendizagem",
+      "nome": "espro",
+      "rotulo": "ESPRO",
+      "status": "ok",
+      "detalhe": "11 anúncios na vitrine nacional do ESPRO · 1 para a região",
+      "link": "https://app.hunterhero.io/ats/site/espro",
+      "vagas": 1
+    },
+    {
+      "grupo": "Entidades de Aprendizagem",
+      "nome": "iel",
+      "rotulo": "IEL / Emprega Indústria",
+      "status": "empty",
+      "detalhe": "0 oportunidades de aprendiz no PR (cidade Ponta Grossa filtrada na API)",
+      "link": "https://novo.ielpr.org.br/pt/emprega-industria/oportunidades",
+      "vagas": 0
+    },
+    {
+      "grupo": "Entidades de Aprendizagem",
+      "nome": "nube",
+      "rotulo": "Nube",
+      "status": "empty",
+      "detalhe": "2001 resultados para 'Jovem Aprendiz' · nenhuma para a região",
+      "link": "https://www.nube.com.br/estudantes/vagas/",
+      "vagas": 0
+    },
+    {
+      "grupo": "Entidades de Aprendizagem",
+      "nome": "isbet",
+      "rotulo": "ISBET",
+      "status": "empty",
+      "detalhe": "3 vagas no Paraná (filtro de cidade e idade no relatório) · nenhuma para a região",
+      "link": "https://isbet.org.br/quero-uma-vaga/",
+      "vagas": 0
+    },
+    {
+      "grupo": "Entidades de Aprendizagem",
+      "nome": "renapsi",
+      "rotulo": "Renapsi",
+      "status": "empty",
+      "detalhe": "20 anúncios mais recentes (use o link para buscar por cidade) · nenhuma para a região",
+      "link": "https://www.pandape.com.br/Microsite/Redirect/DetailCompany/430781",
+      "vagas": 0
+    },
+    {
+      "grupo": "Entidades de Aprendizagem",
+      "nome": "gerar",
+      "rotulo": "GERAR",
+      "status": "empty",
+      "detalhe": "0 anúncios na página do GERAR",
+      "link": "https://gerar.org.br/vagas-e-oportunidades/?tipo_de_vaga=Aprendiz&regiao=ponta-grossa&cidade=Ponta+Grossa",
+      "vagas": 0
+    },
+    {
+      "grupo": "Entidades de Aprendizagem",
+      "nome": "companhia",
+      "rotulo": "Companhia de Estágios",
+      "status": "empty",
+      "detalhe": "14 anúncios (a página informa somente a UF de algumas vagas) · nenhuma para a região",
+      "link": "https://www.ciadeestagios.com.br/vagas-de-jovem-aprendiz/",
+      "vagas": 0
+    },
+    {
+      "grupo": "Entidades de Aprendizagem",
+      "nome": "senac",
+      "rotulo": "Senac PR",
+      "status": "manual",
+      "detalhe": "Instituição de aprendizagem: não publica vitrine de vagas por cidade. A inscrição do candidato é pelo 'Quero ser Aprendiz'; as vagas chegam pelas empresas parceiras.",
+      "link": "https://www.pr.senac.br/aprendizagem/quero-ser-aprendiz",
+      "vagas": 0
+    },
+    {
+      "grupo": "Entidades de Aprendizagem",
+      "nome": "senai",
+      "rotulo": "SENAI",
+      "status": "manual",
+      "detalhe": "O SENAI forma aprendizes para empresas parceiras e não mantém uma vitrine única de vagas. O link abre o programa nacional; para turmas do Paraná, veja também o Senai PR no link do IEL.",
+      "link": "https://www.senai.portaldaindustria.com.br/para-voce/voce-jovem-aprendiz",
+      "vagas": 0
+    },
+    {
+      "grupo": "Entidades de Aprendizagem",
+      "nome": "tibagi",
+      "rotulo": "Instituto Tibagi",
+      "status": "manual",
+      "detalhe": "O Instituto Tibagi atende principalmente Curitiba e região e divulga o cadastro pelo site/WhatsApp. Não há vitrine pública por cidade; use o link para conhecer o programa e se cadastrar.",
+      "link": "https://institutotibagi.org.br/sobre.php",
+      "vagas": 0
+    },
+    {
+      "grupo": "Entidades de Aprendizagem",
+      "nome": "mudes",
+      "rotulo": "Fundação Mudes",
+      "status": "manual",
+      "detalhe": "A Fundação Mudes atua principalmente no Rio de Janeiro. O cadastro e as vagas ficam na plataforma própria; abra o link e procure 'Jovem Aprendiz'.",
+      "link": "https://mudes.org.br/",
+      "vagas": 0
+    },
+    {
+      "grupo": "Entidades de Aprendizagem",
+      "nome": "joaobittar",
+      "rotulo": "Instituto João Bittar",
+      "status": "manual",
+      "detalhe": "O Instituto João Bittar atua em Uberlândia/MG e regiões. O link abre a página do programa, com o cadastro do candidato e as orientações de inscrição.",
+      "link": "https://www.institutojoaobittar.edu.br/jovem-aprendiz/",
+      "vagas": 0
+    },
+    {
+      "grupo": "Entidades de Aprendizagem",
+      "nome": "agenciapr",
+      "rotulo": "Agência do Trabalhador PR",
+      "status": "manual",
+      "detalhe": "O serviço estadual exige navegador e não expõe uma API pública simples. Abra o link e filtre por Ponta Grossa; a unidade local também atende presencialmente.",
+      "link": "https://www.trabalho.pr.gov.br/servicos/Trabalho/Vagas/Procurar-vagas-de-emprego-na-Agencia-do-Trabalhador-xv3Kb5N1",
+      "vagas": 0
+    },
+    {
+      "grupo": "Entidades de Aprendizagem",
+      "nome": "sine",
+      "rotulo": "SINE",
+      "status": "manual",
+      "detalhe": "O SINE concentra o atendimento pelo Emprega Brasil, aplicativo Carteira Digital e postos locais. O link explica como buscar vagas e agendar atendimento na Agência do Trabalhador.",
+      "link": "https://www.gov.br/pt-br/servicos/buscar-emprego-no-sistema-nacional-de-emprego-sine",
+      "vagas": 0
+    },
+    {
+      "grupo": "Sites de Emprego",
+      "nome": "gupy",
+      "rotulo": "Gupy",
+      "status": "ok",
+      "detalhe": "10 anúncios analisados (Ponta Grossa + home office) · 9 para a região · 1 removida(s) por idade",
+      "link": "https://portal.gupy.io/job-search/term=jovem%20aprendiz",
+      "vagas": 8
+    },
+    {
+      "grupo": "Sites de Emprego",
+      "nome": "indeed",
+      "rotulo": "Indeed",
+      "status": "manual",
+      "detalhe": "O Indeed bloqueia acesso automatizado com Cloudflare (inclusive navegador headless). Abra o link no navegador para ver as vagas.",
+      "link": "https://br.indeed.com/jobs?q=jovem+aprendiz&l=Ponta+Grossa%2C+PR&fromage=30",
+      "vagas": 0
+    },
+    {
+      "grupo": "Sites de Emprego",
+      "nome": "infojobs",
+      "rotulo": "InfoJobs",
+      "status": "ok",
+      "detalhe": "25 anúncios lidos (Ponta Grossa + home office) · 4 para a região",
+      "link": "https://www.infojobs.com.br/vagas-de-emprego-em-ponta-grossa-pr.aspx",
+      "vagas": 4
+    },
+    {
+      "grupo": "Sites de Emprego",
+      "nome": "vagas",
+      "rotulo": "Vagas.com",
+      "status": "ok",
+      "detalhe": "163 anúncios lidos nas buscas nacionais · 5 para a região",
+      "link": "https://www.vagas.com.br/vagas-de-jovem-aprendiz-em-ponta-grossa",
+      "vagas": 5
+    },
+    {
+      "grupo": "Sites de Emprego",
+      "nome": "linkedin",
+      "rotulo": "LinkedIn",
+      "status": "manual",
+      "detalhe": "O LinkedIn exige login para mostrar resultados de busca (authwall). O link já abre a busca filtrada; veja também as vagas públicas das empresas.",
+      "link": "https://www.linkedin.com/jobs/search/?keywords=jovem%20aprendiz&location=Ponta%20Grossa%2C%20Paran%C3%A1%2C%20Brasil&f_TPR=r2592000",
+      "vagas": 0
+    },
+    {
+      "grupo": "Sites de Emprego",
+      "nome": "catho",
+      "rotulo": "Catho",
+      "status": "ok",
+      "detalhe": "4 anúncios na busca de Ponta Grossa · 2 para a região · 1 removida(s) por idade",
+      "link": "https://www.catho.com.br/vagas/jovem-aprendiz/ponta-grossa-pr/",
+      "vagas": 1
+    },
+    {
+      "grupo": "Sites de Emprego",
+      "nome": "trabalhabrasil",
+      "rotulo": "Trabalha Brasil",
+      "status": "ok",
+      "detalhe": "30 anúncios nas duas primeiras páginas · 3 para a região",
+      "link": "https://www.trabalhabrasil.com.br/vagas-de-emprego-em-ponta-grossa-pr/jovem-aprendiz",
+      "vagas": 3
+    },
+    {
+      "grupo": "Sites de Emprego",
+      "nome": "empregare",
+      "rotulo": "Empregare",
+      "status": "empty",
+      "detalhe": "10 anúncios na primeira página da busca · nenhuma para a região",
+      "link": "https://www.empregare.com/pt-br/vagas?query=jovem+aprendiz&localidade=Ponta+Grossa",
+      "vagas": 0
+    },
+    {
+      "grupo": "Sites de Emprego",
+      "nome": "bne",
+      "rotulo": "BNE",
+      "status": "ok",
+      "detalhe": "80 anúncios nas primeiras páginas de Ponta Grossa · 27 para a região",
+      "link": "https://www.bne.com.br/vagas-de-emprego-para-jovem-aprendiz-em-ponta-grossa-pr",
+      "vagas": 27
+    },
+    {
+      "grupo": "Sites de Emprego",
+      "nome": "jooble",
+      "rotulo": "Jooble",
+      "status": "manual",
+      "detalhe": "O Jooble responde 403 para requisições automatizadas. O link abre a busca de jovem aprendiz em Ponta Grossa no navegador.",
+      "link": "https://br.jooble.org/vagas-de-emprego/jovem-aprendiz/Ponta%20Grossa",
+      "vagas": 0
+    },
+    {
+      "grupo": "Sites de Emprego",
+      "nome": "glassdoor",
+      "rotulo": "Glassdoor",
+      "status": "manual",
+      "detalhe": "O Glassdoor bloqueia a coleta automatizada. Abra o link e ajuste a localização para Ponta Grossa, PR.",
+      "link": "https://www.glassdoor.com.br/Job/jovem-aprendiz-vagas-SRCH_KO0,13.htm",
+      "vagas": 0
+    },
+    {
+      "grupo": "Sites de Emprego",
+      "nome": "empregabrasil",
+      "rotulo": "Emprega Brasil",
+      "status": "manual",
+      "detalhe": "O portal bloqueou a conexão TLS automatizada. Acesse pelo navegador e procure a Agência do Trabalhador de Ponta Grossa (vagas do SINE e Carteira de Trabalho Digital).",
+      "link": "https://empregabrasil.mte.gov.br/",
+      "vagas": 0
+    },
+    {
+      "grupo": "Portais de Empresas",
+      "nome": "muffato",
+      "rotulo": "Grupo Muffato",
+      "status": "empty",
+      "detalhe": "195 vagas no portal do Muffato · nenhuma para a região",
+      "link": "https://muffato.jobs.recrut.ai/#openings",
+      "vagas": 0
+    },
+    {
+      "grupo": "Portais de Empresas",
+      "nome": "condor",
+      "rotulo": "Condor / Grupo Zonta",
+      "status": "empty",
+      "detalhe": "104 anúncios analisados nas buscas por palavra-chave (filtro de aprendiz local)",
+      "link": "https://grupozonta.portaldetalentos.senior.com.br/jobs",
+      "vagas": 0
+    },
+    {
+      "grupo": "Portais de Empresas",
+      "nome": "lojasmm",
+      "rotulo": "Lojas MM",
+      "status": "ok",
+      "detalhe": "48 vagas na página; 1 de aprendiz/banco de talentos · 1 para a região",
+      "link": "https://trabalhe-conosco.lojasmm.com.br/vagas",
+      "vagas": 1
+    },
+    {
+      "grupo": "Portais de Empresas",
+      "nome": "daju",
+      "rotulo": "Daju",
+      "status": "ok",
+      "detalhe": "33 vagas abertas na Daju · 1 para a região",
+      "link": "https://ats.abler.com.br/jobs/lojasdaju",
+      "vagas": 1
+    },
+    {
+      "grupo": "Portais de Empresas",
+      "nome": "panvel",
+      "rotulo": "Panvel (varejo)",
+      "status": "manual",
+      "detalhe": "A Panvel usa a Gupy; a fonte Gupy já vasculha o portal, mas o link direto permite conferir as vagas de aprendiz e de loja por cidade.",
+      "link": "https://lojaspanvel.gupy.io/",
+      "vagas": 0
+    },
+    {
+      "grupo": "Portais de Empresas",
+      "nome": "varejo",
+      "rotulo": "Varejo em Ponta Grossa",
+      "status": "manual",
+      "detalhe": "Supermercados, farmácias e lojas de Ponta Grossa publicam em portais próprios (Gupy, ATS) e muitas vezes não aparecem nas buscas por cidade. Confira também Condor, Muffato, Panvel e Lojas MM.",
+      "link": "https://portal.gupy.io/job-search/term=jovem%20aprendiz",
+      "vagas": 0
+    }
+  ]
+}
