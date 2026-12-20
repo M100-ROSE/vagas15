@@ -35,38 +35,38 @@ e o token precisa da permissão `workflow` (veja a seção de deploy no fim do R
 
 | Grupo | Fonte | Como | Situação |
 |---|---|---|---|
-| Entidades de Aprendizagem | **CIEE/PR** | API da vitrine de vagas (`tipoVaga=APRENDIZ`) | ✅ coleta (hoje: 0 em PG/PR) |
-| Entidades de Aprendizagem | **ESPRO** | Vitrine pública (ATS HunterHero) | ✅ coleta |
-| Entidades de Aprendizagem | **IEL / Emprega Indústria** | API pública (jovem aprendiz, PR, cidade filtrada) | ✅ coleta (hoje: 0 em PG) |
-| Entidades de Aprendizagem | **Nube** | Busca pública (retorna muito; filtro local) | ✅ coleta |
-| Entidades de Aprendizagem | **ISBET** | API pública do Paraná | ✅ coleta |
-| Entidades de Aprendizagem | **Renapsi** | Portal Pandapé (anúncios recentes) | ✅ coleta |
-| Entidades de Aprendizagem | **GERAR** | Página filtrada Aprendiz + Ponta Grossa | ✅ coleta |
-| Entidades de Aprendizagem | **Companhia de Estágios** | Vitrine de Jovem Aprendiz | ✅ coleta |
-| Entidades de Aprendizagem | **Senac PR** | Página “Quero ser Aprendiz” | 🔗 acesso direto (não publica vitrine) |
-| Entidades de Aprendizagem | **SENAI** | Programa Jovem Aprendiz | 🔗 acesso direto (não publica vitrine única) |
-| Entidades de Aprendizagem | **Instituto Tibagi** | Site do programa | 🔗 acesso direto (Curitiba/região) |
-| Entidades de Aprendizagem | **Fundação Mudes** | Plataforma própria (RJ) | 🔗 acesso direto |
-| Entidades de Aprendizagem | **Instituto João Bittar** | Página do programa (Uberlândia) | 🔗 acesso direto |
-| Entidades de Aprendizagem | **Agência do Trabalhador PR** | Serviço estadual de vagas | 🔗 acesso direto (exige navegador) |
-| Entidades de Aprendizagem | **SINE** | Portal Gov.br | 🔗 acesso direto (via Emprega Brasil/app) |
-| Entidades de Aprendizagem | **Emprega Brasil** | Portal do governo / SINE | 🔗 acesso direto (TLS bloqueado para automação) |
-| Sites de Emprego | **Gupy** | API do portal (Ponta Grossa + remotas) | ✅ coleta |
-| Sites de Emprego | **Indeed** | Cloudflare | 🔗 acesso direto (bloqueia robô) |
-| Sites de Emprego | **InfoJobs** | HTML da página de PG + filtro home office | ✅ coleta |
-| Sites de Emprego | **Vagas.com** | Buscas nacionais por palavra-chave, filtradas por região | ✅ coleta |
-| Sites de Emprego | **LinkedIn** | Authwall | 🔗 acesso direto (exige login) |
-| Sites de Emprego | **Catho** | Busca de Jovem Aprendiz em Ponta Grossa | ✅ coleta |
-| Sites de Emprego | **Trabalha Brasil** | Vagas de PG (2 páginas) | ✅ coleta |
-| Sites de Emprego | **Empregare** | Busca por palavra-chave (1ª página) | ✅ coleta |
-| Sites de Emprego | **BNE** | Vagas de PG (primeiras páginas) | ✅ coleta |
-| Sites de Emprego | **Jooble** | 403 para automação | 🔗 acesso direto |
-| Sites de Emprego | **Glassdoor** | Bloqueio anti-robô | 🔗 acesso direto |
-| Portais de Empresas | **Grupo Muffato** | API interna do portal Recrut.ai | ✅ coleta |
-| Portais de Empresas | **Condor / Grupo Zonta** | API pública do Portal de Talentos Senior | ✅ coleta |
-| Portais de Empresas | **Lojas MM** | JSON Inertia embutido em `/vagas` | ✅ coleta |
-| Portais de Empresas | **Daju** | ATS Abler via Playwright + Chrome | ✅ coleta |
-| Portais de Empresas | **Panvel / varejo PG** | Gupy (Panvel) + atalho de varejo | ✅ coleta via Gupy |
+| Entidades de Aprendizagem | **CIEE/PR** | API da vitrine de vagas (`tipoVaga=APRENDIZ`) | coleta (hoje: 0 em PG/PR) |
+| Entidades de Aprendizagem | **ESPRO** | Vitrine pública (ATS HunterHero) | coleta |
+| Entidades de Aprendizagem | **IEL / Emprega Indústria** | API pública (jovem aprendiz, PR, cidade filtrada) | coleta (hoje: 0 em PG) |
+| Entidades de Aprendizagem | **Nube** | Busca pública (retorna muito; filtro local) | coleta |
+| Entidades de Aprendizagem | **ISBET** | API pública do Paraná | coleta |
+| Entidades de Aprendizagem | **Renapsi** | Portal Pandapé (anúncios recentes) | coleta |
+| Entidades de Aprendizagem | **GERAR** | Página filtrada Aprendiz + Ponta Grossa | coleta |
+| Entidades de Aprendizagem | **Companhia de Estágios** | Vitrine de Jovem Aprendiz | coleta |
+| Entidades de Aprendizagem | **Senac PR** | Página “Quero ser Aprendiz” | acesso direto (não publica vitrine) |
+| Entidades de Aprendizagem | **SENAI** | Programa Jovem Aprendiz | acesso direto (não publica vitrine única) |
+| Entidades de Aprendizagem | **Instituto Tibagi** | Site do programa | acesso direto (Curitiba/região) |
+| Entidades de Aprendizagem | **Fundação Mudes** | Plataforma própria (RJ) | acesso direto |
+| Entidades de Aprendizagem | **Instituto João Bittar** | Página do programa (Uberlândia) | acesso direto |
+| Entidades de Aprendizagem | **Agência do Trabalhador PR** | Serviço estadual de vagas | acesso direto (exige navegador) |
+| Entidades de Aprendizagem | **SINE** | Portal Gov.br | acesso direto (via Emprega Brasil/app) |
+| Entidades de Aprendizagem | **Emprega Brasil** | Portal do governo / SINE | acesso direto (TLS bloqueado para automação) |
+| Sites de Emprego | **Gupy** | API do portal (Ponta Grossa + remotas) | coleta |
+| Sites de Emprego | **Indeed** | Cloudflare | acesso direto (bloqueia robô) |
+| Sites de Emprego | **InfoJobs** | HTML da página de PG + filtro home office | coleta |
+| Sites de Emprego | **Vagas.com** | Buscas nacionais por palavra-chave, filtradas por região | coleta |
+| Sites de Emprego | **LinkedIn** | Authwall | acesso direto (exige login) |
+| Sites de Emprego | **Catho** | Busca de Jovem Aprendiz em Ponta Grossa | coleta |
+| Sites de Emprego | **Trabalha Brasil** | Vagas de PG (2 páginas) | coleta |
+| Sites de Emprego | **Empregare** | Busca por palavra-chave (1ª página) | coleta |
+| Sites de Emprego | **BNE** | Vagas de PG (primeiras páginas) | coleta |
+| Sites de Emprego | **Jooble** | 403 para automação | acesso direto |
+| Sites de Emprego | **Glassdoor** | Bloqueio anti-robô | acesso direto |
+| Portais de Empresas | **Grupo Muffato** | API interna do portal Recrut.ai | coleta |
+| Portais de Empresas | **Condor / Grupo Zonta** | API pública do Portal de Talentos Senior | coleta |
+| Portais de Empresas | **Lojas MM** | JSON Inertia embutido em `/vagas` | coleta |
+| Portais de Empresas | **Daju** | ATS Abler via Playwright + Chrome | coleta |
+| Portais de Empresas | **Panvel / varejo PG** | Gupy (Panvel) + atalho de varejo | coleta via Gupy |
 
 As fontes marcadas como **acesso direto** não puderam ser raspadas (login, Cloudflare
 ou ausência de vitrine pública). O relatório entrega o link já com os filtros prontos

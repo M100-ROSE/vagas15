@@ -81,7 +81,7 @@ def _render_job(job: Job, run: RunResult) -> str:
              data-text="{esc((job.title + ' ' + job.company + ' ' + job.location + ' ' + job.description).lower())}">
       <div class="job-top">
         <span class="src">{esc(src)}</span>
-        <span class="loc">📍 {esc(job.location)}</span>
+        <span class="loc">{esc(job.location)}</span>
       </div>
       <h3>{esc(job.title)}</h3>
       <p class="company">{esc(job.company)}</p>
@@ -138,7 +138,7 @@ def _render_excluded(run: RunResult) -> str:
     )
     return f"""
     <details class="excluded">
-      <summary>🚫 {len(run.excluded_age)} vaga(s) de aprendiz removida(s) pelo filtro de idade
+      <summary>{len(run.excluded_age)} vaga(s) de aprendiz removida(s) pelo filtro de idade
         (pedem 16, 17 ou 18+ anos) — clique para ver</summary>
       <ul>{items}</ul>
       <p class="muted">Use <code>--incluir-restritas</code> para mostrá-las mesmo assim.</p>

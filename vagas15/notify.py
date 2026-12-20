@@ -38,7 +38,7 @@ def _telefone(valor: str) -> str:
 
 
 def montar_mensagem(jobs: list[Job]) -> str:
-    linhas = [f"🆕 {len(jobs)} vaga(s) nova(s) de Jovem Aprendiz para 15 anos:"]
+    linhas = [f"{len(jobs)} vaga(s) nova(s) de Jovem Aprendiz para 15 anos:"]
     for job in jobs[:15]:
         linhas.append(f"• {job.title} — {job.company or 'empresa no link'}")
         linhas.append(f"  {job.location} · {job.url}")
