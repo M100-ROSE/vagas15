@@ -20,8 +20,17 @@ def norm(text: Any) -> str:
     return s.strip()
 
 
+_EMOJI_RE = re.compile("[\U0001F000-\U0001FAFF\uFE0F\u200D\u20E3]+")
+
+
+def limpar_emojis(text: Any) -> str:
+    """Remove emojis do conteúdo mantendo símbolos tipográficos (setas, ✓, ★ etc.)."""
+    s = _EMOJI_RE.sub(" ", str(text))
+    return re.sub(r"\s+", " ", s).strip()
+
+
 def clean_text(html_or_text: Optional[str]) -> str:
-    """Remove tags HTML, entidades e espaços repetidos de um trecho."""
+    """Remove tags HTML, entidades, emojis e espaços repetidos de um trecho."""
     if not html_or_text:
         return ""
     s = str(html_or_text)
@@ -35,6 +44,7 @@ def clean_text(html_or_text: Optional[str]) -> str:
         .replace("&lt;", "<")
         .replace("&gt;", ">")
     )
+    s = _EMOJI_RE.sub(" ", s)
     s = re.sub(r"\s+", " ", s)
     return s.strip()
 
@@ -111,4 +121,9 @@ class Job:
         d.pop("raw", None)
         d["location"] = self.location
         d["published_br"] = br_date(self.published)
+        for key, value in d.items():
+            if isinstance(value, str):
+                d[key] = limpar_emojis(value)
+            elif isinstance(value, list):
+                d[key] = [limpar_emojis(v) if isinstance(v, str) else v for v in value]
         return d

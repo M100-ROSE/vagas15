@@ -8,7 +8,7 @@ from datetime import datetime
 from typing import Iterable
 
 from .filters import Config
-from .models import Job, br_date, days_ago
+from .models import Job, br_date, days_ago, limpar_emojis
 from .runner import RunResult
 
 STATUS_LABEL = {
@@ -28,7 +28,7 @@ STATUS_CLASS = {
 
 
 def esc(value) -> str:
-    return html.escape(str(value or ""), quote=True)
+    return html.escape(limpar_emojis(value or ""), quote=True)
 
 
 def _source_label(run: RunResult, name: str) -> str:
