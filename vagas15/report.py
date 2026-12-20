@@ -181,18 +181,17 @@ def render_html(run: RunResult) -> str:
 <title>Vagas 15 · Ponta Grossa e home office</title>
 <style>
 :root {{
-  --bg:#141518; --panel:#1b1c20; --panel2:#212228; --line:rgba(200,195,185,.16);
-  --ink:#e8e6e1; --muted:#a3a5ab; --orange:#b77955; --cyan:#7e93ad;
-  --green:#8aa88f; --amber:#c2a15c; --red:#bd7373; --radius:18px;
+  --bg:#0c0c0c; --panel:#151515; --panel2:#1b1b1b; --line:#262626;
+  --ink:#f4f2ec; --muted:#9d9b95; --orange:#ffc61a; --cyan:#ffc61a;
+  --green:#7bd88f; --amber:#ffc61a; --red:#ff6b6b; --radius:16px;
+  --titulo:"Syne", "Arial Black", sans-serif; --corpo:"Space Grotesk", Arial, sans-serif;
+  --margem:clamp(1.25rem, 6vw, 7rem);
 }}
 * {{ box-sizing:border-box; }}
 html,body {{ margin:0; }}
 body {{
-  color:var(--ink); background:
-    radial-gradient(1100px 650px at 15% -10%, rgba(126,147,173,.05), transparent 60%),
-    radial-gradient(1000px 650px at 90% 0%, rgba(183,121,85,.05), transparent 55%),
-    var(--bg);
-  font-family:"Segoe UI", system-ui, -apple-system, sans-serif; line-height:1.5;
+  color:var(--ink); background:var(--bg);
+  font-family:var(--corpo); line-height:1.5;
 }}
 a {{ color:var(--cyan); }}
 .hero {{ max-width:1180px; margin:0 auto; padding:56px 24px 20px; }}
