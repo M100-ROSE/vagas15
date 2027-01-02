@@ -1,0 +1,1677 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vagas 15 · Ponta Grossa e home office</title>
+<style>
+:root {
+  --bg:#0c0c0c; --panel:#151515; --panel2:#1b1b1b; --line:#262626;
+  --ink:#f4f2ec; --muted:#9d9b95; --orange:#ffc61a; --cyan:#ffc61a;
+  --green:#7bd88f; --amber:#ffc61a; --red:#ff6b6b; --radius:16px;
+  --titulo:"Syne", "Arial Black", sans-serif; --corpo:"Space Grotesk", Arial, sans-serif;
+  --margem:clamp(1.25rem, 6vw, 7rem);
+}
+* { box-sizing:border-box; }
+html,body { margin:0; }
+body {
+  color:var(--ink); background:var(--bg);
+  font-family:var(--corpo); line-height:1.5;
+}
+a { color:var(--cyan); }
+.hero { max-width:1180px; margin:0 auto; padding:56px 24px 20px; }
+.badge {
+  display:inline-block; font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--amber); border:1px solid rgba(194,161,92,.35); background:rgba(194,161,92,.08);
+  padding:6px 12px; border-radius:999px;
+}
+h1 { font-size:clamp(30px,4vw,52px); line-height:1.05; margin:22px 0 12px; letter-spacing:-.02em; }
+h1 em { color:var(--orange); font-style:normal; }
+.hero p.lead { color:var(--muted); max-width:70ch; margin:0 0 22px; }
+.stats { display:flex; flex-wrap:wrap; gap:12px; }
+.stat { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:12px 18px; min-width:130px; }
+.stat b { display:block; font-size:26px; }
+.stat span { font-size:12px; color:var(--muted); }
+main { max-width:1180px; margin:0 auto; padding:6px 24px 70px; }
+.notice {
+  border:1px solid rgba(194,161,92,.28); background:rgba(194,161,92,.07);
+  padding:16px 18px; border-radius:var(--radius); color:#e6ddc6; font-size:14px; margin:26px 0 20px;
+}
+.notice strong { color:var(--amber); }
+.toolbar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:24px 0 18px; }
+input[type=search] {
+  flex:1 1 260px; min-width:220px; background:var(--panel); border:1px solid var(--line);
+  color:var(--ink); border-radius:12px; padding:12px 14px; font-size:15px; outline:none;
+}
+input[type=search]:focus { border-color:rgba(126,147,173,.55); }
+.chip, .toggle {
+  background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:999px;
+  padding:9px 14px; font-size:13px; cursor:pointer;
+}
+.chip:hover, .toggle:hover { border-color:rgba(126,147,173,.45); }
+.chip.active, .toggle.active { background:rgba(126,147,173,.14); border-color:var(--cyan); color:var(--cyan); }
+.toggle.active { background:rgba(183,121,85,.14); border-color:var(--orange); color:var(--orange); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:16px; }
+.job {
+  background:linear-gradient(180deg, var(--panel2), var(--panel));
+  border:1px solid var(--line); border-radius:var(--radius); padding:18px;
+  display:flex; flex-direction:column; gap:8px;
+}
+.job-top { display:flex; justify-content:space-between; gap:10px; align-items:center; font-size:12px; }
+.src { color:var(--cyan); text-transform:uppercase; letter-spacing:.08em; }
+.loc { color:var(--muted); }
+.job h3 { margin:2px 0 0; font-size:19px; line-height:1.25; }
+.company { margin:0; color:var(--muted); font-size:14px; }
+.tags { display:flex; flex-wrap:wrap; gap:6px; margin:4px 0; }
+.tag { font-size:11px; padding:3px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted); }
+.tag.ok { color:var(--green); border-color:rgba(138,168,143,.35); }
+.tag.new { color:#141518; background:linear-gradient(90deg, var(--cyan), var(--green)); border-color:transparent; font-weight:700; }
+.tag.warn { color:var(--amber); border-color:rgba(194,161,92,.35); }
+.tag.bad { color:var(--red); border-color:rgba(189,115,115,.35); }
+.tag.remote { color:var(--orange); border-color:rgba(183,121,85,.4); }
+.tag.pool { color:var(--cyan); border-color:rgba(126,147,173,.35); }
+.tag.sal { color:var(--green); }
+.tag.note { color:var(--muted); font-style:italic; }
+.desc { color:var(--muted); font-size:13px; margin:4px 0 0; }
+.actions { margin-top:auto; padding-top:10px; }
+.btn {
+  display:inline-block; text-decoration:none; font-weight:600; font-size:14px;
+  color:#141518; background:linear-gradient(90deg, var(--cyan), var(--green));
+  padding:10px 14px; border-radius:12px;
+}
+.empty { border:1px dashed var(--line); border-radius:var(--radius); padding:30px; text-align:center; color:var(--muted); }
+.excluded { margin:30px 0; border:1px solid rgba(189,115,115,.25); border-radius:16px; padding:14px 16px; background:rgba(189,115,115,.05); }
+.excluded summary { cursor:pointer; color:#d69a9a; }
+.excluded ul { margin:12px 0 0; padding-left:20px; color:var(--muted); font-size:14px; }
+.sources { margin-top:44px; }
+.sources > h2, .howto h2 { font-size:26px; margin:0 0 16px; }
+.source-group { margin-bottom:22px; }
+.source-group h3 { font-size:14px; color:var(--amber); text-transform:uppercase; letter-spacing:.1em; margin:18px 0 8px; }
+.source { border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin-bottom:10px; background:var(--panel); }
+.source-main { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.source .dot { width:9px; height:9px; border-radius:50%; background:var(--muted); }
+.source.st-ok .dot { background:var(--green); box-shadow:0 0 8px rgba(138,168,143,.7); }
+.source.st-empty .dot { background:var(--muted); }
+.source.st-manual .dot { background:var(--cyan); }
+.source.st-warn .dot { background:var(--amber); }
+.source.st-err .dot { background:var(--red); }
+.status { font-size:11px; color:var(--muted); border:1px solid var(--line); padding:2px 8px; border-radius:999px; }
+.count { font-size:12px; color:var(--green); }
+.source p { color:var(--muted); font-size:13px; margin:8px 0; }
+.source a { font-size:13px; }
+.howto { margin-top:44px; display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
+.howto .box { background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:20px; }
+.howto h3 { margin:0 0 6px; font-size:18px; }
+.howto p, .howto li { color:var(--muted); font-size:14px; }
+footer { max-width:1180px; margin:0 auto; padding:26px 24px 60px; color:var(--muted); font-size:12px; border-top:1px solid var(--line); }
+.muted { color:var(--muted); }
+code { background:var(--panel2); padding:2px 6px; border-radius:6px; color:var(--cyan); }
+@media (max-width:560px) { .hero { padding-top:34px; } h1 { font-size:34px; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <span class="badge">Jovem Aprendiz · 15 anos</span>
+  <h1>Vagas para <em>15 anos</em> em Ponta Grossa<br>e home office</h1>
+  <p class="lead">Varredura de Ponta Grossa/PR e vagas remotas nas entidades de aprendizagem,
+  sites de emprego e portais das empresas. Só entram vagas de <strong>aprendiz</strong>, com filtro de
+  idade para 15 anos.</p>
+  <div class="stats">
+    <div class="stat"><b>69</b><span>vagas encontradas</span></div>
+    <div class="stat"><b>39</b><span>home office</span></div>
+    <div class="stat"><b>40</b><span>fontes consultadas</span></div>
+    <div class="stat"><b>12</b><span>com vagas agora</span></div>
+    <div class="stat"><b>4</b><span>removidas por idade</span></div>
+  </div>
+</header>
+<main>
+  <div class="notice">
+    <strong>Aos 15 anos, a contratação só pode ser como Jovem Aprendiz</strong> (Lei 10.097/2000):
+    contrato de aprendizagem, 14 a 24 anos, com escola e curso de formação. Estágio exige 16 anos e
+    trabalho comum exige 16+ (e não pode ser insalubre/noturno). Confirme idade, escolaridade e
+    horário no anúncio antes de se candidatar. Os links levam ao site original.
+  </div>
+
+  <div class="toolbar">
+    <input id="q" type="search" placeholder="Buscar cargo, empresa ou palavra-chave…">
+    <button class="toggle" id="only-remote" type="button">Só home office</button>
+    <button class="chip" data-filter="talent">Talent.com</button><button class="chip" data-filter="gupy">Gupy</button><button class="chip" data-filter="jobrapido">Jobrapido</button><button class="chip" data-filter="agenciapg">Agência do Trabalhador PG (aRede)</button><button class="chip" data-filter="catho">Catho</button><button class="chip" data-filter="empregos">Empregos.com.br</button><button class="chip" data-filter="daju">Daju</button><button class="chip" data-filter="bne">BNE</button><button class="chip" data-filter="trabalhabrasil">Trabalha Brasil</button><button class="chip" data-filter="infojobs">InfoJobs</button><button class="chip" data-filter="bebee">BeBee</button><button class="chip" data-filter="vagas">Vagas.com</button>
+    <button class="chip" id="clear" type="button">Todas</button>
+  </div>
+
+  <section id="jobs" class="grid">
+    
+    <article class="job" data-source="talent" data-remote="0"
+             data-text="jovem aprendiz - ponta grossa/pr 1190 studio z ponta grossa - pr aqui, as coisas acontecem de verdade! somos a studio z ouze, uma única empresa que reúne duas marcas que estão entre as maiores do brasil no varejo de calçados e no mercado financeiro. são mais de ... mostre mais">
+      <div class="job-top">
+        <span class="src">Talent.com</span>
+        <span class="loc">Ponta Grossa - PR</span>
+      </div>
+      <h3>Jovem Aprendiz - Ponta Grossa/PR 1190</h3>
+      <p class="company">Studio Z</p>
+      <div class="tags"><span class="tag date">30/12/2026 (há 3 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span><span class="tag note">Também publicado em: Talent.com</span></div>
+      <p class="desc">Aqui, as coisas acontecem de verdade! Somos a Studio Z Ouze, uma única empresa que reúne duas marcas que estão entre as maiores do Brasil no varejo de calçados e no mercado financeiro. São mais de ... Mostre mais</p>
+      <div class="actions">
+        <a class="btn" href="https://br.talent.com/view?id=651920235497654786" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="gupy" data-remote="0"
+             data-text="aprendiz administrativo automob ponta grossa - paraná venha construir o futuro da mobilidade conosco!na automob, respiramos paixão por carros. somos uma empresa 100% brasileira, impulsionada pelo talento, entusiasmo e pela energia contagiante de nossos colaboradores. aqui, os desafios se transformam em oportunidades e a sua voz tem o poder de moldar o futuro do setor de concessionárias no brasil.somos líderes no setor, com uma presença marcante em todo o território nacional. de veículos leves a máquinas pesadas, de serviços financeiros a seguros e consórcios, oferecemos um universo de soluções integradas para nossos clientes. com mais de 190 lojas espalhadas por 12 estados e 65 cidades, representamos marcas icônicas como bmw, honda, volkswagen, toyota, jlr, volvo, byd, gwm, ford, vw/man, valtra, fendt e muitas outras.imagine-se trabalhando com o maior portfólio de marcas do segmento no país, ao lado de mais de 5 mil profissionais apaixonados e engajados. na automob, você terá a oportunidade de desenvolver suas habilidades, expandir seus conhecimentos e construir uma carreira de sucesso em um ambiente dinâmico e desafiador. oferecemos soluções completas para nossos clientes, desde a venda de veículos até serviços de pós-vendas, como of">
+      <div class="job-top">
+        <span class="src">Gupy</span>
+        <span class="loc">Ponta Grossa - Paraná</span>
+      </div>
+      <h3>APRENDIZ ADMINISTRATIVO</h3>
+      <p class="company">Automob</p>
+      <div class="tags"><span class="tag date">29/12/2026 (há 4 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span><span class="tag note">Também publicado em: Gupy</span></div>
+      <p class="desc">Venha Construir o Futuro da Mobilidade Conosco!Na AUTOMOB, respiramos paixão por carros. Somos uma empresa 100% brasileira, impulsionada pelo talento, entusiasmo e pela energia contagiante de nossos colaboradores. Aqui, os desafios se tr…</p>
+      <div class="actions">
+        <a class="btn" href="https://automob.gupy.io/job/eyJqb2JJZCI6MTMwNzQ4NjMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="gupy" data-remote="0"
+             data-text="jovem aprendiz - ponta grossa/pr 1190 studio z ponta grossa - paraná aqui, as coisas acontecem de verdade! somos a studio z ouze, uma única empresa que reúne duas marcas que estão entre as maiores do brasil no varejo de calçados e no mercado financeiro. são mais de 100 lojas em 16 estados, um time de mais de 2 mil pessoas e um só objetivo: entregar moda e crédito acessíveis, com qualidade e agilidade.nosso negócio é simples: oferecer o que nossos clientes precisam, sempre com inovação, energia e foco em resultados. foi assim que começamos há 49 anos e é isso que seguimos fazendo todos os dias. se você busca um ambiente dinâmico, cheio de oportunidades e onde seu trabalho faz diferença, faz muito sentido você viver o propósito de &quot;encantar as pessoas de forma democrática e acessível&quot; com a gente.nosso jeito de serfazemos acontecer | protagonistas | acelerados | colaborativos | otimistas com pés no chãonossos valoresencantamento | inovação com ousadia | colaboração | compromisso com resultados | transparência#vemprastz #vempraouze e bora crescer juntos!responsabilidades e atribuiçõesa gente vai adorar se você tiver as seguintes experiências:apoiar no atendimento dos clientes em loja, oferecendo a shopbag (sacola de compras);realizar o recebimento e or">
+      <div class="job-top">
+        <span class="src">Gupy</span>
+        <span class="loc">Ponta Grossa - Paraná</span>
+      </div>
+      <h3>Jovem Aprendiz - Ponta Grossa/PR 1190</h3>
+      <p class="company">Studio Z</p>
+      <div class="tags"><span class="tag date">29/12/2026 (há 4 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span></div>
+      <p class="desc">Aqui, as coisas acontecem de verdade! Somos a Studio Z Ouze, uma única empresa que reúne duas marcas que estão entre as maiores do Brasil no varejo de calçados e no mercado financeiro. São mais de 100 lojas em 16 estados, um time de mais…</p>
+      <div class="actions">
+        <a class="btn" href="https://studioz.gupy.io/job/eyJqb2JJZCI6MTMwODM2MjQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="jobrapido" data-remote="0"
+             data-text="jovem aprendiz em manutenção - ponta grossa/pr bunge ponta grossa - pr">
+      <div class="job-top">
+        <span class="src">Jobrapido</span>
+        <span class="loc">Ponta Grossa - PR</span>
+      </div>
+      <h3>Jovem Aprendiz em Manutenção - Ponta Grossa/PR</h3>
+      <p class="company">Bunge</p>
+      <div class="tags"><span class="tag date">29/12/2026 (há 4 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span><span class="tag note">Também publicado em: Jobrapido</span></div>
+      
+      <div class="actions">
+        <a class="btn" href="https://br.jobrapido.com/jobpreview/2089828093991583744?redirectTo=https%253A%252F%252Fjobs.bunge.com%252Fjob%252FPonta-Grossa-Jovem-Aprendiz-em-Manuten%2525C3%2525A7%2525C3%2525A3o-Ponta-GrossaPR-PR-84043-450%252F1469642333%252F&amp;w=Jovem%20Aprendiz&amp;l=ponta%20grossa&amp;p=1" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="agenciapg" data-remote="0"
+             data-text="aprendiz - assistente administrativo agência do trabalhador de ponta grossa ponta grossa - pr vaga divulgada pela agência do trabalhador de ponta grossa (arede): assistente administrativo. confira no artigo as vagas do dia e como se candidatar.">
+      <div class="job-top">
+        <span class="src">Agência do Trabalhador PG (aRede)</span>
+        <span class="loc">Ponta Grossa - PR</span>
+      </div>
+      <h3>Aprendiz - Assistente administrativo</h3>
+      <p class="company">Agência do Trabalhador de Ponta Grossa</p>
+      <div class="tags"><span class="tag date">28/12/2026 (há 5 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span></div>
+      <p class="desc">Vaga divulgada pela Agência do Trabalhador de Ponta Grossa (aRede): Assistente administrativo. Confira no artigo as vagas do dia e como se candidatar.</p>
+      <div class="actions">
+        <a class="btn" href="https://arede.info/empregos/701717/trabalhe-como-biologo-em-ponta-grossa-confira-as-vagas-desta-terca" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="agenciapg" data-remote="0"
+             data-text="aprendiz - mecânico de motor a diesel agência do trabalhador de ponta grossa ponta grossa - pr vaga divulgada pela agência do trabalhador de ponta grossa (arede): mecânico de motor a diesel. confira no artigo as vagas do dia e como se candidatar.">
+      <div class="job-top">
+        <span class="src">Agência do Trabalhador PG (aRede)</span>
+        <span class="loc">Ponta Grossa - PR</span>
+      </div>
+      <h3>Aprendiz - Mecânico de motor a diesel</h3>
+      <p class="company">Agência do Trabalhador de Ponta Grossa</p>
+      <div class="tags"><span class="tag date">28/12/2026 (há 5 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span></div>
+      <p class="desc">Vaga divulgada pela Agência do Trabalhador de Ponta Grossa (aRede): Mecânico de motor a diesel. Confira no artigo as vagas do dia e como se candidatar.</p>
+      <div class="actions">
+        <a class="btn" href="https://arede.info/empregos/701717/trabalhe-como-biologo-em-ponta-grossa-confira-as-vagas-desta-terca" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="catho" data-remote="0"
+             data-text="jovem aprendiz administrativo original veículos ponta grossa - pr publicada em 24/12 jovem aprendiz administrativo original veículos 1 vaga - ponta grossa a combinar enviando cv... quero me candidatar">
+      <div class="job-top">
+        <span class="src">Catho</span>
+        <span class="loc">Ponta Grossa - PR</span>
+      </div>
+      <h3>Jovem Aprendiz Administrativo</h3>
+      <p class="company">ORIGINAL VEÍCULOS</p>
+      <div class="tags"><span class="tag date">24/12/2026 (há 9 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span></div>
+      <p class="desc">Publicada em 24/12 Jovem Aprendiz Administrativo ORIGINAL VEÍCULOS 1 vaga - Ponta Grossa A Combinar Enviando CV... Quero me candidatar</p>
+      <div class="actions">
+        <a class="btn" href="https://www.catho.com.br/vagas/jovem-aprendiz-administrativo/39820517" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="talent" data-remote="0"
+             data-text="jovem aprendiz administrativo automob ponta grossa - pr responsabilidades e atribuições. auxiliar no arquivamento e organização de documentos;. apoiar no lançamento e atualização de informações em sistemas e planilhas;. realizar atendimento telefônico e... mostre mais">
+      <div class="job-top">
+        <span class="src">Talent.com</span>
+        <span class="loc">Ponta Grossa - PR</span>
+      </div>
+      <h3>Jovem Aprendiz Administrativo</h3>
+      <p class="company">AUTOMOB</p>
+      <div class="tags"><span class="tag date">24/12/2026 (há 9 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span><span class="tag note">Também publicado em: Talent.com</span></div>
+      <p class="desc">Responsabilidades e atribuições. Auxiliar no arquivamento e organização de documentos;. Apoiar no lançamento e atualização de informações em sistemas e planilhas;. Realizar atendimento telefônico e... Mostre mais</p>
+      <div class="actions">
+        <a class="btn" href="https://br.talent.com/view?id=627320558514084333" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="agenciapg" data-remote="0"
+             data-text="aprendiz - auxiliar operacional de logística agência do trabalhador de ponta grossa ponta grossa - pr vaga divulgada pela agência do trabalhador de ponta grossa (arede): auxiliar operacional de logística. confira no artigo as vagas do dia e como se candidatar.">
+      <div class="job-top">
+        <span class="src">Agência do Trabalhador PG (aRede)</span>
+        <span class="loc">Ponta Grossa - PR</span>
+      </div>
+      <h3>Aprendiz - Auxiliar operacional de logística</h3>
+      <p class="company">Agência do Trabalhador de Ponta Grossa</p>
+      <div class="tags"><span class="tag date">21/12/2026 (há 12 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span></div>
+      <p class="desc">Vaga divulgada pela Agência do Trabalhador de Ponta Grossa (aRede): Auxiliar operacional de logística. Confira no artigo as vagas do dia e como se candidatar.</p>
+      <div class="actions">
+        <a class="btn" href="https://arede.info/empregos/700708/trabalhe-como-tecnico-de-enfermagem-em-ponta-grossa-confira-as-vagas-desta-terca" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="talent" data-remote="0"
+             data-text="jovem aprendiz / alfa ponta grossa 1 alfa rede de ensino ponta grossa - pr há 50 anos, a rede alfa transforma o ensino em conquistas. da educação infantil ao pré-vestibular, unimos excelência acadêmica, resultados comprovados e um olhar atento para cada aluno, em unidades... mostre mais">
+      <div class="job-top">
+        <span class="src">Talent.com</span>
+        <span class="loc">Ponta Grossa - PR</span>
+      </div>
+      <h3>Jovem Aprendiz / Alfa Ponta Grossa 1</h3>
+      <p class="company">Alfa Rede de Ensino</p>
+      <div class="tags"><span class="tag date">19/12/2026 (há 14 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span></div>
+      <p class="desc">Há 50 anos, a Rede Alfa transforma o ensino em conquistas. Da Educação Infantil ao Pré-Vestibular, unimos excelência acadêmica, resultados comprovados e um olhar atento para cada aluno, em unidades... Mostre mais</p>
+      <div class="actions">
+        <a class="btn" href="https://br.talent.com/view?id=650682086038768130" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="agenciapg" data-remote="0"
+             data-text="aprendiz - auxiliar de logística agência do trabalhador de ponta grossa ponta grossa - pr vaga divulgada pela agência do trabalhador de ponta grossa (arede): auxiliar de logística. confira no artigo as vagas do dia e como se candidatar.">
+      <div class="job-top">
+        <span class="src">Agência do Trabalhador PG (aRede)</span>
+        <span class="loc">Ponta Grossa - PR</span>
+      </div>
+      <h3>Aprendiz - Auxiliar de logística</h3>
+      <p class="company">Agência do Trabalhador de Ponta Grossa</p>
+      <div class="tags"><span class="tag date">18/12/2026 (há 15 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span></div>
+      <p class="desc">Vaga divulgada pela Agência do Trabalhador de Ponta Grossa (aRede): Auxiliar de logística. Confira no artigo as vagas do dia e como se candidatar.</p>
+      <div class="actions">
+        <a class="btn" href="https://arede.info/empregos/700377/trabalhe-como-borracheiro-em-ponta-grossa-confira-as-vagas-desta-segunda" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="gupy" data-remote="0"
+             data-text="jovem aprendiz - administrativo votorantim cimentos - jovens talentos ponta grossa - paraná todo mundo começa de algum lugar. que tal começar numa empresa que constrói o brasil há 90 anos?na votorantim cimentos, os programas de jovem aprendiz e estágio são a porta de entrada para uma carreira de verdade: aprender fazendo, com gente experiente do lado para ensinar, e uma multinacional brasileira inteira para explorar — 9 países e negócios que vão do cimento à economia circular.aqui você não vai encontrar obra pronta — vai aprender a construir. com protagonismo, desafio real e espaço para crescer no seu ritmo. muita gente que hoje lidera nossas fábricas e áreas começou exatamente onde você está agora. a engemix é a nossa unidade de concreto, presente desde 1968 nas obras que o brasil conhece — do aeroporto de guarulhos ao parque olímpico. com mais de 40 centrais pelo país, leva soluções desenvolvidas para as necessidades de cada obra. trabalhar na engemix é estar próximo da operação, dos clientes e de projetos que ganham forma em diferentes regiões — e poder passar por uma obra dizendo &quot;eu ajudei a construir&quot;. responsabilidades e atribuições conferir, scanear e arquivar documentoscontrolar e analisar planilhas diversasauxiliar no atendimento a clientes interno e externo se">
+      <div class="job-top">
+        <span class="src">Gupy</span>
+        <span class="loc">Ponta Grossa - Paraná</span>
+      </div>
+      <h3>Jovem Aprendiz - Administrativo</h3>
+      <p class="company">Votorantim Cimentos - Jovens Talentos</p>
+      <div class="tags"><span class="tag date">18/12/2026 (há 15 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span></div>
+      <p class="desc">Todo mundo começa de algum lugar. Que tal começar numa empresa que constrói o Brasil há 90 anos?Na Votorantim Cimentos, os programas de Jovem Aprendiz e Estágio são a porta de entrada para uma carreira de verdade: aprender fazendo, com g…</p>
+      <div class="actions">
+        <a class="btn" href="https://votorantimcimentostalentos.gupy.io/job/eyJqb2JJZCI6MTMwNTU4OTMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="gupy" data-remote="0"
+             data-text="jovem aprendiz / alfa ponta grossa 1 alfa rede de ensino ponta grossa - paraná o alfa é uma rede de escolas com 50 anos de história, construída por pessoas que acreditam que a educação transforma vidas.somos referência em resultados acadêmicos e, ao mesmo tempo, buscamos uma formação completa, que prepara nossos alunos para os desafios de um mundo em constante transformação.por trás de cada conquista dos nossos alunos, existe um time de profissionais apaixonados pelo que fazem, que trabalham juntos, compartilham conhecimento e estão sempre em busca de evolução.no alfa, valorizamos pessoas que têm propósito, iniciativa e vontade de fazer a diferença. investimos em um ambiente de trabalho colaborativo, em desenvolvimento profissional e em uma cultura que equilibra a experiência de uma instituição consolidada com a inovação necessária para seguir avançando.somos também a maior aprovadora em medicina do paraná e de santa catarina — um resultado que só é possível porque contamos com pessoas comprometidas, qualificadas e conectadas com o nosso propósito.se você acredita no poder da educação e quer fazer parte de um time que prepara alunos para serem o que quiserem ser, o seu lugar pode ser no alfa. responsabilidades e atribuiçõesauxiliar em atendimentos;auxiliar no">
+      <div class="job-top">
+        <span class="src">Gupy</span>
+        <span class="loc">Ponta Grossa - Paraná</span>
+      </div>
+      <h3>Jovem Aprendiz / Alfa Ponta Grossa 1</h3>
+      <p class="company">Alfa Rede de Ensino</p>
+      <div class="tags"><span class="tag date">18/12/2026 (há 15 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span></div>
+      <p class="desc">O Alfa é uma rede de escolas com 50 anos de história, construída por pessoas que acreditam que a educação transforma vidas.Somos referência em resultados acadêmicos e, ao mesmo tempo, buscamos uma formação completa, que prepara nossos al…</p>
+      <div class="actions">
+        <a class="btn" href="https://alfarededeensino.gupy.io/job/eyJqb2JJZCI6MTMwNTUxNTAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="catho" data-remote="0"
+             data-text="aprendiz da área administrativa polo wear ponta grossa - pr oportunidade para aprendiz da área administrativa na polo wear. auxiliar na organização e controle de documentos administrativos. apoiar na gestão de agendas e compromissos. realizar pesquisas e su... mostre mais">
+      <div class="job-top">
+        <span class="src">Catho</span>
+        <span class="loc">Ponta Grossa - PR</span>
+      </div>
+      <h3>Aprendiz da Área Administrativa</h3>
+      <p class="company">POLO WEAR</p>
+      <div class="tags"><span class="tag date">11/12/2026 (há 22 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span><span class="tag note">Também publicado em: Talent.com</span></div>
+      <p class="desc">Oportunidade para Aprendiz da Área Administrativa na POLO WEAR. Auxiliar na organização e controle de documentos administrativos. Apoiar na gestão de agendas e compromissos. Realizar pesquisas e su... Mostre mais</p>
+      <div class="actions">
+        <a class="btn" href="https://www.catho.com.br/vagas/aprendiz-da-area-administrativa/39652408" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="catho" data-remote="0"
+             data-text="aprendiz da área comercial polo wear ponta grossa - pr a polo wear busca um aprendiz da área comercial para atuar em nosso escritório. gerenciar atividades administrativas e de suporte ao setor comercial;. coordenar processos de vendas e atendimento ao... mostre mais">
+      <div class="job-top">
+        <span class="src">Catho</span>
+        <span class="loc">Ponta Grossa - PR</span>
+      </div>
+      <h3>Aprendiz da Área Comercial</h3>
+      <p class="company">POLO WEAR</p>
+      <div class="tags"><span class="tag date">11/12/2026 (há 22 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span><span class="tag note">Também publicado em: Talent.com</span></div>
+      <p class="desc">A POLO WEAR busca um Aprendiz da Área Comercial para atuar em nosso escritório. Gerenciar atividades administrativas e de suporte ao setor comercial;. Coordenar processos de vendas e atendimento ao... Mostre mais</p>
+      <div class="actions">
+        <a class="btn" href="https://www.catho.com.br/vagas/aprendiz-da-area-comercial/39654556" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="talent" data-remote="0"
+             data-text="aprendiz - mecânica expresso princesa dos campos ponta grossa - pr candidate-se rapidamente pelo email: vaga-408702@vagas. ensino médio técnico - indiferente. vale refeição, seguro de vida em grupo, vale presente no dia do aniversário. auxiliar os mecânicos nas ro... mostre mais">
+      <div class="job-top">
+        <span class="src">Talent.com</span>
+        <span class="loc">Ponta Grossa - PR</span>
+      </div>
+      <h3>Aprendiz - Mecânica</h3>
+      <p class="company">Expresso Princesa dos Campos</p>
+      <div class="tags"><span class="tag date">10/12/2026 (há 23 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span><span class="tag note">Também publicado em: Jobrapido</span></div>
+      <p class="desc">Candidate-se rapidamente pelo email: vaga-408702@vagas. Ensino médio técnico - Indiferente. Vale refeição, Seguro de Vida em Grupo, Vale presente no dia do aniversário. Auxiliar os mecânicos nas ro... Mostre mais</p>
+      <div class="actions">
+        <a class="btn" href="https://br.talent.com/view?id=649828536094299835" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="talent" data-remote="0"
+             data-text="jovem aprendiz | escala 5x2 - ponta grossa grupo panvel ponta grossa - pr há mais de 55 anos, começamos a construir uma história que coloca no centro aquilo que mais importa: as pessoas. seja por meio do varejo, de distribuição ou de nossos produtos e serviços, somos com... mostre mais">
+      <div class="job-top">
+        <span class="src">Talent.com</span>
+        <span class="loc">Ponta Grossa - PR</span>
+      </div>
+      <h3>JOVEM APRENDIZ | ESCALA 5X2 - PONTA GROSSA</h3>
+      <p class="company">Grupo Panvel</p>
+      <div class="tags"><span class="tag date">10/12/2026 (há 23 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span><span class="tag note">Também publicado em: Jobrapido</span></div>
+      <p class="desc">Há mais de 55 anos, começamos a construir uma história que coloca no centro aquilo que mais importa: as pessoas. Seja por meio do varejo, de distribuição ou de nossos produtos e serviços, somos com... Mostre mais</p>
+      <div class="actions">
+        <a class="btn" href="https://br.talent.com/view?id=649677868910838003" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="gupy" data-remote="0"
+             data-text="jovem aprendiz | escala 5x2 - ponta grossa grupo panvel ponta grossa - paraná em mais de 40 anos de história, a panvel é reconhecida como sinônimo de bem-estar e beleza, onde os clientes não encontram apenas uma farmácia que comercializa medicamentos, mas também um espaço com amplo portfólio de higiene e beleza com diversas opções, ambientes planejados e atendimento de qualidade.para os colaboradores, nosso compromisso é com o desenvolvimento pessoal e profissional, proporcionando uma trilha de carreira ampla, tanto no varejo, quanto nos demais negócios do grupo dimed.responsabilidades e atribuiçõesprestar atendimento diferenciado aos clientes atuando com empatia, divulgando a marca própria e os diferenciais da empresa; atuar no processo de recebimento, estocagem e controle de vencimentos de produtos na loja; auxiliar no processo de guarda e reposição dos produtos na loja conforme padrões estabelecidos; manter a loja e produtos organizados de acordo com o padrão panvel; prestar apoio em atividades administrativas da loja, quando necessário.requisitos e qualificaçõesestar estudando ou já ter concluído o ensino médio;14 a 24 anos (para pessoas com deficiência não há limite de idade);disponibilidade para trabalhar de segunda à sexta-feira, nos turnos manhã ou t">
+      <div class="job-top">
+        <span class="src">Gupy</span>
+        <span class="loc">Ponta Grossa - Paraná</span>
+      </div>
+      <h3>JOVEM APRENDIZ | ESCALA 5X2 - PONTA GROSSA</h3>
+      <p class="company">Grupo Panvel</p>
+      <div class="tags"><span class="tag date">09/12/2026 (há 24 dias)</span><span class="tag ok">idade ok (15 anos)</span></div>
+      <p class="desc">Em mais de 40 anos de história, a Panvel é reconhecida como sinônimo de bem-estar e beleza, onde os clientes não encontram apenas uma farmácia que comercializa medicamentos, mas também um espaço com amplo portfólio de higiene e beleza co…</p>
+      <div class="actions">
+        <a class="btn" href="https://lojaspanvel.gupy.io/job/eyJqb2JJZCI6MTMwMTIyMTQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="empregos" data-remote="0"
+             data-text="mecânico de produção crown ponta grossa - pr mecânico de produção crown ponta grossa, pr ponta grossa, pr presencial 1 vaga à combinar publicada há 24 dias ..., realizando ajustes mecânicos, regulagens finas e intervenções técnicas para assegurar estabilidade do processo, desempenho e qualidade do produto; acompanhar o fluxo da linha de produção , garantindo abastecimento contínuo de alumínio e materiais auxiliares; analisar o desempenho mecânico das máquinas, identificando falhas, desvios de funcionamento e oportunidades de melhoria, atuando de forma preventiva e corretiva para evitar paradas não programadas; realizar testes de qualidade nos insumos e no produto durante o processo, registrando resultados e ajustando equipamentos quando necessário; retirar amostras e executar testes visuais e instrumentais para assegurar conformidade das latas produzidas; participar de manutenções preventivas e corretivas, realizando desmontagens, trocas, lubrificações e ajustes básicos; manter organização e limpeza dos equipamentos e da área de produção , garantindo boas práticas de operação e segurança. requisitos e qualificações ensino médio completo; curso de aprendizagem ou curso técnico em mecânica, mecatrônica, elétrica ou ... me candi">
+      <div class="job-top">
+        <span class="src">Empregos.com.br</span>
+        <span class="loc">Ponta Grossa - PR</span>
+      </div>
+      <h3>Mecânico de Produção</h3>
+      <p class="company">Crown</p>
+      <div class="tags"><span class="tag date">09/12/2026 (há 24 dias)</span><span class="tag warn">confirmar idade</span><span class="tag warn">Pede ensino médio completo</span><span class="tag note">Confirmar idade no anúncio</span></div>
+      <p class="desc">Mecânico de Produção Crown Ponta Grossa, PR Ponta Grossa, PR Presencial 1 vaga À combinar Publicada há 24 dias ..., realizando ajustes mecânicos, regulagens finas e intervenções técnicas para assegurar estabilidade do processo, desempenh…</p>
+      <div class="actions">
+        <a class="btn" href="https://www.empregos.com.br/vaga/12084942/mecanico-de-producao-em-ponta-grossa-pr" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="jobrapido" data-remote="0"
+             data-text="jovem aprendiz - centro / ponta grossa (pr) grupo dpsp – drogarias pacheco são paulo ponta grossa - pr">
+      <div class="job-top">
+        <span class="src">Jobrapido</span>
+        <span class="loc">Ponta Grossa - PR</span>
+      </div>
+      <h3>Jovem aprendiz - centro / ponta grossa (pr)</h3>
+      <p class="company">Grupo DPSP – Drogarias Pacheco São Paulo</p>
+      <div class="tags"><span class="tag date">08/12/2026 (há 25 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span><span class="tag note">Também publicado em: Jobrapido</span></div>
+      
+      <div class="actions">
+        <a class="btn" href="https://br.jobrapido.com/jobpreview/3337322923030478848?redirectTo=https%253A%252F%252Fwww.netvagas.com.br%252Fempresa%252Fanuncios%252Fa2732342%252Fjovem-aprendiz-centro-ponta-grossa-pr%252F%253Futm_id%253Djobrapido%2526utm_campaign%253Djobrapido%2526utm_source%253Djobrapido%2526utm_medium%253Dreferral&amp;w=Jovem%20Aprendiz&amp;l=ponta%20grossa&amp;p=1" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="talent" data-remote="0"
+             data-text="programa jovem aprendiz - administrativo 2027/2028 paccar ponta grossa - pr nós da daf caminhões brasil/banco paccar valorizamos a diversidade e reconhecemos que diferentes perspectivas e experiências são fundamentais para o nosso sucesso, e priorizamos a equidade entre gê... mostre mais">
+      <div class="job-top">
+        <span class="src">Talent.com</span>
+        <span class="loc">Ponta Grossa - PR</span>
+      </div>
+      <h3>Programa Jovem Aprendiz - Administrativo 2027/2028</h3>
+      <p class="company">PACCAR</p>
+      <div class="tags"><span class="tag date">10/11/2026 (há 53 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span></div>
+      <p class="desc">Nós da DAF Caminhões Brasil/Banco PACCAR valorizamos a diversidade e reconhecemos que diferentes perspectivas e experiências são fundamentais para o nosso sucesso, e priorizamos a equidade entre gê... Mostre mais</p>
+      <div class="actions">
+        <a class="btn" href="https://br.talent.com/view?id=645578892993890834" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="talent" data-remote="0"
+             data-text="jovem aprendiz heineken ponta grossa participar ativamente do programa de aprendizagem, cumprindo as horas teóricas e práticas estabelecidas pelo programa; auxiliar na manutenção atualizada das informações e dados gerais utilizados na... mostre mais">
+      <div class="job-top">
+        <span class="src">Talent.com</span>
+        <span class="loc">Ponta Grossa</span>
+      </div>
+      <h3>Jovem Aprendiz</h3>
+      <p class="company">Heineken</p>
+      <div class="tags"><span class="tag date">06/11/2026 (há 57 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span></div>
+      <p class="desc">Participar ativamente do programa de aprendizagem, cumprindo as horas teóricas e práticas estabelecidas pelo programa; Auxiliar na manutenção atualizada das informações e dados gerais utilizados na... Mostre mais</p>
+      <div class="actions">
+        <a class="btn" href="https://br.talent.com/view?id=644899307128491334" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="jobrapido" data-remote="0"
+             data-text="aprendiz de atendente de restaurante ( centro - ponta grossa/pr) mcdonald&#x27;s restaurante - arcos dorados ponta grossa - pr">
+      <div class="job-top">
+        <span class="src">Jobrapido</span>
+        <span class="loc">Ponta Grossa - PR</span>
+      </div>
+      <h3>APRENDIZ DE ATENDENTE DE RESTAURANTE ( CENTRO - PONTA GROSSA/PR)</h3>
+      <p class="company">Mcdonald&#x27;S Restaurante - Arcos Dorados</p>
+      <div class="tags"><span class="tag date">02/11/2026 (há 61 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span><span class="tag note">Também publicado em: Jobrapido</span></div>
+      
+      <div class="actions">
+        <a class="btn" href="https://br.jobrapido.com/jobpreview/164445863521812480?redirectTo=https%253A%252F%252Fapply.jobrapido.jobcopilot.com%252Fd6eeec13995d250033b789c2ca9436ae%252Fapply%253Futm_source%253Djobrapido_organic%2526utm_term%253Djob_feed%2526utm_content%253DAprendiz%252Bde%252BAtendente%252Bde%252BRestaurante&amp;w=Aprendiz&amp;l=ponta%20grossa&amp;p=1" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="catho" data-remote="0"
+             data-text="jovem aprendiz envases brasil ponta grossa - pr a envases acredita no potencial dos jovens e está comprometida em contribuir para o. organização e arquivamento de documentos;. auxiliar em outras demandas do setor administrativo. ensino médio cur... mostre mais">
+      <div class="job-top">
+        <span class="src">Catho</span>
+        <span class="loc">Ponta Grossa - PR</span>
+      </div>
+      <h3>Jovem Aprendiz</h3>
+      <p class="company">Envases Brasil</p>
+      <div class="tags"><span class="tag date">27/10/2026 (há 67 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span><span class="tag note">Também publicado em: Talent.com</span></div>
+      <p class="desc">A Envases acredita no potencial dos jovens e está comprometida em contribuir para o. Organização e arquivamento de documentos;. Auxiliar em outras demandas do setor administrativo. Ensino médio cur... Mostre mais</p>
+      <div class="actions">
+        <a class="btn" href="https://www.catho.com.br/vagas/jovem-aprendiz/39015912" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="talent" data-remote="0"
+             data-text="jovem aprendiz - ponta grossa daju ponta grossa - pr candidate-se rapidamente pelo email: vaga-376134@vagas. jornada de 4 horas diárias de segunda a sexta-feira turnos manhã e tarde. seguro de vida, vale transporte. essa oportunidade é para você que ... mostre mais">
+      <div class="job-top">
+        <span class="src">Talent.com</span>
+        <span class="loc">Ponta Grossa - PR</span>
+      </div>
+      <h3>JOVEM APRENDIZ - PONTA GROSSA</h3>
+      <p class="company">DAJU</p>
+      <div class="tags"><span class="tag date">06/07/2026 (há 180 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span><span class="tag note">Também publicado em: Jobrapido</span></div>
+      <p class="desc">Candidate-se rapidamente pelo email: vaga-376134@vagas. Jornada de 4 horas diárias de Segunda a Sexta-Feira Turnos manhã e tarde. Seguro de vida, Vale transporte. Essa oportunidade é para você que ... Mostre mais</p>
+      <div class="actions">
+        <a class="btn" href="https://br.talent.com/view?id=627075550759879184" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="daju" data-remote="0"
+             data-text="jovem aprendiz - ponta grossa daju ponta grossa - paraná oportunidade jovem aprendiz essa oportunidade é para você que quer iniciar a sua carreira. através do programa jovem aprendiz a empresa visa oferecer oportunidade de desenvolvimento. se você tem perfil proativo e engajado essa oportunidade é para você! nossas atividades: organização e reposição de produtos. . . . . oportunidade jovem aprendiz essa oportunidade é para você que quer iniciar a sua carreira. através do programa jovem aprendiz a empresa visa oferecer oportunidade de desenvolvimento. se você tem perfil proativo e engajado essa oportunidade é para você! nossas atividades: organização e reposição de produtos. .">
+      <div class="job-top">
+        <span class="src">Daju</span>
+        <span class="loc">Ponta Grossa - Paraná</span>
+      </div>
+      <h3>JOVEM APRENDIZ - PONTA GROSSA</h3>
+      <p class="company">Daju</p>
+      <div class="tags"><span class="tag sal">1025.05</span><span class="tag date">01/07/2026 (há 185 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span></div>
+      <p class="desc">Oportunidade Jovem Aprendiz Essa oportunidade é para você que quer iniciar a sua carreira. Através do Programa Jovem Aprendiz a empresa visa oferecer oportunidade de desenvolvimento. Se você tem perfil proativo e engajado essa oportunida…</p>
+      <div class="actions">
+        <a class="btn" href="https://lojasdaju.abler.com.br/vagas/jovem-aprendiz-ponta-grossa-631914" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="bne" data-remote="0"
+             data-text="4 vagas de aprendiz administrativo grupo arena ponta grossa - pr 4 vagas de aprendiz administrativo jovem aprendiz grupo arena presencial estrela, ponta grossa / pr apoiar nas rotinas administrativas gerais; auxiliar na organização de documentos e arquivos; realizar inserção e atualização de informações no sistema; auxiliar na elaboração de pl ... ver mais enviar currículo">
+      <div class="job-top">
+        <span class="src">BNE</span>
+        <span class="loc">Ponta Grossa - PR</span>
+      </div>
+      <h3>4 Vagas De Aprendiz Administrativo</h3>
+      <p class="company">GRUPO ARENA</p>
+      <div class="tags"><span class="tag new">vaga nova</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span><span class="tag note">Também publicado em: BNE</span></div>
+      <p class="desc">4 Vagas De Aprendiz Administrativo Jovem aprendiz GRUPO ARENA Presencial Estrela, Ponta Grossa / PR Apoiar nas rotinas administrativas gerais; auxiliar na organização de documentos e arquivos; realizar inserção e atualização de informaçõ…</p>
+      <div class="actions">
+        <a class="btn" href="https://www.bne.com.br/vaga-de-emprego-na-area-administrativo-em-ponta-grossa-pr/jovem-aprendiz/6142888" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="trabalhabrasil" data-remote="0"
+             data-text="vaga de jovem aprendiz empresa confidencial ponta grossa - pr vaga de jovem aprendiz empresa confidencial ponta grossa/pr presencial efetivo/clt">
+      <div class="job-top">
+        <span class="src">Trabalha Brasil</span>
+        <span class="loc">Ponta Grossa - PR</span>
+      </div>
+      <h3>Vaga de Jovem Aprendiz</h3>
+      <p class="company">Empresa Confidencial</p>
+      <div class="tags"><span class="tag new">vaga nova</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span><span class="tag note">Também publicado em: Trabalha Brasil</span></div>
+      <p class="desc">Vaga de Jovem Aprendiz Empresa Confidencial Ponta Grossa/PR Presencial Efetivo/CLT</p>
+      <div class="actions">
+        <a class="btn" href="https://www.trabalhabrasil.com.br/vagas-de-emprego-em-ponta-grossa-pr/jovem-aprendiz/5680378" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="trabalhabrasil" data-remote="0"
+             data-text="vaga de jovem aprendiz espro ponta grossa - pr vaga de jovem aprendiz jovem aprendiz espro presencial ponta grossa / pr ei, você aí? temos oportunidade de jovem aprendiz para você! ? a vaga oferece: salário / vale transporte / assistência odontológica e medica . o trabalho será 100% presencial. ... ver mais enviar currículo">
+      <div class="job-top">
+        <span class="src">Trabalha Brasil</span>
+        <span class="loc">Ponta Grossa - PR</span>
+      </div>
+      <h3>Vaga de Jovem Aprendiz</h3>
+      <p class="company">Espro</p>
+      <div class="tags"><span class="tag new">vaga nova</span><span class="tag sal">R$ 1.069,00</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span><span class="tag note">Também publicado em: BNE</span></div>
+      <p class="desc">Vaga De Jovem Aprendiz Jovem aprendiz Espro Presencial Ponta Grossa / PR Ei, você aí? Temos oportunidade de jovem aprendiz para você! ? A vaga oferece: Salário / vale transporte / assistência odontológica e medica . O trabalho será 100%…</p>
+      <div class="actions">
+        <a class="btn" href="https://www.trabalhabrasil.com.br/vagas-de-emprego-em-ponta-grossa-pr/jovem-aprendiz/12026560" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="bne" data-remote="0"
+             data-text="vaga de jovem aprendiz administrativo confidencial ponta grossa - pr vaga de jovem aprendiz administrativo jovem aprendiz confidencial presencial cará-cará, ponta grossa / pr -apoio a rotinas administrativas -auxiliar na organização de documentos e arquivos -inserção de informações no sistema da empresa -elaboração de planilhas e relatorios ... ver mais enviar currículo">
+      <div class="job-top">
+        <span class="src">BNE</span>
+        <span class="loc">Ponta Grossa - PR</span>
+      </div>
+      <h3>Vaga De Jovem Aprendiz Administrativo</h3>
+      <p class="company">Confidencial</p>
+      <div class="tags"><span class="tag new">vaga nova</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span></div>
+      <p class="desc">Vaga De Jovem Aprendiz Administrativo Jovem aprendiz Confidencial Presencial Cará-Cará, Ponta Grossa / PR -apoio a rotinas administrativas -auxiliar na organização de documentos e arquivos -inserção de informações no sistema da empresa -…</p>
+      <div class="actions">
+        <a class="btn" href="https://www.bne.com.br/vaga-de-emprego-na-area-administrativo-em-ponta-grossa-pr/jovem-aprendiz/5749656" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="catho" data-remote="1"
+             data-text="vaga de jovem aprendiz - administrativo integrar/rs home office vaga patrocinada publicada ontem vaga de jovem aprendiz - administrativo integrar/rs 2 vagas - porto alegre r$ 942 enviando cv... quero me candidatar">
+      <div class="job-top">
+        <span class="src">Catho</span>
+        <span class="loc">Home office</span>
+      </div>
+      <h3>Vaga de jovem aprendiz - administrativo</h3>
+      <p class="company">INTEGRAR/RS</p>
+      <div class="tags"><span class="tag remote">home office</span><span class="tag sal">R$ 942</span><span class="tag date">01/01/2027 (há 1 dia)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span></div>
+      <p class="desc">VAGA PATROCINADA Publicada Ontem Vaga de jovem aprendiz - administrativo INTEGRAR/RS 2 vagas - Porto Alegre R$ 942 Enviando CV... Quero me candidatar</p>
+      <div class="actions">
+        <a class="btn" href="https://www.catho.com.br/vagas/vaga-de-jovem-aprendiz-administrativo/39913282" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="catho" data-remote="1"
+             data-text="aprendiz de depósito nestlé home office publicada em 31/12 aprendiz de depósito nestlé 1 vaga - são bernardo do campo a combinar enviando cv... quero me candidatar">
+      <div class="job-top">
+        <span class="src">Catho</span>
+        <span class="loc">Home office</span>
+      </div>
+      <h3>Aprendiz de Depósito</h3>
+      <p class="company">NESTLÉ</p>
+      <div class="tags"><span class="tag remote">home office</span><span class="tag date">31/12/2026 (há 2 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span></div>
+      <p class="desc">Publicada em 31/12 Aprendiz de Depósito NESTLÉ 1 vaga - São Bernardo do Campo A Combinar Enviando CV... Quero me candidatar</p>
+      <div class="actions">
+        <a class="btn" href="https://www.catho.com.br/vagas/aprendiz-de-deposito/39902762" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="catho" data-remote="1"
+             data-text="jovem aprendiz sport club internacional home office publicada em 31/12 jovem aprendiz sport club internacional 1 vaga - porto alegre a combinar enviando cv... quero me candidatar">
+      <div class="job-top">
+        <span class="src">Catho</span>
+        <span class="loc">Home office</span>
+      </div>
+      <h3>Jovem Aprendiz</h3>
+      <p class="company">SPORT CLUB INTERNACIONAL</p>
+      <div class="tags"><span class="tag remote">home office</span><span class="tag date">31/12/2026 (há 2 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span></div>
+      <p class="desc">Publicada em 31/12 Jovem Aprendiz SPORT CLUB INTERNACIONAL 1 vaga - Porto Alegre A Combinar Enviando CV... Quero me candidatar</p>
+      <div class="actions">
+        <a class="btn" href="https://www.catho.com.br/vagas/jovem-aprendiz/39902851" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="infojobs" data-remote="1"
+             data-text="jovem aprendiz administrativo dez empresa confidencial salvador - ba nova jovem aprendiz administrativo 31 dez empresa confidencial salvador - ba , 0 km de você. r$ 2.920,00 a r$ 3.530,00 ensino fundamental (1º grau) home office auxiliar administrativo comercial para home office gerenciar atividades administrativas e comerciais coordenar processos de vendas e suporte ao clien...">
+      <div class="job-top">
+        <span class="src">InfoJobs</span>
+        <span class="loc">dez Empresa confidencial Salvador - BA</span>
+      </div>
+      <h3>Jovem Aprendiz Administrativo</h3>
+      <p class="company"></p>
+      <div class="tags"><span class="tag remote">home office</span><span class="tag sal">R$ 2.920,00 a R$ 3.530,00</span><span class="tag date">31/12/2026 (há 2 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span></div>
+      <p class="desc">NOVA Jovem Aprendiz Administrativo 31 dez Empresa confidencial Salvador - BA , 0 Km de você. R$ 2.920,00 a R$ 3.530,00 Ensino Fundamental (1º grau) Home office Auxiliar Administrativo Comercial para Home Office Gerenciar atividades admin…</p>
+      <div class="actions">
+        <a class="btn" href="https://www.infojobs.com.br/vaga-de-jovem-aprendiz-administrativo-em-bahia__12339797.aspx" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="infojobs" data-remote="1"
+             data-text="jovem aprendiz administrativo home office nova jovem aprendiz administrativo 31 dez empresa confidencial todo brasil r$ 2.920,00 a r$ 3.530,00 ensino fundamental (1º grau) home office auxiliar administrativo comercial para home office gerenciar atividades administrativas e comerciais coordenar processos de vendas e suporte ao clien...">
+      <div class="job-top">
+        <span class="src">InfoJobs</span>
+        <span class="loc">Home office</span>
+      </div>
+      <h3>Jovem Aprendiz Administrativo</h3>
+      <p class="company"></p>
+      <div class="tags"><span class="tag remote">home office</span><span class="tag sal">R$ 2.920,00 a R$ 3.530,00</span><span class="tag date">31/12/2026 (há 2 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span></div>
+      <p class="desc">NOVA Jovem Aprendiz Administrativo 31 dez Empresa confidencial Todo Brasil R$ 2.920,00 a R$ 3.530,00 Ensino Fundamental (1º grau) Home office Auxiliar Administrativo Comercial para Home Office Gerenciar atividades administrativas e comer…</p>
+      <div class="actions">
+        <a class="btn" href="https://www.infojobs.com.br/vaga-de-jovem-aprendiz-administrativo-em-__12339792.aspx" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="catho" data-remote="1"
+             data-text="aprendiz de manutenção empresa confidencial home office publicada em 30/12 recrutador ativo aprendiz de manutenção empresa confidencial por que? 1 vaga - suzano a combinar + 4 benefícios enviando cv... quero me candidatar">
+      <div class="job-top">
+        <span class="src">Catho</span>
+        <span class="loc">Home office</span>
+      </div>
+      <h3>Aprendiz de Manutenção</h3>
+      <p class="company">Empresa Confidencial</p>
+      <div class="tags"><span class="tag remote">home office</span><span class="tag date">30/12/2026 (há 3 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span></div>
+      <p class="desc">Publicada em 30/12 Recrutador ativo Aprendiz de Manutenção Empresa Confidencial Por que? 1 vaga - Suzano A Combinar + 4 benefícios Enviando CV... Quero me candidatar</p>
+      <div class="actions">
+        <a class="btn" href="https://www.catho.com.br/vagas/aprendiz-de-manutencao/39888750" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="catho" data-remote="1"
+             data-text="aprendiz de vigilante interfort seguranca home office publicada em 30/12 aprendiz de vigilante interfort seguranca 20 vagas - natal até r$ 2.000,00 enviando cv... quero me candidatar">
+      <div class="job-top">
+        <span class="src">Catho</span>
+        <span class="loc">Home office</span>
+      </div>
+      <h3>APRENDIZ DE VIGILANTE</h3>
+      <p class="company">INTERFORT SEGURANCA</p>
+      <div class="tags"><span class="tag remote">home office</span><span class="tag sal">R$ 2.000,00</span><span class="tag date">30/12/2026 (há 3 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span></div>
+      <p class="desc">Publicada em 30/12 APRENDIZ DE VIGILANTE INTERFORT SEGURANCA 20 vagas - Natal Até R$ 2.000,00 Enviando CV... Quero me candidatar</p>
+      <div class="actions">
+        <a class="btn" href="https://www.catho.com.br/vagas/aprendiz-de-vigilante/39889091" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="catho" data-remote="1"
+             data-text="jovem aprendiz br autoparts home office publicada em 30/12 jovem aprendiz br autoparts 5 vagas - curitiba r$ 761 enviando cv... quero me candidatar">
+      <div class="job-top">
+        <span class="src">Catho</span>
+        <span class="loc">Home office</span>
+      </div>
+      <h3>Jovem aprendiz</h3>
+      <p class="company">BR AUTOPARTS</p>
+      <div class="tags"><span class="tag remote">home office</span><span class="tag sal">R$ 761</span><span class="tag date">30/12/2026 (há 3 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span><span class="tag note">Também publicado em: Catho</span></div>
+      <p class="desc">Publicada em 30/12 Jovem aprendiz BR AUTOPARTS 5 vagas - Curitiba R$ 761 Enviando CV... Quero me candidatar</p>
+      <div class="actions">
+        <a class="btn" href="https://www.catho.com.br/vagas/jovem-aprendiz/39888343" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="catho" data-remote="1"
+             data-text="jovem aprendiz lemospassos home office publicada em 30/12 jovem aprendiz lemospassos 100 vagas - salvador até r$ 2.000,00 enviando cv... quero me candidatar">
+      <div class="job-top">
+        <span class="src">Catho</span>
+        <span class="loc">Home office</span>
+      </div>
+      <h3>Jovem Aprendiz</h3>
+      <p class="company">LEMOSPASSOS</p>
+      <div class="tags"><span class="tag remote">home office</span><span class="tag sal">R$ 2.000,00</span><span class="tag date">30/12/2026 (há 3 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span></div>
+      <p class="desc">Publicada em 30/12 Jovem Aprendiz LEMOSPASSOS 100 vagas - Salvador Até R$ 2.000,00 Enviando CV... Quero me candidatar</p>
+      <div class="actions">
+        <a class="btn" href="https://www.catho.com.br/vagas/jovem-aprendiz/39889096" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="catho" data-remote="1"
+             data-text="jovem aprendiz zeax motéis home office publicada em 30/12 jovem aprendiz zeax motéis 1 vaga - caxias do sul até r$ 2.000,00 enviando cv... quero me candidatar">
+      <div class="job-top">
+        <span class="src">Catho</span>
+        <span class="loc">Home office</span>
+      </div>
+      <h3>Jovem Aprendiz</h3>
+      <p class="company">ZEAX MOTÉIS</p>
+      <div class="tags"><span class="tag remote">home office</span><span class="tag sal">R$ 2.000,00</span><span class="tag date">30/12/2026 (há 3 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span></div>
+      <p class="desc">Publicada em 30/12 Jovem Aprendiz ZEAX MOTÉIS 1 vaga - Caxias do Sul Até R$ 2.000,00 Enviando CV... Quero me candidatar</p>
+      <div class="actions">
+        <a class="btn" href="https://www.catho.com.br/vagas/jovem-aprendiz/39882441" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="catho" data-remote="1"
+             data-text="jovem aprendiz motocar - concessionária honda home office publicada em 30/12 recrutador ativo jovem aprendiz motocar - concessionária honda 1 vaga - rio de janeiro a combinar + 3 benefícios enviando cv... quero me candidatar">
+      <div class="job-top">
+        <span class="src">Catho</span>
+        <span class="loc">Home office</span>
+      </div>
+      <h3>Jovem Aprendiz</h3>
+      <p class="company">MOTOCAR - CONCESSIONÁRIA HONDA</p>
+      <div class="tags"><span class="tag remote">home office</span><span class="tag date">30/12/2026 (há 3 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span></div>
+      <p class="desc">Publicada em 30/12 Recrutador ativo Jovem Aprendiz MOTOCAR - CONCESSIONÁRIA HONDA 1 vaga - Rio de Janeiro A Combinar + 3 benefícios Enviando CV... Quero me candidatar</p>
+      <div class="actions">
+        <a class="btn" href="https://www.catho.com.br/vagas/jovem-aprendiz/39890889" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="catho" data-remote="1"
+             data-text="jovem aprendiz provider home office publicada em 30/12 jovem aprendiz provider 1 vaga - joão pessoa a combinar enviando cv... quero me candidatar">
+      <div class="job-top">
+        <span class="src">Catho</span>
+        <span class="loc">Home office</span>
+      </div>
+      <h3>Jovem Aprendiz</h3>
+      <p class="company">PROVIDER</p>
+      <div class="tags"><span class="tag remote">home office</span><span class="tag date">30/12/2026 (há 3 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span><span class="tag note">Também publicado em: Catho</span></div>
+      <p class="desc">Publicada em 30/12 Jovem Aprendiz PROVIDER 1 vaga - João Pessoa A Combinar Enviando CV... Quero me candidatar</p>
+      <div class="actions">
+        <a class="btn" href="https://www.catho.com.br/vagas/jovem-aprendiz/39886246" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="catho" data-remote="1"
+             data-text="jovem aprendiz navarro distribuidora home office publicada em 30/12 jovem aprendiz navarro distribuidora 1 vaga - guarulhos a combinar + 7 benefícios enviando cv... quero me candidatar">
+      <div class="job-top">
+        <span class="src">Catho</span>
+        <span class="loc">Home office</span>
+      </div>
+      <h3>Jovem Aprendiz</h3>
+      <p class="company">NAVARRO DISTRIBUIDORA</p>
+      <div class="tags"><span class="tag remote">home office</span><span class="tag date">30/12/2026 (há 3 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span><span class="tag note">Também publicado em: Catho</span></div>
+      <p class="desc">Publicada em 30/12 Jovem Aprendiz NAVARRO DISTRIBUIDORA 1 vaga - Guarulhos A Combinar + 7 benefícios Enviando CV... Quero me candidatar</p>
+      <div class="actions">
+        <a class="btn" href="https://www.catho.com.br/vagas/jovem-aprendiz/39888919" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="catho" data-remote="1"
+             data-text="jovem aprendiz união renovadora de pneus ltda home office atualizada em 30/12 recrutador ativo jovem aprendiz união renovadora de pneus ltda 1 vaga - rio das pedras até r$ 2.000,00 + 2 benefícios enviando cv... quero me candidatar">
+      <div class="job-top">
+        <span class="src">Catho</span>
+        <span class="loc">Home office</span>
+      </div>
+      <h3>Jovem Aprendiz</h3>
+      <p class="company">União Renovadora de Pneus Ltda</p>
+      <div class="tags"><span class="tag remote">home office</span><span class="tag sal">R$ 2.000,00</span><span class="tag date">30/12/2026 (há 3 dias)</span><span class="tag ok">idade ok (15 anos)</span></div>
+      <p class="desc">Atualizada em 30/12 Recrutador ativo Jovem Aprendiz União Renovadora de Pneus Ltda 1 vaga - Rio das Pedras Até R$ 2.000,00 + 2 benefícios Enviando CV... Quero me candidatar</p>
+      <div class="actions">
+        <a class="btn" href="https://www.catho.com.br/vagas/jovem-aprendiz/39875023" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="catho" data-remote="1"
+             data-text="jovem aprendiz - zeiss home office publicada em 30/12 jovem aprendiz - zeiss 1 vaga - belo horizonte até r$ 2.000,00 enviando cv... quero me candidatar">
+      <div class="job-top">
+        <span class="src">Catho</span>
+        <span class="loc">Home office</span>
+      </div>
+      <h3>Jovem Aprendiz -</h3>
+      <p class="company">ZEISS</p>
+      <div class="tags"><span class="tag remote">home office</span><span class="tag sal">R$ 2.000,00</span><span class="tag date">30/12/2026 (há 3 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span></div>
+      <p class="desc">Publicada em 30/12 Jovem Aprendiz - ZEISS 1 vaga - Belo Horizonte Até R$ 2.000,00 Enviando CV... Quero me candidatar</p>
+      <div class="actions">
+        <a class="btn" href="https://www.catho.com.br/vagas/jovem-aprendiz-/39882391" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="catho" data-remote="1"
+             data-text="aprendiz saint-gobain home office publicada em 29/12 aprendiz saint-gobain 1 vaga - camacari a combinar + 4 benefícios enviando cv... quero me candidatar">
+      <div class="job-top">
+        <span class="src">Catho</span>
+        <span class="loc">Home office</span>
+      </div>
+      <h3>Aprendiz</h3>
+      <p class="company">SAINT-GOBAIN</p>
+      <div class="tags"><span class="tag remote">home office</span><span class="tag date">29/12/2026 (há 4 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span></div>
+      <p class="desc">Publicada em 29/12 Aprendiz SAINT-GOBAIN 1 vaga - Camacari A Combinar + 4 benefícios Enviando CV... Quero me candidatar</p>
+      <div class="actions">
+        <a class="btn" href="https://www.catho.com.br/vagas/aprendiz/39875655" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="catho" data-remote="1"
+             data-text="jovem aprendiz tetrabase home office publicada em 29/12 recrutador ativo jovem aprendiz tetrabase 1 vaga - são paulo r$ 1.000 + 2 benefícios enviando cv... quero me candidatar">
+      <div class="job-top">
+        <span class="src">Catho</span>
+        <span class="loc">Home office</span>
+      </div>
+      <h3>Jovem Aprendiz</h3>
+      <p class="company">TETRABASE</p>
+      <div class="tags"><span class="tag remote">home office</span><span class="tag sal">R$ 1.000</span><span class="tag date">29/12/2026 (há 4 dias)</span><span class="tag ok">idade ok (15 anos)</span></div>
+      <p class="desc">Publicada em 29/12 Recrutador ativo Jovem Aprendiz TETRABASE 1 vaga - São Paulo R$ 1.000 + 2 benefícios Enviando CV... Quero me candidatar</p>
+      <div class="actions">
+        <a class="btn" href="https://www.catho.com.br/vagas/jovem-aprendiz/39877891" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="infojobs" data-remote="1"
+             data-text="jovem aprendiz - home office ou presencial tmkt home office nova jovem aprendiz - home office ou presencial 29 dez 3,9 tmkt poá - sp , 0 km de você. r$ 1.621,00 sem experiência ensino médio (2º grau) home office responsabilidades realizar atendimento com foco na fidelização e no relacionamento com clientes; identificar as necessidades de cada cliente e apresen...">
+      <div class="job-top">
+        <span class="src">InfoJobs</span>
+        <span class="loc">Home office</span>
+      </div>
+      <h3>Jovem Aprendiz - Home Office Ou Presencial</h3>
+      <p class="company">TMKT</p>
+      <div class="tags"><span class="tag remote">home office</span><span class="tag sal">R$ 1.621,00</span><span class="tag date">29/12/2026 (há 4 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span></div>
+      <p class="desc">NOVA Jovem Aprendiz - Home Office Ou Presencial 29 dez 3,9 TMKT Poá - SP , 0 Km de você. R$ 1.621,00 Sem experiência Ensino Médio (2º Grau) Home office Responsabilidades Realizar atendimento com foco na fidelização e no relacionamento co…</p>
+      <div class="actions">
+        <a class="btn" href="https://www.infojobs.com.br/vaga-de-jovem-aprendiz-home-office-presencial-em-sao-paulo__12079016.aspx" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="catho" data-remote="1"
+             data-text="jovem aprendiz administrativo livance consultórios inteligentes home office vaga patrocinada publicada em 29/12 jovem aprendiz administrativo livance consultórios inteligentes 2 vagas - rio de janeiro a combinar enviando cv... quero me candidatar">
+      <div class="job-top">
+        <span class="src">Catho</span>
+        <span class="loc">Home office</span>
+      </div>
+      <h3>Jovem Aprendiz Administrativo</h3>
+      <p class="company">LIVANCE CONSULTÓRIOS INTELIGENTES</p>
+      <div class="tags"><span class="tag remote">home office</span><span class="tag date">29/12/2026 (há 4 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span></div>
+      <p class="desc">VAGA PATROCINADA Publicada em 29/12 Jovem Aprendiz Administrativo LIVANCE CONSULTÓRIOS INTELIGENTES 2 vagas - Rio de Janeiro A Combinar Enviando CV... Quero me candidatar</p>
+      <div class="actions">
+        <a class="btn" href="https://www.catho.com.br/vagas/jovem-aprendiz-administrativo/39877492" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="jobrapido" data-remote="1"
+             data-text="aprendiz de comunicaciones / remoto siigo home office">
+      <div class="job-top">
+        <span class="src">Jobrapido</span>
+        <span class="loc">Home office</span>
+      </div>
+      <h3>Aprendiz de Comunicaciones / Remoto</h3>
+      <p class="company">Siigo</p>
+      <div class="tags"><span class="tag remote">home office</span><span class="tag date">27/12/2026 (há 6 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span></div>
+      
+      <div class="actions">
+        <a class="btn" href="https://br.jobrapido.com/jobpreview/6330826136620105728?redirectTo=https%253A%252F%252Fjobfixe.com%252Fjobs%252Faprendiz-de-comunicaciones-remoto-siigo-e2703648%252F&amp;w=aprendiz&amp;l=remoto&amp;p=1" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="jobrapido" data-remote="1"
+             data-text="aprendiz sena de seguridad y salud en el trabajo (sst) par servicios integrales home office">
+      <div class="job-top">
+        <span class="src">Jobrapido</span>
+        <span class="loc">Home office</span>
+      </div>
+      <h3>Aprendiz SENA de Seguridad y Salud en el Trabajo (SST)</h3>
+      <p class="company">PAR Servicios Integrales</p>
+      <div class="tags"><span class="tag remote">home office</span><span class="tag date">27/12/2026 (há 6 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span></div>
+      
+      <div class="actions">
+        <a class="btn" href="https://br.jobrapido.com/jobpreview/6444830649013501952?redirectTo=https%253A%252F%252Fjobfixe.com%252Fjobs%252Faprendiz-sena-de-seguridad-y-salud-en-el-trabajo-sst-par-servicios-integrales-535fd9bf%252F&amp;w=aprendiz&amp;l=remoto&amp;p=1" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="gupy" data-remote="1"
+             data-text="pessoa jovem aprendiz - customer success (florianópolis) - 7073 starian home office somos um grupo que desenvolve e incorpora soluções saas (software as a service) como motor de crescimento e habilitador de novas linhas de negócio para as verticais em que atuamos: indústria da construção, inteligência legal, eficiência operacional e governança e compliance. acreditamos que o futuro é construído no agora. somos ai first e aplicamos inteligência artificial em nossos processos seletivos. faça parte de equipes que transformam desafios em soluções reais e ajudam a guiar negócios rumo ao futuro. responsabilidades e atribuições apoiar a analista administrativa nas rotinas de cobrança de clientes inadimplentes;organizar e atualizar planilhas e sistemas internos com informações de pagamentos e pendências;auxiliar no contato com clientes por e-mail, telefone ou whatsapp para lembretes de vencimento e envio de boletos ou segunda via;registrar os retornos dos clientes e acompanhar os combinados de pagamento;apoiar o time de customer success em demandas administrativas do dia a dia;mentalidade digital, curiosidade por novas tecnologias e interesse em entender como a inteligência artificial pode transformar processos, experiências e resultados.requisitos e qualificações conheci">
+      <div class="job-top">
+        <span class="src">Gupy</span>
+        <span class="loc">Home office</span>
+      </div>
+      <h3>Pessoa Jovem Aprendiz - Customer Success (Florianópolis) - 7073</h3>
+      <p class="company">Starian</p>
+      <div class="tags"><span class="tag remote">home office</span><span class="tag date">21/12/2026 (há 12 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span><span class="tag note">Também publicado em: Jobrapido</span></div>
+      <p class="desc">Somos um grupo que desenvolve e incorpora soluções SaaS (Software as a Service) como motor de crescimento e habilitador de novas linhas de negócio para as verticais em que atuamos: Indústria da Construção, Inteligência Legal, Eficiência…</p>
+      <div class="actions">
+        <a class="btn" href="https://starian.gupy.io/job/eyJqb2JJZCI6MTMwMzcwNzMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="bebee" data-remote="1"
+             data-text="jovem aprendiz gbr001 thomson reuters (professional) uk ltd home office descrição do trabalho remoto: trabalho híbrido você busca desenvolver sua carreira e atuar como aprendiz em uma empresa líder no segmento de tecnologia? junte-se a nós! a thomson reuters combina a inteligência, tecnologia e expertise humana para fornecer respostas confiáveis que ajudam os profission">
+      <div class="job-top">
+        <span class="src">BeBee</span>
+        <span class="loc">Home office</span>
+      </div>
+      <h3>Jovem Aprendiz</h3>
+      <p class="company">GBR001 Thomson Reuters (Professional) UK Ltd</p>
+      <div class="tags"><span class="tag remote">home office</span><span class="tag date">17/12/2026 (há 16 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span></div>
+      <p class="desc">Descrição do trabalho Remoto: Trabalho híbrido Você busca desenvolver sua carreira e atuar como Aprendiz em uma empresa líder no segmento de Tecnologia? Junte-se a nós! A Thomson Reuters combina a inteligência, tecnologia e expertise hum…</p>
+      <div class="actions">
+        <a class="btn" href="https://bebee.com/br/jobs/jovem-aprendiz-gbr001-thomson-reuters-professional-uk-ltd-brasil--techmap_br_56214280980" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="bebee" data-remote="1"
+             data-text="jovem aprendiz sp (100% remoto) - rha4758 spread tecnologia home office description venha fazer parte de uma empresa que ama transformar com tecnologia e abraça a diversidade em todas as suas formas! responsibilities auxilio na execução de tarefas sob a supervisão de um profissional mais experiente; adquirir conhecimentos práticos sobre as ferramentas e softwares utiliz">
+      <div class="job-top">
+        <span class="src">BeBee</span>
+        <span class="loc">Home office</span>
+      </div>
+      <h3>Jovem Aprendiz Sp (100% Remoto) - Rha4758</h3>
+      <p class="company">Spread Tecnologia</p>
+      <div class="tags"><span class="tag remote">home office</span><span class="tag date">14/12/2026 (há 19 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span></div>
+      <p class="desc">Description Venha fazer parte de uma empresa que ama transformar com tecnologia e abraça a diversidade em todas as suas formas! Responsibilities Auxilio na execução de tarefas sob a supervisão de um profissional mais experiente; Adquirir…</p>
+      <div class="actions">
+        <a class="btn" href="https://bebee.com/br/jobs/jovem-aprendiz-sp-100-remoto-rha4758-spread-tecnologia-brasil--ss-br-18r7q0b" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="vagas" data-remote="1"
+             data-text="instrutor(a) digital de aprendizagem - manaus/am ciee home office ingressando-os ao mundo do trabalho.o instrutor de aprendizagem tem um papel fundamental no programa aprendiz ciee, sendo responsável pela condução da capacitação, contribuindo diretamente na formação de jovens aprendizes responsabilidades e atribuições: enviar comunicados aos gestores e aprendizes , a respeito das atividades e sobre o programa em geral.con...">
+      <div class="job-top">
+        <span class="src">Vagas.com</span>
+        <span class="loc">Home office</span>
+      </div>
+      <h3>Instrutor(a) Digital de Aprendizagem - Manaus/AM</h3>
+      <p class="company">CIEE</p>
+      <div class="tags"><span class="tag remote">home office</span><span class="tag date">11/12/2026 (há 22 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span></div>
+      <p class="desc">ingressando-os ao mundo do trabalho.O Instrutor de Aprendizagem tem um papel fundamental no Programa Aprendiz CIEE, sendo responsável pela condução da capacitação, contribuindo diretamente na formação de jovens aprendizes Responsabilidad…</p>
+      <div class="actions">
+        <a class="btn" href="https://www.vagas.com.br/vagas/v2846675/instrutor-a-digital-de-aprendizagem-manaus-am" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="infojobs" data-remote="1"
+             data-text="jovem aprendiz - administrativo foundever do brasil curitiba servicos e tecnologia home office nova jovem aprendiz - administrativo 10 dez 4,2 foundever do brasil curitiba servicos e tecnologia são paulo - sp , 0 km de você. r$ 1.142,00 só estágios curso técnico home office a foundever é certificada como great place to work. somos líderes globais em gestão de experiência do cliente, com mais de setenta e cinco mil colabor...">
+      <div class="job-top">
+        <span class="src">InfoJobs</span>
+        <span class="loc">Home office</span>
+      </div>
+      <h3>Jovem Aprendiz - Administrativo</h3>
+      <p class="company">FOUNDEVER DO BRASIL CURITIBA SERVICOS E TECNOLOGIA</p>
+      <div class="tags"><span class="tag remote">home office</span><span class="tag sal">R$ 1.142,00</span><span class="tag date">10/12/2026 (há 23 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span></div>
+      <p class="desc">NOVA Jovem Aprendiz - Administrativo 10 dez 4,2 FOUNDEVER DO BRASIL CURITIBA SERVICOS E TECNOLOGIA São Paulo - SP , 0 Km de você. R$ 1.142,00 Só estágios Curso Técnico Home office A Foundever é certificada como Great Place to Work. Somos…</p>
+      <div class="actions">
+        <a class="btn" href="https://www.infojobs.com.br/vaga-de-jovem-aprendiz-administrativo-em-sao-paulo__12299862.aspx" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="gupy" data-remote="1"
+             data-text="jovem aprendiz - faturamento alper carreiras home office sobre a alper segurosa alper celebra 15 anos de história e se consolida como a quinta maior corretora de seguros do brasil, um feito que reflete sua alta performance em seguros. somos especialistas em gestão de seguros corporativos, benefícios, automóvel, transportes, massificados, agro, resseguros, specialty e seguros pessoais. para a alper, alta performance significa superar continuamente nossos resultados e entregas, sempre com foco naquilo que mais importa: as pessoas.com uma proteção 360º abrangente, nossa estratégia e cultura caminham lado a lado. isso se reflete desde um planejamento sólido até uma liderança engajada em promover um ambiente de trabalho cada vez mais inclusivo e diverso. nossos números demonstram a nossa força: são mais de 1.200 colaboradores, 29 escritórios espalhados pelo país, com matriz em são paulo, mais de r$6 bilhões em prêmios administrados e mais de 20 mil clientes em diversos segmentos.na alper seguros, transformar negócios e desenvolver pessoas são diretrizes que se unem e guiam nossos cinco valores: ser apaixonado, descomplicado, especialista, empático e transparente. eles nos conectam ao nosso propósito: “entregar para o mercado as mais eficiente">
+      <div class="job-top">
+        <span class="src">Gupy</span>
+        <span class="loc">Home office</span>
+      </div>
+      <h3>Jovem Aprendiz - Faturamento</h3>
+      <p class="company">Alper Carreiras</p>
+      <div class="tags"><span class="tag remote">home office</span><span class="tag date">09/12/2026 (há 24 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span></div>
+      <p class="desc">Sobre a Alper SegurosA Alper celebra 15 anos de história e se consolida como a quinta maior corretora de seguros do Brasil, um feito que reflete sua Alta Performance em Seguros. Somos especialistas em gestão de Seguros Corporativos, Bene…</p>
+      <div class="actions">
+        <a class="btn" href="https://alpercarreiras.gupy.io/job/eyJqb2JJZCI6MTI5NTIyMTksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="jobrapido" data-remote="1"
+             data-text="professional talent ( aprendiz ) | vaga afirmativa para mulheres | barra funda/sp solenis home office">
+      <div class="job-top">
+        <span class="src">Jobrapido</span>
+        <span class="loc">Home office</span>
+      </div>
+      <h3>Professional Talent ( Aprendiz ) | Vaga Afirmativa para mulheres | Barra Funda/SP</h3>
+      <p class="company">Solenis</p>
+      <div class="tags"><span class="tag remote">home office</span><span class="tag date">08/12/2026 (há 25 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span><span class="tag note">Também publicado em: Jobrapido</span></div>
+      
+      <div class="actions">
+        <a class="btn" href="https://br.jobrapido.com/jobpreview/2897113651641057280?redirectTo=https%253A%252F%252Fsolenis.wd1.myworkdayjobs.com%252Fsolenis%252Fjob%252FBrazil-Remote%252FProfessional-Talent--Aprendiz----Vaga-Afirmativa-para-mulheres---Barra-Funda-SP_R0032599&amp;w=aprendiz&amp;l=remoto&amp;p=1" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="gupy" data-remote="1"
+             data-text="jovem aprendiz | track&amp;field | shopping da gávea track&amp;field home office missão da área o varejo é principal ponto de conexão entre clientes e nosso ecossistema de bem-estar, proporcionando a melhor experiência em loja.sua missão na área somos responsáveis por manter a organização dos produtos de loja. ser uma pessoa organizada, trabalhando de forma colaborativa com o time de vendas para potencializar resultados e garantir um ótimo ambiente.responsabilidades e atribuiçõesquais serão suas responsabilidades? auxiliar na organização e manutenção da loja.apoiar na reposição e organização de produtos.realizar a etiquetagem.auxiliar no controle e organização do estoque.dar suporte às demandas administrativas da loja.apoiar a equipe nas atividades operacionais do dia a dia.manter o ambiente de trabalho limpo e organizado.auxiliar no recebimento e armazenamento de mercadorias. requisitos e qualificaçõesperfil que buscamos ensino médio cursando ou completo.boa comunicação e facilidade para trabalhar em equipe.organização, responsabilidade e comprometimento.proatividade e disposição para aprender.atenção aos detalhes e agilidade.interesse em desenvolver novas habilidades.pontualidade e vontade de crescer profissionalmente.ter iniciativa e disposição para contribu">
+      <div class="job-top">
+        <span class="src">Gupy</span>
+        <span class="loc">Home office</span>
+      </div>
+      <h3>JOVEM APRENDIZ | TRACK&amp;FIELD | Shopping da Gávea</h3>
+      <p class="company">Track&amp;Field</p>
+      <div class="tags"><span class="tag remote">home office</span><span class="tag date">04/12/2026 (há 29 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span></div>
+      <p class="desc">Missão da Área O Varejo é principal ponto de conexão entre clientes e nosso ecossistema de bem-estar, proporcionando a melhor experiência em loja.Sua missão Na área somos responsáveis por manter a organização dos produtos de loja. Ser um…</p>
+      <div class="actions">
+        <a class="btn" href="https://tfcarreiralojas.gupy.io/job/eyJqb2JJZCI6MTI5OTE0MjUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="vagas" data-remote="1"
+             data-text="jovem aprendiz ibope home office descrição: perfil da vaga – jovem aprendiz | suporte administrativo em comprasobjetivo da vagaatuar no o aprendiz auxiliará no controle de documentos, atualização de registros e elaboração de relatórios, detalhes.responsabilidade e senso de confidencialidade.facilidade para trabalhar em equipe.áreas de desenvolvimentoo aprendiz">
+      <div class="job-top">
+        <span class="src">Vagas.com</span>
+        <span class="loc">Home office</span>
+      </div>
+      <h3>Jovem Aprendiz</h3>
+      <p class="company">IBOPE</p>
+      <div class="tags"><span class="tag remote">home office</span><span class="tag date">02/12/2026 (há 31 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span></div>
+      <p class="desc">Descrição: Perfil da Vaga – Jovem Aprendiz | Suporte Administrativo em ComprasObjetivo da vagaAtuar no O aprendiz auxiliará no controle de documentos, atualização de registros e elaboração de relatórios, detalhes.Responsabilidade e senso…</p>
+      <div class="actions">
+        <a class="btn" href="https://www.vagas.com.br/vagas/v2845582/jovem-aprendiz" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="gupy" data-remote="1"
+             data-text="jovem aprendiz - área adm/financeiro - são paulo/sp - rha4757 spread tecnologia home office venha fazer parte de uma empresa que ama transformar com tecnologia e abraça a diversidade em todas as suas formas!responsabilidades e atribuições executar atividades administrativas e operacionais de apoio à área, sob supervisão de um profissional mais experiente.apoiar a organização, atualização e controle de documentos, planilhas e informações.adquirir conhecimentos práticos sobre ferramentas, sistemas e softwares utilizados na área de atuação.participar de treinamentos e programas de desenvolvimento oferecidos pela empresa.buscar informações e orientações necessárias para a execução das atividades.apoiar projetos e demandas específicas da área, de acordo com suas habilidades e conhecimentos.prestar suporte inicial a clientes internos e externos, conforme orientação e procedimentos estabelecidos.contribuir com a organização e o bom funcionamento das rotinas da área. requisitos e qualificaçõesimprescindível: conhecimentos básicos em informática.noções de pacote office (word, excel e powerpoint).conhecimentos básicos de e-mail e navegação na internet.interesse em aprender e desenvolver conhecimentos na área de atuação.boa comunicação, organização e disposição para trabalhar em equ">
+      <div class="job-top">
+        <span class="src">Gupy</span>
+        <span class="loc">Home office</span>
+      </div>
+      <h3>JOVEM APRENDIZ - ÁREA ADM/FINANCEIRO - SÃO PAULO/SP - RHA4757</h3>
+      <p class="company">Spread Tecnologia</p>
+      <div class="tags"><span class="tag remote">home office</span><span class="tag date">02/12/2026 (há 31 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span></div>
+      <p class="desc">Venha fazer parte de uma empresa que ama transformar com tecnologia e abraça a diversidade em todas as suas formas!Responsabilidades e atribuições Executar atividades administrativas e operacionais de apoio à área, sob supervisão de um p…</p>
+      <div class="actions">
+        <a class="btn" href="https://spread.gupy.io/job/eyJqb2JJZCI6MTI5NzIwOTgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="infojobs" data-remote="1"
+             data-text="jovem aprendiz administrativo jadlog dpd home office nova jovem aprendiz administrativo 1 dez 4,3 jadlog dpd manaus - am , 0 km de você. r$ 1.100,00 a r$ 1.105,00 ensino médio (2º grau) home office sobre a jadlog a jadlog é uma das maiores empresas de logística e transporte de cargas expressas do brasil, conectando pessoas e negócios por meio de ...">
+      <div class="job-top">
+        <span class="src">InfoJobs</span>
+        <span class="loc">Home office</span>
+      </div>
+      <h3>Jovem Aprendiz Administrativo</h3>
+      <p class="company">JADLOG DPD</p>
+      <div class="tags"><span class="tag remote">home office</span><span class="tag sal">R$ 1.100,00 a R$ 1.105,00</span><span class="tag date">01/12/2026 (há 32 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span></div>
+      <p class="desc">NOVA Jovem Aprendiz Administrativo 1 dez 4,3 JADLOG DPD Manaus - AM , 0 Km de você. R$ 1.100,00 a R$ 1.105,00 Ensino Médio (2º Grau) Home office Sobre a Jadlog A Jadlog é uma das maiores empresas de logística e transporte de cargas expre…</p>
+      <div class="actions">
+        <a class="btn" href="https://www.infojobs.com.br/vaga-de-jovem-aprendiz-administrativo-em-amazonas__12267215.aspx" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="jobrapido" data-remote="1"
+             data-text="professional talent ( aprendiz ) | vaga afirmativa para mulheres | campinas/sp solenis home office">
+      <div class="job-top">
+        <span class="src">Jobrapido</span>
+        <span class="loc">Home office</span>
+      </div>
+      <h3>Professional Talent ( Aprendiz ) | Vaga Afirmativa para mulheres | Campinas/SP</h3>
+      <p class="company">Solenis</p>
+      <div class="tags"><span class="tag remote">home office</span><span class="tag date">25/11/2026 (há 38 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span></div>
+      
+      <div class="actions">
+        <a class="btn" href="https://br.jobrapido.com/jobpreview/9116197519968174080?redirectTo=https%253A%252F%252Fsolenis.wd1.myworkdayjobs.com%252Fsolenis%252Fjob%252FBrazil-Remote%252FProfessional-Talent--Aprendiz----Vaga-Afirmativa-para-mulheres---Campinas-SP_R0032505&amp;w=aprendiz&amp;l=remoto&amp;p=1" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="gupy" data-remote="1"
+             data-text="aprendiz paulista - desenvolvimento de sistemas viceri seidor home office sobre a viceri seidor a viceri seidor é uma consultoria especializada em tecnologia e transformação digital, atuando no desenvolvimento de soluções inovadoras para clientes de diversos segmentos. nosso propósito é conectar pessoas, tecnologia e negócios para gerar resultados sustentáveis e experiências de valor. aqui, acreditamos no desenvolvimento contínuo das pessoas e na formação de novos talentos. por isso, oferecemos um ambiente colaborativo, com oportunidades de aprendizado prático e acompanhamento de profissionais experientes da área de tecnologia. responsabilidades e atribuiçõescomo jovem aprendiz, você terá a oportunidade de desenvolver conhecimentos técnicos e comportamentais enquanto participa da rotina de uma empresa de tecnologia. suas atividades poderão incluir: apoio às equipes de tecnologia em atividades relacionadas ao desenvolvimento de sistemas; auxílio na criação, atualização e organização de documentações técnicas; suporte no acompanhamento e registro de demandas em ferramentas de gestão de projetos; apoio na execução de testes funcionais e validações de software; registro e acompanhamento de defeitos e oportunidades de melhoria identificadas durante os testes;">
+      <div class="job-top">
+        <span class="src">Gupy</span>
+        <span class="loc">Home office</span>
+      </div>
+      <h3>Aprendiz Paulista - Desenvolvimento de Sistemas</h3>
+      <p class="company">Viceri SEIDOR</p>
+      <div class="tags"><span class="tag remote">home office</span><span class="tag date">24/11/2026 (há 39 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span><span class="tag note">Também publicado em: Jobrapido</span></div>
+      <p class="desc">Sobre a Viceri SEIDOR A Viceri SEIDOR é uma consultoria especializada em tecnologia e transformação digital, atuando no desenvolvimento de soluções inovadoras para clientes de diversos segmentos. Nosso propósito é conectar pessoas, tecno…</p>
+      <div class="actions">
+        <a class="btn" href="https://viceri-vagas.gupy.io/job/eyJqb2JJZCI6MTI5MzQ4NzgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="infojobs" data-remote="1"
+             data-text="aprendiz legal ti dexti home office nova aprendiz legal ti 29 out dexti rio de janeiro - rj , 0 km de você. r$ 750,00 entre 1 e 3 anos curso técnico home office vaga aprendiz legal / estagiário(a) de ti com conhecimentos em ia (período da manhã ou tarde) local: barra da tijuca rio de janeiro/rj carga ...">
+      <div class="job-top">
+        <span class="src">InfoJobs</span>
+        <span class="loc">Home office</span>
+      </div>
+      <h3>Aprendiz Legal TI</h3>
+      <p class="company">Dexti</p>
+      <div class="tags"><span class="tag remote">home office</span><span class="tag sal">R$ 750,00</span><span class="tag date">29/10/2026 (há 65 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span></div>
+      <p class="desc">NOVA Aprendiz Legal TI 29 out Dexti Rio de Janeiro - RJ , 0 Km de você. R$ 750,00 Entre 1 e 3 anos Curso Técnico Home office Vaga Aprendiz Legal / Estagiário(a) de TI com Conhecimentos em IA (Período da Manhã ou Tarde) Local: Barra da Ti…</p>
+      <div class="actions">
+        <a class="btn" href="https://www.infojobs.com.br/vaga-de-aprendiz-legal-ti-em-rio-janeiro__12167231.aspx" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="jobrapido" data-remote="1"
+             data-text="aprendiz administrativo | escritórios e obras or or home office">
+      <div class="job-top">
+        <span class="src">Jobrapido</span>
+        <span class="loc">Home office</span>
+      </div>
+      <h3>Aprendiz administrativo | escritórios e obras or</h3>
+      <p class="company">OR</p>
+      <div class="tags"><span class="tag remote">home office</span><span class="tag date">06/10/2026 (há 88 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span><span class="tag note">Também publicado em: Jobrapido</span></div>
+      
+      <div class="actions">
+        <a class="btn" href="https://br.jobrapido.com/jobpreview/5750248723661717504?redirectTo=https%253A%252F%252Fwww.netvagas.com.br%252Fempresa%252Fanuncios%252Fa1804776%252Faprendiz-administrativo-escritorios-e-obras-or%252F%253Futm_id%253Djobrapido%2526utm_campaign%253Djobrapido%2526utm_source%253Djobrapido%2526utm_medium%253Dreferral&amp;w=aprendiz&amp;l=remoto&amp;p=1" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="gupy" data-remote="1"
+             data-text="banco de talentos - aprendiz effecti home office #vem ser effecti! aqui na effecti, acreditamos que crescer com liberdade é o que nos impulsiona a fazer a diferença, somos apaixonados pelo cliente e buscamos criar soluções inovadoras que geram impacto real, somos tecnológicos, humanos, íntegros e protagonistas do nosso próprio crescimento!se você se identifica com esse jeito de ser, queremos te conhecer!nosso banco de talentos - aprendiz é para quem tem sede de aprendizado e busca sua primeira oportunidade no mercado de trabalho. venha fazer parte do nosso time como jovem aprendiz! aqui, você terá a chance de aprender na prática sobre as rotinas administrativas e operacionais de uma empresa consolidada, além de desenvolver habilidades essenciais para sua carreira.o que esperamos de um effecter?ser protagonista da sua jornada, trazendo ideias e soluções para o dia a dia.colaborar ativamente com o time, sempre com espírito de equipe e disposição para aprender e ensinar.ter o cliente no centro de tudo, garantindo que cada ação e entrega gerem impacto positivo.buscar inovação e eficiência, utilizando tecnologia para otimizar processos e gerar valor.agir com ética, responsabilidade e transparência em todas as interações.vontade de cre">
+      <div class="job-top">
+        <span class="src">Gupy</span>
+        <span class="loc">Home office</span>
+      </div>
+      <h3>Banco de talentos - Aprendiz</h3>
+      <p class="company">Effecti</p>
+      <div class="tags"><span class="tag remote">home office</span><span class="tag pool">banco de talentos</span><span class="tag date">11/06/2025 (há 570 dias)</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span></div>
+      <p class="desc">#Vem ser Effecti! Aqui na Effecti, acreditamos que crescer com liberdade é o que nos impulsiona a fazer a diferença, somos apaixonados pelo cliente e buscamos criar soluções inovadoras que geram impacto real, somos tecnológicos, humanos,…</p>
+      <div class="actions">
+        <a class="btn" href="https://effecti.gupy.io/job/eyJqb2JJZCI6OTMzMDY3OSwic291cmNlIjoiZ3VweV9wb3J0YWwifQ==?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="gupy" data-remote="1"
+             data-text="banco de talentos - jovem aprendiz grupo tecnospeed home office quer iniciar sua carreira como jovem aprendiz aqui na tecnospeed? então inscreva-se já em nosso banco de talentos!você poderá atuar em diferentes operações do grupo tecnospeed de acordo com cada perfil, geralmente nossas vagas são para áreas administrativas, onde poderá agregar conhecimento para seu desenvolvimento e carreira.responsabilidades e atribuições você será responsável por:-buscar ganhar experiência prática e teórica na área; -atuar no apoio de diversas funções, executar tarefas de baixa complexidade sob supervisão; -apoiar na prática das atividades no setor em que for alocado;-aprenderá sobre atendimento a fornecedores e clientes, fornecendo e recebendo informações sobre produtos e serviços;-atuará com o tratamento de documentos variados, controle de planilhas cumprindo todo o procedimento necessário referente aos mesmos e outras atividades relacionadas a área, com apoio da equipe e gestor;requisitos e qualificações para que você conduza as atividades do dia-a-dia, será preciso:possuir idade entre 14 a 22 anos;estar cursando ou concluído ensino médio, ou curso superior em andamento;residir em maringá e região; o que seria diferencial:gostar de atuar com atividades admini">
+      <div class="job-top">
+        <span class="src">Gupy</span>
+        <span class="loc">Home office</span>
+      </div>
+      <h3>Banco de Talentos - Jovem Aprendiz</h3>
+      <p class="company">Grupo TecnoSpeed</p>
+      <div class="tags"><span class="tag remote">home office</span><span class="tag pool">banco de talentos</span><span class="tag date">06/01/2025 (há 726 dias)</span><span class="tag ok">idade ok (15 anos)</span></div>
+      <p class="desc">Quer iniciar sua carreira como Jovem Aprendiz aqui na TecnoSpeed? Então inscreva-se já em nosso Banco de Talentos!Você poderá atuar em diferentes operações do Grupo Tecnospeed de acordo com cada perfil, geralmente nossas vagas são para á…</p>
+      <div class="actions">
+        <a class="btn" href="https://grupotecnospeed.gupy.io/job/eyJqb2JJZCI6ODM5MTQ0OCwic291cmNlIjoiZ3VweV9wb3J0YWwifQ==?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+    <article class="job" data-source="bne" data-remote="1"
+             data-text="vaga de jovem aprendiz ppep cascavel - pr vaga de jovem aprendiz home office jovem aprendiz ppep home office cascavel / pr administrativo do escritório: relatórios, documentos e etc ... ver mais enviar currículo">
+      <div class="job-top">
+        <span class="src">BNE</span>
+        <span class="loc">Cascavel - PR</span>
+      </div>
+      <h3>Vaga De Jovem Aprendiz</h3>
+      <p class="company">Ppep</p>
+      <div class="tags"><span class="tag new">vaga nova</span><span class="tag remote">home office</span><span class="tag warn">confirmar idade</span><span class="tag note">Confirmar idade no anúncio</span></div>
+      <p class="desc">Vaga De Jovem Aprendiz Home Office Jovem aprendiz Ppep Home Office Cascavel / PR Administrativo do escritório: Relatórios, documentos e etc ... ver mais Enviar currículo</p>
+      <div class="actions">
+        <a class="btn" href="https://www.bne.com.br/vaga-de-emprego-na-area-administrativo-em-cascavel-pr/jovem-aprendiz/4861829" target="_blank" rel="noopener">Ver vaga e candidatar-se →</a>
+      </div>
+    </article>
+    
+  </section>
+  
+  
+    <details class="excluded">
+      <summary>4 vaga(s) de aprendiz removida(s) pelo filtro de idade
+        (pedem 16, 17 ou 18+ anos) — clique para ver</summary>
+      <ul><li><a href="https://or.gupy.io/job/eyJqb2JJZCI6MTAwNTE3MDMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener">Aprendiz Administrativo | Escritórios e Obras OR</a> — OR · Home office · <strong>idade mínima 18</strong></li><li><a href="https://www.catho.com.br/vagas/jovem-aprendiz/39293017" target="_blank" rel="noopener">Jovem Aprendiz</a> — CONSULTORIA RH EVOLUIR · Ponta Grossa - PR · <strong>idade mínima 80</strong></li><li><a href="https://www.catho.com.br/vagas/jovem-aprendiz/39875107" target="_blank" rel="noopener">Jovem aprendiz</a> — ATHENS TRANSPORTE · Home office · <strong>idade mínima 42</strong></li><li><a href="https://www.empregos.com.br/vaga/12085955/aprendiz-mecanica-em-ponta-grossa-pr" target="_blank" rel="noopener">Aprendiz - Mecânica</a> — Princesa dos campos · Ponta Grossa - PR · <strong>idade mínima 18</strong></li></ul>
+      <p class="muted">Use <code>--incluir-restritas</code> para mostrá-las mesmo assim.</p>
+    </details>
+    
+
+  <section class="sources">
+    <h2>Fontes consultadas</h2>
+    <div class="source-group"><h3>Entidades de Aprendizagem</h3>
+        <div class="source st-empty">
+          <div class="source-main">
+            <span class="dot"></span>
+            <strong>CIEE/PR</strong>
+            <span class="status">sem vagas agora</span>
+            
+          </div>
+          <p>556 vagas de aprendiz no Brasil; 0 no PR; 0 em Ponta Grossa (nenhuma publicada para a cidade agora)</p>
+          <a href="https://portal.ciee.org.br/quero-uma-vaga/" target="_blank" rel="noopener">abrir CIEE/PR →</a>
+        </div>
+        <div class="source st-empty">
+          <div class="source-main">
+            <span class="dot"></span>
+            <strong>ESPRO</strong>
+            <span class="status">sem vagas agora</span>
+            
+          </div>
+          <p>11 anúncios na vitrine nacional do ESPRO · nenhuma para a região</p>
+          <a href="https://app.hunterhero.io/ats/site/espro" target="_blank" rel="noopener">abrir ESPRO →</a>
+        </div>
+        <div class="source st-empty">
+          <div class="source-main">
+            <span class="dot"></span>
+            <strong>IEL / Emprega Indústria</strong>
+            <span class="status">sem vagas agora</span>
+            
+          </div>
+          <p>0 oportunidades de aprendiz no PR (cidade Ponta Grossa filtrada na API)</p>
+          <a href="https://novo.ielpr.org.br/pt/emprega-industria/oportunidades" target="_blank" rel="noopener">abrir IEL / Emprega Indústria →</a>
+        </div>
+        <div class="source st-empty">
+          <div class="source-main">
+            <span class="dot"></span>
+            <strong>Nube</strong>
+            <span class="status">sem vagas agora</span>
+            
+          </div>
+          <p>1434 resultados para &#x27;Jovem Aprendiz&#x27; · nenhuma para a região</p>
+          <a href="https://www.nube.com.br/estudantes/vagas/" target="_blank" rel="noopener">abrir Nube →</a>
+        </div>
+        <div class="source st-empty">
+          <div class="source-main">
+            <span class="dot"></span>
+            <strong>ISBET</strong>
+            <span class="status">sem vagas agora</span>
+            
+          </div>
+          <p>4 vagas no Paraná (filtro de cidade e idade no relatório) · nenhuma para a região</p>
+          <a href="https://isbet.org.br/quero-uma-vaga/" target="_blank" rel="noopener">abrir ISBET →</a>
+        </div>
+        <div class="source st-err">
+          <div class="source-main">
+            <span class="dot"></span>
+            <strong>Renapsi</strong>
+            <span class="status">erro</span>
+            
+          </div>
+          <p>Falha ao abrir a Renapsi: 404 Client Error: Not Found for url: https://renapsi.pandape.infojobs.com.br</p>
+          <a href="https://www.pandape.com.br/Microsite/Redirect/DetailCompany/430781" target="_blank" rel="noopener">abrir Renapsi →</a>
+        </div>
+        <div class="source st-empty">
+          <div class="source-main">
+            <span class="dot"></span>
+            <strong>GERAR</strong>
+            <span class="status">sem vagas agora</span>
+            
+          </div>
+          <p>0 anúncios na página do GERAR</p>
+          <a href="https://gerar.org.br/vagas-e-oportunidades/?tipo_de_vaga=Aprendiz&amp;regiao=ponta-grossa&amp;cidade=Ponta+Grossa" target="_blank" rel="noopener">abrir GERAR →</a>
+        </div>
+        <div class="source st-empty">
+          <div class="source-main">
+            <span class="dot"></span>
+            <strong>Companhia de Estágios</strong>
+            <span class="status">sem vagas agora</span>
+            
+          </div>
+          <p>14 anúncios (a página informa somente a UF de algumas vagas) · nenhuma para a região</p>
+          <a href="https://www.ciadeestagios.com.br/vagas-de-jovem-aprendiz/" target="_blank" rel="noopener">abrir Companhia de Estágios →</a>
+        </div>
+        <div class="source st-manual">
+          <div class="source-main">
+            <span class="dot"></span>
+            <strong>Senac PR</strong>
+            <span class="status">acesso direto</span>
+            
+          </div>
+          <p>Instituição de aprendizagem: não publica vitrine de vagas por cidade. A inscrição do candidato é pelo &#x27;Quero ser Aprendiz&#x27;; as vagas chegam pelas empresas parceiras.</p>
+          <a href="https://www.pr.senac.br/aprendizagem/quero-ser-aprendiz" target="_blank" rel="noopener">abrir Senac PR →</a>
+        </div>
+        <div class="source st-manual">
+          <div class="source-main">
+            <span class="dot"></span>
+            <strong>SENAI</strong>
+            <span class="status">acesso direto</span>
+            
+          </div>
+          <p>O SENAI forma aprendizes para empresas parceiras e não mantém uma vitrine única de vagas. O link abre o programa nacional; para turmas do Paraná, veja também o Senai PR no link do IEL.</p>
+          <a href="https://www.senai.portaldaindustria.com.br/para-voce/voce-jovem-aprendiz" target="_blank" rel="noopener">abrir SENAI →</a>
+        </div>
+        <div class="source st-manual">
+          <div class="source-main">
+            <span class="dot"></span>
+            <strong>Instituto Tibagi</strong>
+            <span class="status">acesso direto</span>
+            
+          </div>
+          <p>O Instituto Tibagi atende principalmente Curitiba e região e divulga o cadastro pelo site/WhatsApp. Não há vitrine pública por cidade; use o link para conhecer o programa e se cadastrar.</p>
+          <a href="https://institutotibagi.org.br/sobre.php" target="_blank" rel="noopener">abrir Instituto Tibagi →</a>
+        </div>
+        <div class="source st-manual">
+          <div class="source-main">
+            <span class="dot"></span>
+            <strong>Fundação Mudes</strong>
+            <span class="status">acesso direto</span>
+            
+          </div>
+          <p>A Fundação Mudes atua principalmente no Rio de Janeiro. O cadastro e as vagas ficam na plataforma própria; abra o link e procure &#x27;Jovem Aprendiz&#x27;.</p>
+          <a href="https://mudes.org.br/" target="_blank" rel="noopener">abrir Fundação Mudes →</a>
+        </div>
+        <div class="source st-manual">
+          <div class="source-main">
+            <span class="dot"></span>
+            <strong>Instituto João Bittar</strong>
+            <span class="status">acesso direto</span>
+            
+          </div>
+          <p>O Instituto João Bittar atua em Uberlândia/MG e regiões. O link abre a página do programa, com o cadastro do candidato e as orientações de inscrição.</p>
+          <a href="https://www.institutojoaobittar.edu.br/jovem-aprendiz/" target="_blank" rel="noopener">abrir Instituto João Bittar →</a>
+        </div>
+        <div class="source st-manual">
+          <div class="source-main">
+            <span class="dot"></span>
+            <strong>Agência do Trabalhador PR</strong>
+            <span class="status">acesso direto</span>
+            
+          </div>
+          <p>O serviço estadual exige navegador e não expõe uma API pública simples. Abra o link e filtre por Ponta Grossa; a unidade local também atende presencialmente.</p>
+          <a href="https://www.trabalho.pr.gov.br/servicos/Trabalho/Vagas/Procurar-vagas-de-emprego-na-Agencia-do-Trabalhador-xv3Kb5N1" target="_blank" rel="noopener">abrir Agência do Trabalhador PR →</a>
+        </div>
+        <div class="source st-manual">
+          <div class="source-main">
+            <span class="dot"></span>
+            <strong>SINE</strong>
+            <span class="status">acesso direto</span>
+            
+          </div>
+          <p>O SINE concentra o atendimento pelo Emprega Brasil, aplicativo Carteira Digital e postos locais. O link explica como buscar vagas e agendar atendimento na Agência do Trabalhador.</p>
+          <a href="https://www.gov.br/pt-br/servicos/buscar-emprego-no-sistema-nacional-de-emprego-sine" target="_blank" rel="noopener">abrir SINE →</a>
+        </div></div><div class="source-group"><h3>Sites de Emprego</h3>
+        <div class="source st-ok">
+          <div class="source-main">
+            <span class="dot"></span>
+            <strong>Gupy</strong>
+            <span class="status">coletado</span>
+            <span class="count">13 vagas</span>
+          </div>
+          <p>27 anúncios analisados (Ponta Grossa + home office) · 14 para a região · 1 removida(s) por idade</p>
+          <a href="https://portal.gupy.io/job-search/term=jovem%20aprendiz" target="_blank" rel="noopener">abrir Gupy →</a>
+        </div>
+        <div class="source st-manual">
+          <div class="source-main">
+            <span class="dot"></span>
+            <strong>Indeed</strong>
+            <span class="status">acesso direto</span>
+            
+          </div>
+          <p>O Indeed bloqueia acesso automatizado com Cloudflare (inclusive navegador headless). Abra o link no navegador para ver as vagas.</p>
+          <a href="https://br.indeed.com/jobs?q=jovem+aprendiz&amp;l=Ponta+Grossa%2C+PR&amp;fromage=30" target="_blank" rel="noopener">abrir Indeed →</a>
+        </div>
+        <div class="source st-ok">
+          <div class="source-main">
+            <span class="dot"></span>
+            <strong>InfoJobs</strong>
+            <span class="status">coletado</span>
+            <span class="count">6 vagas</span>
+          </div>
+          <p>226 anúncios lidos (cidade + palavras-chave + home office) · 6 para a região</p>
+          <a href="https://www.infojobs.com.br/vagas-de-emprego-em-ponta-grossa-pr.aspx" target="_blank" rel="noopener">abrir InfoJobs →</a>
+        </div>
+        <div class="source st-ok">
+          <div class="source-main">
+            <span class="dot"></span>
+            <strong>Vagas.com</strong>
+            <span class="status">coletado</span>
+            <span class="count">2 vagas</span>
+          </div>
+          <p>261 anúncios lidos nas buscas nacionais (até 2 pág. por busca) · 2 para a região</p>
+          <a href="https://www.vagas.com.br/vagas-de-jovem-aprendiz-em-ponta-grossa" target="_blank" rel="noopener">abrir Vagas.com →</a>
+        </div>
+        <div class="source st-manual">
+          <div class="source-main">
+            <span class="dot"></span>
+            <strong>LinkedIn</strong>
+            <span class="status">acesso direto</span>
+            
+          </div>
+          <p>O LinkedIn exige login para mostrar resultados de busca (authwall). O link já abre a busca filtrada; veja também as vagas públicas das empresas.</p>
+          <a href="https://www.linkedin.com/jobs/search/?keywords=jovem%20aprendiz&amp;location=Ponta%20Grossa%2C%20Paran%C3%A1%2C%20Brasil&amp;f_TPR=r2592000" target="_blank" rel="noopener">abrir LinkedIn →</a>
+        </div>
+        <div class="source st-ok">
+          <div class="source-main">
+            <span class="dot"></span>
+            <strong>Catho</strong>
+            <span class="status">coletado</span>
+            <span class="count">28 vagas</span>
+          </div>
+          <p>66 anúncios no Catho (Ponta Grossa + home office) · 30 para a região · 2 removida(s) por idade</p>
+          <a href="https://www.catho.com.br/vagas/jovem-aprendiz/ponta-grossa-pr/" target="_blank" rel="noopener">abrir Catho →</a>
+        </div>
+        <div class="source st-ok">
+          <div class="source-main">
+            <span class="dot"></span>
+            <strong>Trabalha Brasil</strong>
+            <span class="status">coletado</span>
+            <span class="count">3 vagas</span>
+          </div>
+          <p>150 anúncios nas páginas lidas · 3 para a região</p>
+          <a href="https://www.trabalhabrasil.com.br/vagas-de-emprego-em-ponta-grossa-pr/jovem-aprendiz" target="_blank" rel="noopener">abrir Trabalha Brasil →</a>
+        </div>
+        <div class="source st-empty">
+          <div class="source-main">
+            <span class="dot"></span>
+            <strong>Empregare</strong>
+            <span class="status">sem vagas agora</span>
+            
+          </div>
+          <p>10 anúncios na primeira página da busca · nenhuma para a região</p>
+          <a href="https://www.empregare.com/pt-br/vagas?query=jovem+aprendiz&amp;localidade=Ponta+Grossa" target="_blank" rel="noopener">abrir Empregare →</a>
+        </div>
+        <div class="source st-ok">
+          <div class="source-main">
+            <span class="dot"></span>
+            <strong>Empregos.com.br</strong>
+            <span class="status">coletado</span>
+            <span class="count">1 vaga</span>
+          </div>
+          <p>438 anúncios lidos no Empregos.com.br · 2 para a região · 1 removida(s) por idade</p>
+          <a href="https://www.empregos.com.br/vagas/jovem-aprendiz-em-ponta-grossa-pr" target="_blank" rel="noopener">abrir Empregos.com.br →</a>
+        </div>
+        <div class="source st-ok">
+          <div class="source-main">
+            <span class="dot"></span>
+            <strong>BNE</strong>
+            <span class="status">coletado</span>
+            <span class="count">27 vagas</span>
+          </div>
+          <p>120 anúncios nas primeiras páginas de Ponta Grossa · 27 para a região</p>
+          <a href="https://www.bne.com.br/vagas-de-emprego-para-jovem-aprendiz-em-ponta-grossa-pr" target="_blank" rel="noopener">abrir BNE →</a>
+        </div>
+        <div class="source st-ok">
+          <div class="source-main">
+            <span class="dot"></span>
+            <strong>Talent.com</strong>
+            <span class="status">coletado</span>
+            <span class="count">13 vagas</span>
+          </div>
+          <p>335 anúncios lidos no Talent.com · 13 para a região</p>
+          <a href="https://br.talent.com/jobs?k=jovem+aprendiz&amp;l=Ponta+Grossa%2C+PR" target="_blank" rel="noopener">abrir Talent.com →</a>
+        </div>
+        <div class="source st-ok">
+          <div class="source-main">
+            <span class="dot"></span>
+            <strong>BeBee</strong>
+            <span class="status">coletado</span>
+            <span class="count">2 vagas</span>
+          </div>
+          <p>195 anúncios lidos no BeBee · 2 para a região</p>
+          <a href="https://bebee.com/br/jobs?q=jovem+aprendiz&amp;l=Ponta+Grossa%2C+PR" target="_blank" rel="noopener">abrir BeBee →</a>
+        </div>
+        <div class="source st-ok">
+          <div class="source-main">
+            <span class="dot"></span>
+            <strong>Jobrapido</strong>
+            <span class="status">coletado</span>
+            <span class="count">28 vagas</span>
+          </div>
+          <p>260 anúncios lidos no Jobrapido · 28 para a região</p>
+          <a href="https://br.jobrapido.com/?w=jovem+aprendiz&amp;l=Ponta+Grossa%2C+PR" target="_blank" rel="noopener">abrir Jobrapido →</a>
+        </div>
+        <div class="source st-ok">
+          <div class="source-main">
+            <span class="dot"></span>
+            <strong>Agência do Trabalhador PG (aRede)</strong>
+            <span class="status">coletado</span>
+            <span class="count">4 vagas</span>
+          </div>
+          <p>7 vagas de aprendiz em 6 artigo(s) do aRede · 4 para a região</p>
+          <a href="https://arede.info/empregos" target="_blank" rel="noopener">abrir Agência do Trabalhador PG (aRede) →</a>
+        </div>
+        <div class="source st-manual">
+          <div class="source-main">
+            <span class="dot"></span>
+            <strong>Jooble</strong>
+            <span class="status">acesso direto</span>
+            
+          </div>
+          <p>O Jooble responde 403 para requisições automatizadas. O link abre a busca de jovem aprendiz em Ponta Grossa no navegador.</p>
+          <a href="https://br.jooble.org/vagas-de-emprego/jovem-aprendiz/Ponta%20Grossa" target="_blank" rel="noopener">abrir Jooble →</a>
+        </div>
+        <div class="source st-manual">
+          <div class="source-main">
+            <span class="dot"></span>
+            <strong>Jooble (API)</strong>
+            <span class="status">acesso direto</span>
+            
+          </div>
+          <p>API oficial do Jooble não configurada. Crie uma chave gratuita em https://jooble.org/api e coloque &#x27;jooble_api_key&#x27; no privado.json (ou na variável JOOBLE_API_KEY).</p>
+          <a href="https://br.jooble.org/vagas-de-emprego/jovem-aprendiz/Ponta%20Grossa" target="_blank" rel="noopener">abrir Jooble (API) →</a>
+        </div>
+        <div class="source st-manual">
+          <div class="source-main">
+            <span class="dot"></span>
+            <strong>Adzuna (API)</strong>
+            <span class="status">acesso direto</span>
+            
+          </div>
+          <p>API oficial da Adzuna não configurada. Crie app_id e app_key gratuitos em https://developer.adzuna.com e coloque &#x27;adzuna_app_id&#x27; e &#x27;adzuna_app_key&#x27; no privado.json (ou nas variáveis ADZUNA_APP_ID / ADZUNA_APP_KEY).</p>
+          <a href="https://www.adzuna.com.br/search?q=jovem%20aprendiz&amp;loc=Ponta%20Grossa" target="_blank" rel="noopener">abrir Adzuna (API) →</a>
+        </div>
+        <div class="source st-manual">
+          <div class="source-main">
+            <span class="dot"></span>
+            <strong>Glassdoor</strong>
+            <span class="status">acesso direto</span>
+            
+          </div>
+          <p>O Glassdoor bloqueia a coleta automatizada. Abra o link e ajuste a localização para Ponta Grossa, PR.</p>
+          <a href="https://www.glassdoor.com.br/Job/jovem-aprendiz-vagas-SRCH_KO0,13.htm" target="_blank" rel="noopener">abrir Glassdoor →</a>
+        </div>
+        <div class="source st-manual">
+          <div class="source-main">
+            <span class="dot"></span>
+            <strong>Emprega Brasil</strong>
+            <span class="status">acesso direto</span>
+            
+          </div>
+          <p>O portal bloqueou a conexão TLS automatizada. Acesse pelo navegador e procure a Agência do Trabalhador de Ponta Grossa (vagas do SINE e Carteira de Trabalho Digital).</p>
+          <a href="https://empregabrasil.mte.gov.br/" target="_blank" rel="noopener">abrir Emprega Brasil →</a>
+        </div></div><div class="source-group"><h3>Portais de Empresas</h3>
+        <div class="source st-empty">
+          <div class="source-main">
+            <span class="dot"></span>
+            <strong>Grupo Muffato</strong>
+            <span class="status">sem vagas agora</span>
+            
+          </div>
+          <p>145 vagas no portal do Muffato · nenhuma para a região</p>
+          <a href="https://muffato.jobs.recrut.ai/#openings" target="_blank" rel="noopener">abrir Grupo Muffato →</a>
+        </div>
+        <div class="source st-empty">
+          <div class="source-main">
+            <span class="dot"></span>
+            <strong>Condor / Grupo Zonta</strong>
+            <span class="status">sem vagas agora</span>
+            
+          </div>
+          <p>303 anúncios analisados nas buscas por palavra-chave (filtro de aprendiz local)</p>
+          <a href="https://grupozonta.portaldetalentos.senior.com.br/jobs" target="_blank" rel="noopener">abrir Condor / Grupo Zonta →</a>
+        </div>
+        <div class="source st-empty">
+          <div class="source-main">
+            <span class="dot"></span>
+            <strong>Lojas MM</strong>
+            <span class="status">sem vagas agora</span>
+            
+          </div>
+          <p>75 vagas na página; 9 de aprendiz/banco de talentos · nenhuma para a região</p>
+          <a href="https://trabalhe-conosco.lojasmm.com.br/vagas" target="_blank" rel="noopener">abrir Lojas MM →</a>
+        </div>
+        <div class="source st-ok">
+          <div class="source-main">
+            <span class="dot"></span>
+            <strong>Daju</strong>
+            <span class="status">coletado</span>
+            <span class="count">1 vaga</span>
+          </div>
+          <p>33 vagas abertas na Daju · 1 para a região</p>
+          <a href="https://ats.abler.com.br/jobs/lojasdaju" target="_blank" rel="noopener">abrir Daju →</a>
+        </div>
+        <div class="source st-manual">
+          <div class="source-main">
+            <span class="dot"></span>
+            <strong>Panvel (varejo)</strong>
+            <span class="status">acesso direto</span>
+            
+          </div>
+          <p>A Panvel usa a Gupy; a fonte Gupy já vasculha o portal, mas o link direto permite conferir as vagas de aprendiz e de loja por cidade.</p>
+          <a href="https://lojaspanvel.gupy.io/" target="_blank" rel="noopener">abrir Panvel (varejo) →</a>
+        </div>
+        <div class="source st-manual">
+          <div class="source-main">
+            <span class="dot"></span>
+            <strong>Varejo em Ponta Grossa</strong>
+            <span class="status">acesso direto</span>
+            
+          </div>
+          <p>Supermercados, farmácias e lojas de Ponta Grossa publicam em portais próprios (Gupy, ATS) e muitas vezes não aparecem nas buscas por cidade. Confira também Condor, Muffato, Panvel e Lojas MM.</p>
+          <a href="https://portal.gupy.io/job-search/term=jovem%20aprendiz" target="_blank" rel="noopener">abrir Varejo em Ponta Grossa →</a>
+        </div></div>
+  </section>
+
+  <section class="howto">
+    <div class="box">
+      <h3>Entidades de aprendizagem</h3>
+      <ul>
+        <li><a href="https://portal.ciee.org.br/quero-uma-vaga/" target="_blank" rel="noopener">CIEE/PR</a> — vitrine + cadastro</li>
+        <li><a href="https://www.pr.senac.br/aprendizagem/quero-ser-aprendiz" target="_blank" rel="noopener">Senac PR</a> — “Quero ser Aprendiz”</li>
+        <li><a href="https://app.hunterhero.io/ats/site/espro/candidates/registration" target="_blank" rel="noopener">ESPRO</a> — banco de talentos</li>
+        <li><a href="https://empregabrasil.mte.gov.br/" target="_blank" rel="noopener">Emprega Brasil</a> — Agência do Trabalhador</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Como aumentar as chances</h3>
+      <ul>
+        <li>Tenha RG/CPF, comprovante de matrícula e currículo de 1 página.</li>
+        <li>Cadastre-se em <strong>todas</strong> as entidades: cada uma tem empresas parceiras diferentes.</li>
+        <li>Procure a Agência do Trabalhador de Ponta Grossa com a Carteira de Trabalho Digital.</li>
+        <li>Refaça a busca toda semana: as vagas de aprendiz abrem e fecham rápido.</li>
+        <li>Vagas com selo <strong>vaga nova</strong> apareceram na última atualização — aplique nelas primeiro.</li>
+        <li>No seu PC: <code>python candidatar.py --indice N</code> abre a vaga no Chrome com o
+        formulário preenchido (nome, contatos e currículo) para você conferir e enviar.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Sobre este relatório</h3>
+      <p>Gerado em 02/01/2027 12:00 por <code>vagas15</code>. Fontes com “bloqueado” ou
+      “acesso direto” não puderam ser raspadas (login, Cloudflare ou página sem vitrine) —
+      o link direto está disponível acima.</p>
+      <p>Arquivos: <code>vagas.csv</code> e <code>vagas.json</code> na pasta de saída.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  Dados públicos dos sites de vagas, coletados em 02/01/2027 12:00. Confira sempre a página original.
+  Projeto independente, sem vínculo com as empresas citadas.
+</footer>
+<script>
+(function () {
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.job'));
+  var q = document.getElementById('q');
+  var onlyRemote = document.getElementById('only-remote');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-filter]'));
+  var clear = document.getElementById('clear');
+  var activeSource = null;
+
+  function apply() {
+    var term = (q.value || '').toLowerCase().trim();
+    var remote = onlyRemote.classList.contains('active');
+    var visible = 0;
+    cards.forEach(function (card) {
+      var ok = true;
+      if (term && card.dataset.text.indexOf(term) === -1) ok = false;
+      if (remote && card.dataset.remote !== '1') ok = false;
+      if (activeSource && card.dataset.source !== activeSource) ok = false;
+      card.style.display = ok ? '' : 'none';
+      if (ok) visible++;
+    });
+    var empty = document.querySelector('.empty');
+    if (empty) empty.style.display = visible ? 'none' : '';
+  }
+
+  q.addEventListener('input', apply);
+  onlyRemote.addEventListener('click', function () {
+    onlyRemote.classList.toggle('active');
+    apply();
+  });
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      activeSource = activeSource === chip.dataset.filter ? null : chip.dataset.filter;
+      chips.forEach(function (c) { c.classList.toggle('active', c.dataset.filter === activeSource); });
+      apply();
+    });
+  });
+  clear.addEventListener('click', function () {
+    activeSource = null;
+    chips.forEach(function (c) { c.classList.remove('active'); });
+    q.value = '';
+    onlyRemote.classList.remove('active');
+    apply();
+  });
+})();
+</script>
+</body>
+</html>
